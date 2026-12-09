@@ -194,26 +194,75 @@ pub async fn presign_upload(
     Ok(Json(ApiResponse::new(data)))
 }
 
+fn is_valid_image_magic(ext: &str, bytes: &[u8]) -> bool {
+    match ext {
+        "jpg" | "jpeg" => bytes.len() >= 3 && bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF,
+        "png" => bytes.starts_with(&[0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A]),
+        "webp" => bytes.len() >= 12 && &bytes[0..4] == b"RIFF" && &bytes[8..12] == b"WEBP",
+        "avif" => {
+            bytes.len() >= 12
+                && &bytes[4..8] == b"ftyp"
+                && (&bytes[8..12] == b"avif" || &bytes[8..12] == b"avis" || &bytes[8..12] == b"mif1")
+        }
+        _ => false,
+    }
+}
+
 pub async fn local_upload_put(
     State(state): State<AppState>,
     _admin: AdminUser,
     Path(key): Path<String>,
     body: Bytes,
 ) -> Result<Json<ApiResponse<serde_json::Value>>, AppError> {
-    if body.len() > 5_242_880 {
-        return Err(AppError::invalid_input("Dung lượng ảnh tối đa là 5MB."));
+    if body.is_empty() || body.len() > 5_242_880 {
+        return Err(AppError::invalid_input("Dung lượng ảnh phải từ 1B đến 5MB."));
     }
-    if key.contains("..") || key.starts_with('/') || key.is_empty() {
+    if key.contains("..") || key.contains('\\') || key.starts_with('/') || key.is_empty() {
         return Err(AppError::invalid_input("Đường dẫn file không hợp lệ."));
     }
 
-    let full_path = PathBuf::from(&state.config.uploads_dir).join(&key);
+    let ext = key
+        .rsplit_once('.')
+        .map(|(_, e)| e.to_ascii_lowercase())
+        .unwrap_or_default();
+    if !is_valid_image_magic(&ext, &body) {
+        return Err(AppError::invalid_input(
+            "Nội dung file không khớp với định dạng ảnh hợp lệ (JPEG, PNG, WebP, AVIF).",
+        ));
+    }
+
+    let base_dir = PathBuf::from(&state.config.uploads_dir);
+    tokio::fs::create_dir_all(&base_dir)
+        .await
+        .map_err(|e| AppError::Internal(format!("Create base upload dir error: {e}")))?;
+    let canonical_base = tokio::fs::canonicalize(&base_dir)
+        .await
+        .map_err(|e| AppError::Internal(format!("Canonicalize base upload dir error: {e}")))?;
+
+    let full_path = canonical_base.join(&key);
+    if !full_path.starts_with(&canonical_base) {
+        return Err(AppError::invalid_input("Đường dẫn file không hợp lệ."));
+    }
     if let Some(parent) = full_path.parent() {
         tokio::fs::create_dir_all(parent)
             .await
             .map_err(|e| AppError::Internal(format!("Create upload dir error: {e}")))?;
     }
-    tokio::fs::write(&full_path, &body)
+
+    use tokio::io::AsyncWriteExt;
+    let mut file = tokio::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&full_path)
+        .await
+        .map_err(|e| {
+            if e.kind() == std::io::ErrorKind::AlreadyExists {
+                AppError::conflict("FILE_EXISTS", "Tệp ảnh đã tồn tại.")
+            } else {
+                AppError::Internal(format!("Create uploaded file error: {e}"))
+            }
+        })?;
+    file.write_all(&body)
         .await
         .map_err(|e| AppError::Internal(format!("Write uploaded file error: {e}")))?;
 

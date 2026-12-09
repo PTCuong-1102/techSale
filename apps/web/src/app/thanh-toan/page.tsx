@@ -224,7 +224,7 @@ export default function CheckoutPage() {
                 className="flex w-full items-center justify-between text-sm font-semibold text-slate-900"
               >
                 <span>Tóm tắt đơn hàng ({cart.total_items} sản phẩm)</span>
-                <span className="flex items-center gap-1.5 text-red-600 tabular-nums">
+                <span className="shrink-0 whitespace-nowrap flex items-center gap-1.5 text-red-600 tabular-nums">
                   {formatVnd(totalAmount)}
                   {mobileSummaryOpen ? (
                     <ChevronUp className="h-4 w-4 text-slate-500" />

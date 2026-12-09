@@ -46,7 +46,7 @@ export default async function OrderSuccessPage({
               </div>
               <div className="mt-2 flex justify-between">
                 <span className="text-slate-600">Số tiền cần thanh toán:</span>
-                <span className="font-bold text-red-600 tabular-nums">
+                <span className="whitespace-nowrap font-bold text-red-600 tabular-nums">
                   {formatVnd(order.total_amount)}
                 </span>
               </div>

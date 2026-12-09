@@ -1,4 +1,4 @@
-use crate::modules::orders::service::atomic_cancel_and_restock_tx;
+use crate::modules::orders::service::restock_order_items_tx;
 use sqlx::PgPool;
 use std::time::Duration;
 use uuid::Uuid;
@@ -21,28 +21,38 @@ pub async fn cancel_expired_online_orders(pool: &PgPool) -> Result<usize, sqlx::
     let mut cancelled_count = 0usize;
     for (order_id,) in expired_ids {
         let mut tx = pool.begin().await?;
-        let res = atomic_cancel_and_restock_tx(
-            &mut tx,
-            order_id,
-            &["PENDING"],
-            Some("Quá hạn thanh toán Online"),
-            None,
+        // Atomic check including payment_status = 'UNPAID' and expires_at < NOW() to prevent TOCTOU race with webhook
+        let updated: Option<(Uuid,)> = sqlx::query_as(
+            r#"
+            UPDATE orders
+            SET order_status = 'CANCELLED',
+                cancel_reason = 'Quá hạn thanh toán Online',
+                updated_at = NOW()
+            WHERE id = $1
+              AND payment_method = 'ONLINE'
+              AND payment_status = 'UNPAID'
+              AND order_status = 'PENDING'
+              AND expires_at < NOW()
+            RETURNING id
+            "#,
         )
-        .await;
+        .bind(order_id)
+        .fetch_optional(&mut *tx)
+        .await?;
 
-        match res {
-            Ok(true) => {
-                tx.commit().await?;
-                cancelled_count += 1;
-            }
-            Ok(false) => {
-                tx.rollback().await?;
-            }
-            Err(err) => {
-                tracing::error!(order_id = %order_id, error = %err, "Failed to cancel expired order");
-                let _ = tx.rollback().await;
-            }
+        if updated.is_none() {
+            tx.rollback().await?;
+            continue;
         }
+
+        if let Err(err) = restock_order_items_tx(&mut tx, order_id).await {
+            tracing::error!(order_id = %order_id, error = %err, "Failed to restock expired order");
+            let _ = tx.rollback().await;
+            continue;
+        }
+
+        tx.commit().await?;
+        cancelled_count += 1;
     }
 
     Ok(cancelled_count)

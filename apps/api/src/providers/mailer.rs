@@ -50,12 +50,24 @@ impl ResendMailer {
     }
 }
 
+fn escape_html(input: &str) -> String {
+    input
+        .replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&#39;")
+}
+
 #[async_trait]
 impl Mailer for ResendMailer {
     async fn send_order_confirmation(&self, msg: OrderConfirmationEmail) {
         let html = format!(
             "<h2>Cảm ơn {} đã đặt hàng tại techSale!</h2><p>Mã đơn hàng: <strong>{}</strong></p><p>Phương thức thanh toán: {}</p><p>Tổng thanh toán: <strong>{} VNĐ</strong></p>",
-            msg.customer_name, msg.order_code, msg.payment_method, msg.total_amount
+            escape_html(&msg.customer_name),
+            escape_html(&msg.order_code),
+            escape_html(&msg.payment_method),
+            msg.total_amount
         );
 
         let res = self

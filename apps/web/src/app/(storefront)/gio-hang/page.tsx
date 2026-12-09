@@ -126,8 +126,8 @@ export default function CartPage() {
                         }
                       />
 
-                      <div className="w-28 text-right">
-                        <p className="text-base font-bold text-red-600 tabular-nums">
+                      <div className="shrink-0 text-right">
+                        <p className="whitespace-nowrap text-base font-bold text-red-600 tabular-nums">
                           {formatVnd(item.line_total)}
                         </p>
                       </div>

@@ -17,6 +17,14 @@ import { SpecTable } from "@/components/shared/spec-table";
 
 type ProductDetail = ApiSchemas["ProductDetailDto"];
 
+function sanitizeProductHtml(html: string): string {
+  return html
+    .replace(/<(script|iframe|object|embed|style|svg|math|form)[^>]*>[\s\S]*?<\/\1>/gi, "")
+    .replace(/<(script|iframe|object|embed|style|svg|math|form|link|meta)[^>]*\/?>/gi, "")
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/\s(href|src)\s*=\s*(["'])\s*(?:javascript|vbscript|data:text\/html)[^"']*\2/gi, ' $1="#"');
+}
+
 export function PdpClient({ product }: { product: ProductDetail }) {
   const router = useRouter();
   const { isAuthenticated } = useAuth();
@@ -374,9 +382,10 @@ export function PdpClient({ product }: { product: ProductDetail }) {
                 !descExpanded ? "max-h-[420px] overflow-hidden" : ""
               }`}
               dangerouslySetInnerHTML={{
-                __html:
+                __html: sanitizeProductHtml(
                   product.description ||
-                  `<p>${product.short_description || "Đang cập nhật mô tả chi tiết."}</p>`,
+                    `<p>${(product.short_description || "Đang cập nhật mô tả chi tiết.").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`
+                ),
               }}
             />
             {product.description && product.description.length > 260 && (

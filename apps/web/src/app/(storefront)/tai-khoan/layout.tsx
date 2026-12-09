@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { MapPin, Package, User } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { LogOut, MapPin, Package, User } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 
 const NAV_ITEMS = [
   { href: "/tai-khoan/ho-so", label: "Hồ sơ cá nhân", icon: User },
@@ -17,6 +19,15 @@ export default function AccountLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { logout } = useAuth();
+
+  const handleLogout = async () => {
+    await logout();
+    toast.success("Đã đăng xuất tài khoản");
+    router.push("/");
+    router.refresh();
+  };
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -42,6 +53,14 @@ export default function AccountLayout({
                 </Link>
               );
             })}
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="flex shrink-0 items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium text-rose-600 transition-colors hover:bg-rose-50 lg:mt-2 lg:border-t lg:border-slate-100 lg:pt-3"
+            >
+              <LogOut className="h-4 w-4" strokeWidth={1.75} />
+              <span>Đăng xuất</span>
+            </button>
           </nav>
         </aside>
 

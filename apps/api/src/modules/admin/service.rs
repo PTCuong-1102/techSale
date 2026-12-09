@@ -282,38 +282,51 @@ pub async fn presign_upload(
     req: PresignUploadRequest,
 ) -> Result<PresignUploadResponse, AppError> {
     const MAX_SIZE: u64 = 5_242_880;
-    const ALLOWED_TYPES: &[&str] = &["image/jpeg", "image/png", "image/webp", "image/avif"];
 
     if req.file_size == 0 || req.file_size > MAX_SIZE {
         return Err(AppError::invalid_input(
             "Dung lượng ảnh tối đa là 5MB.",
         ));
     }
-    if !ALLOWED_TYPES.contains(&req.content_type.as_str()) {
-        return Err(AppError::invalid_input(
-            "Chỉ hỗ trợ định dạng ảnh JPEG, PNG, WebP hoặc AVIF.",
-        ));
-    }
+    let ext = match req.content_type.as_str() {
+        "image/jpeg" => "jpg",
+        "image/png" => "png",
+        "image/webp" => "webp",
+        "image/avif" => "avif",
+        _ => {
+            return Err(AppError::invalid_input(
+                "Chỉ hỗ trợ định dạng ảnh JPEG, PNG, WebP hoặc AVIF.",
+            ));
+        }
+    };
 
-    let safe_name: String = req
+    let stem = req
         .file_name
+        .rsplit_once('.')
+        .map(|(s, _)| s)
+        .unwrap_or(&req.file_name);
+
+    let safe_stem: String = stem
         .chars()
         .map(|c| {
-            if c.is_ascii_alphanumeric() || c == '.' || c == '-' || c == '_' {
+            if c.is_ascii_alphanumeric() || c == '-' || c == '_' {
                 c.to_ascii_lowercase()
             } else {
                 '-'
             }
         })
         .collect();
+    let safe_stem = safe_stem.trim_matches('-');
+    let safe_stem = if safe_stem.is_empty() { "image" } else { safe_stem };
 
     let now = chrono::Utc::now();
     let key = format!(
-        "products/{}/{}/{}-{}",
+        "products/{}/{}/{}-{}.{}",
         now.format("%Y"),
         now.format("%m"),
         Uuid::new_v4(),
-        safe_name
+        safe_stem,
+        ext
     );
 
     let presigned = state

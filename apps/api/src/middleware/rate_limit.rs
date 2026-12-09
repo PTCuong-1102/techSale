@@ -17,11 +17,12 @@ pub struct RateLimitConfig {
     pub window_secs: u64,
 }
 
-fn extract_client_ip(req: &Request<Body>) -> String {
-    if let Some(forwarded) = req
-        .headers()
-        .get("x-forwarded-for")
-        .and_then(|v| v.to_str().ok())
+fn extract_client_ip(req: &Request<Body>, trust_proxy: bool) -> String {
+    if trust_proxy
+        && let Some(forwarded) = req
+            .headers()
+            .get("x-forwarded-for")
+            .and_then(|v| v.to_str().ok())
         && let Some(first) = forwarded.split(',').next()
     {
         let trimmed = first.trim();
@@ -40,13 +41,20 @@ pub async fn rate_limit_middleware(
     req: Request<Body>,
     next: Next,
 ) -> Result<Response, AppError> {
-    let ip = extract_client_ip(&req);
+    let ip = extract_client_ip(&req, state.config.trust_proxy);
     let key = format!("{}:{ip}", cfg.bucket);
     let now = Instant::now();
     let window = Duration::from_secs(cfg.window_secs);
 
     {
         let mut store = state.rate_limits.lock().await;
+        if store.len() > 2048 {
+            store.retain(|_, q| {
+                q.back()
+                    .map(|&t| now.duration_since(t) <= window)
+                    .unwrap_or(false)
+            });
+        }
         let entries = store.entry(key).or_default();
         while let Some(&front) = entries.front() {
             if now.duration_since(front) > window {

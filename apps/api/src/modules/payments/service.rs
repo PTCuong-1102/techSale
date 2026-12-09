@@ -23,18 +23,20 @@ struct OrderWebhookRow {
 }
 
 pub async fn process_webhook(state: &AppState, event: WebhookEvent) -> Result<(), AppError> {
-    // 1. Idempotency check
-    let existing_status: Option<(TransactionStatus,)> =
-        sqlx::query_as("SELECT status FROM payment_transactions WHERE provider_tx_id = $1")
-            .bind(&event.provider_tx_id)
-            .fetch_optional(&state.pool)
-            .await?;
+    let mut tx = state.pool.begin().await?;
+
+    // 1. Idempotency check inside transaction
+    let existing_status: Option<(TransactionStatus,)> = sqlx::query_as(
+        "SELECT status FROM payment_transactions WHERE provider_tx_id = $1 FOR UPDATE",
+    )
+    .bind(&event.provider_tx_id)
+    .fetch_optional(&mut *tx)
+    .await?;
 
     if matches!(existing_status, Some((TransactionStatus::Success,))) {
+        tx.rollback().await?;
         return Ok(());
     }
-
-    let mut tx = state.pool.begin().await?;
 
     let order_opt = if let Some(ref code) = event.order_code {
         sqlx::query_as::<_, OrderWebhookRow>(
@@ -125,7 +127,12 @@ pub async fn process_webhook(state: &AppState, event: WebhookEvent) -> Result<()
                 order_id, provider, provider_tx_id, amount, status, needs_review, raw_webhook_payload
             )
             VALUES ($1, $2, $3, $4, $5, $6, $7)
-            ON CONFLICT (provider_tx_id) DO NOTHING
+            ON CONFLICT (provider_tx_id) DO UPDATE
+            SET status = EXCLUDED.status,
+                needs_review = EXCLUDED.needs_review,
+                raw_webhook_payload = EXCLUDED.raw_webhook_payload,
+                updated_at = NOW()
+            WHERE payment_transactions.status <> 'SUCCESS'
             "#,
         )
         .bind(order.id)

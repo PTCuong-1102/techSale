@@ -34,6 +34,8 @@ pub struct Config {
     pub resend_api_key: Option<String>,
     pub resend_from: String,
     pub uploads_dir: String,
+    pub app_env: String,
+    pub trust_proxy: bool,
 }
 
 impl Config {
@@ -80,6 +82,12 @@ impl Config {
             resend_from: std::env::var("RESEND_FROM")
                 .unwrap_or_else(|_| "techSale <no-reply@techsale.vn>".into()),
             uploads_dir: std::env::var("UPLOADS_DIR").unwrap_or_else(|_| "uploads".into()),
+            app_env: std::env::var("APP_ENV")
+                .unwrap_or_else(|_| "development".into())
+                .to_lowercase(),
+            trust_proxy: std::env::var("TRUST_PROXY")
+                .map(|v| v == "true" || v == "1")
+                .unwrap_or(false),
         }
     }
 }
@@ -104,26 +112,42 @@ impl AppState {
             .build()
             .expect("reqwest client");
 
+        if config.app_env == "production" {
+            assert!(
+                config.jwt_secret.len() >= 32
+                    && !config.jwt_secret.starts_with("dev-super-secret"),
+                "Production requires a strong JWT_SECRET (>= 32 chars)"
+            );
+            assert!(
+                config.cookie_secure,
+                "Production requires COOKIE_SECURE=true"
+            );
+            assert_ne!(
+                config.payment_provider, "mock",
+                "Production cannot use PAYMENT_PROVIDER=mock"
+            );
+        }
+
         let payment: Arc<dyn PaymentProvider> = if config.payment_provider == "payos" {
-            if let (Some(cid), Some(akey), Some(ckey)) = (
-                config.payos_client_id.clone(),
-                config.payos_api_key.clone(),
-                config.payos_checksum_key.clone(),
-            ) {
-                Arc::new(PayOsProvider::new(
-                    http.clone(),
-                    cid,
-                    akey,
-                    ckey,
-                    config.web_public_url.clone(),
-                ))
-            } else {
-                tracing::warn!("PAYMENT_PROVIDER=payos requested but PayOS keys missing; falling back to MockPaymentProvider");
-                Arc::new(MockPaymentProvider::new(
-                    config.web_public_url.clone(),
-                    config.mock_payment_secret.clone(),
-                ))
-            }
+            let cid = config
+                .payos_client_id
+                .clone()
+                .expect("PAYMENT_PROVIDER=payos requires PAYOS_CLIENT_ID");
+            let akey = config
+                .payos_api_key
+                .clone()
+                .expect("PAYMENT_PROVIDER=payos requires PAYOS_API_KEY");
+            let ckey = config
+                .payos_checksum_key
+                .clone()
+                .expect("PAYMENT_PROVIDER=payos requires PAYOS_CHECKSUM_KEY");
+            Arc::new(PayOsProvider::new(
+                http.clone(),
+                cid,
+                akey,
+                ckey,
+                config.web_public_url.clone(),
+            ))
         } else {
             Arc::new(MockPaymentProvider::new(
                 config.web_public_url.clone(),

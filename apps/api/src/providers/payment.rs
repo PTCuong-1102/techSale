@@ -355,16 +355,16 @@ impl PaymentProvider for PayOsProvider {
         let provider_tx_id = data_obj
             .get("reference")
             .and_then(|v| v.as_str())
-            .map(ToString::to_string)
-            .unwrap_or_else(|| format!("payos-{payment_ref}"));
-        let code = raw_payload
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| AppError::invalid_input("Thiếu mã giao dịch reference trong webhook PayOS."))?
+            .to_string();
+
+        // Check code inside signed `data` object first (HMAC-protected), fallback to top-level only if absent
+        let signed_code = data_obj
             .get("code")
             .and_then(|v| v.as_str())
-            .unwrap_or_default();
-        let success_flag = raw_payload
-            .get("success")
-            .and_then(|v| v.as_bool())
-            .unwrap_or(code == "00");
+            .ok_or_else(|| AppError::invalid_input("Thiếu mã trạng thái code trong data PayOS."))?;
 
         Ok(WebhookEvent {
             provider: "PAYOS".to_string(),
@@ -372,7 +372,7 @@ impl PaymentProvider for PayOsProvider {
             payment_ref: Some(payment_ref),
             provider_tx_id,
             amount,
-            status: if success_flag && code == "00" {
+            status: if signed_code == "00" {
                 WebhookPaymentStatus::Success
             } else {
                 WebhookPaymentStatus::Failed

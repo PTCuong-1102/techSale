@@ -40,7 +40,12 @@ function LoginFormInner() {
   const [serverError, setServerError] = useState<string | null>(null);
 
   const rawCallback = searchParams.get("callbackUrl") || "/";
-  const callbackUrl = rawCallback.startsWith("/") ? rawCallback : "/";
+  const callbackUrl =
+    rawCallback.startsWith("/") &&
+    !rawCallback.startsWith("//") &&
+    !rawCallback.startsWith("/\\")
+      ? rawCallback
+      : "/";
 
   const {
     register,
