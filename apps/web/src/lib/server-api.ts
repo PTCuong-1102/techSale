@@ -12,9 +12,8 @@ export async function getServerApi() {
   return createClient<paths>({
     baseUrl: API_INTERNAL_URL,
     headers: token ? { cookie: `ts_token=${token}` } : {},
-    fetch: (input, init) =>
+    fetch: (input: Request) =>
       fetch(input, {
-        ...init,
         cache: "no-store",
       }),
   });

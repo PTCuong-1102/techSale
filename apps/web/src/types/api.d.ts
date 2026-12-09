@@ -11,9 +11,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_brands"];
+        get: operations["admin_list_brands"];
         put?: never;
-        post: operations["create_brand"];
+        post: operations["admin_create_brand"];
         delete?: never;
         options?: never;
         head?: never;
@@ -33,7 +33,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["update_brand"];
+        patch: operations["admin_update_brand"];
         trace?: never;
     };
     "/api/v1/admin/categories": {
@@ -43,9 +43,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_categories"];
+        get: operations["admin_list_categories"];
         put?: never;
-        post: operations["create_category"];
+        post: operations["admin_create_category"];
         delete?: never;
         options?: never;
         head?: never;
@@ -65,7 +65,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["update_category"];
+        patch: operations["admin_update_category"];
         trace?: never;
     };
     "/api/v1/admin/dashboard/low-stock": {
@@ -123,7 +123,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_orders"];
+        get: operations["admin_list_orders"];
         put?: never;
         post?: never;
         delete?: never;
@@ -139,7 +139,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_order"];
+        get: operations["admin_get_order"];
         put?: never;
         post?: never;
         delete?: never;
@@ -161,7 +161,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["update_order_status"];
+        patch: operations["admin_update_order_status"];
         trace?: never;
     };
     "/api/v1/admin/products": {
@@ -171,9 +171,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_products"];
+        get: operations["admin_list_products"];
         put?: never;
-        post: operations["create_product"];
+        post: operations["admin_create_product"];
         delete?: never;
         options?: never;
         head?: never;
@@ -187,8 +187,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_product"];
-        put: operations["update_product"];
+        get: operations["admin_get_product"];
+        put: operations["admin_update_product"];
         post?: never;
         delete?: never;
         options?: never;
@@ -209,7 +209,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["patch_product_status"];
+        patch: operations["admin_patch_product_status"];
         trace?: never;
     };
     "/api/v1/admin/uploads/presign": {
@@ -1710,7 +1710,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    list_brands: {
+    admin_list_brands: {
         parameters: {
             query?: never;
             header?: never;
@@ -1730,7 +1730,7 @@ export interface operations {
             };
         };
     };
-    create_brand: {
+    admin_create_brand: {
         parameters: {
             query?: never;
             header?: never;
@@ -1754,7 +1754,7 @@ export interface operations {
             };
         };
     };
-    update_brand: {
+    admin_update_brand: {
         parameters: {
             query?: never;
             header?: never;
@@ -1781,7 +1781,7 @@ export interface operations {
             };
         };
     };
-    list_categories: {
+    admin_list_categories: {
         parameters: {
             query?: never;
             header?: never;
@@ -1801,7 +1801,7 @@ export interface operations {
             };
         };
     };
-    create_category: {
+    admin_create_category: {
         parameters: {
             query?: never;
             header?: never;
@@ -1825,7 +1825,7 @@ export interface operations {
             };
         };
     };
-    update_category: {
+    admin_update_category: {
         parameters: {
             query?: never;
             header?: never;
@@ -1916,7 +1916,7 @@ export interface operations {
             };
         };
     };
-    list_orders: {
+    admin_list_orders: {
         parameters: {
             query?: {
                 status?: null | components["schemas"]["OrderStatus"];
@@ -1942,7 +1942,7 @@ export interface operations {
             };
         };
     };
-    get_order: {
+    admin_get_order: {
         parameters: {
             query?: never;
             header?: never;
@@ -1965,7 +1965,7 @@ export interface operations {
             };
         };
     };
-    update_order_status: {
+    admin_update_order_status: {
         parameters: {
             query?: never;
             header?: never;
@@ -1992,7 +1992,7 @@ export interface operations {
             };
         };
     };
-    list_products: {
+    admin_list_products: {
         parameters: {
             query?: {
                 q?: string | null;
@@ -2019,7 +2019,7 @@ export interface operations {
             };
         };
     };
-    create_product: {
+    admin_create_product: {
         parameters: {
             query?: never;
             header?: never;
@@ -2043,7 +2043,7 @@ export interface operations {
             };
         };
     };
-    get_product: {
+    admin_get_product: {
         parameters: {
             query?: never;
             header?: never;
@@ -2066,7 +2066,7 @@ export interface operations {
             };
         };
     };
-    update_product: {
+    admin_update_product: {
         parameters: {
             query?: never;
             header?: never;
@@ -2093,7 +2093,7 @@ export interface operations {
             };
         };
     };
-    patch_product_status: {
+    admin_patch_product_status: {
         parameters: {
             query?: never;
             header?: never;

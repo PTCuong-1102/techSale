@@ -1,0 +1,186 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { api, extractApiError } from "@/lib/api-client";
+import { useGuestCartStore } from "@/stores/guest-cart.store";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { toast } from "sonner";
+
+const loginSchema = z.object({
+  email: z.string().email("Email không hợp lệ"),
+  password: z.string().min(1, "Vui lòng nhập mật khẩu"),
+});
+
+type LoginFormValues = z.infer<typeof loginSchema>;
+
+function LoginFormInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const queryClient = useQueryClient();
+  const guestItems = useGuestCartStore((s) => s.items);
+  const clearGuestCart = useGuestCartStore((s) => s.clear);
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+
+  const rawCallback = searchParams.get("callbackUrl") || "/";
+  const callbackUrl = rawCallback.startsWith("/") ? rawCallback : "/";
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+  });
+
+  const onSubmit = async (values: LoginFormValues) => {
+    setServerError(null);
+    const { data, error } = await api.POST("/api/v1/auth/login", {
+      body: values,
+    });
+
+    if (error || !data) {
+      setServerError(extractApiError(error, "Đăng nhập thất bại.").message);
+      return;
+    }
+
+    if (guestItems.length > 0) {
+      const mergeRes = await api.POST("/api/v1/cart/merge", {
+        body: { items: guestItems },
+      });
+      clearGuestCart();
+      const warnings = mergeRes.data?.warnings ?? [];
+      for (const w of warnings) {
+        toast.warning(w);
+      }
+    }
+
+    await queryClient.invalidateQueries({ queryKey: ["auth"] });
+    await queryClient.invalidateQueries({ queryKey: ["cart"] });
+    toast.success(`Chào mừng ${data.data.full_name} quay trở lại!`);
+
+    if (callbackUrl === "/" && data.data.role === "ADMIN") {
+      router.push("/admin");
+    } else {
+      router.push(callbackUrl);
+    }
+    router.refresh();
+  };
+
+  return (
+    <Card className="border-slate-200 bg-white shadow-xs">
+      <CardHeader className="space-y-1">
+        <CardTitle className="text-xl font-bold text-slate-900">
+          Đăng nhập tài khoản
+        </CardTitle>
+        <CardDescription>
+          Nhập email và mật khẩu để tiếp tục mua sắm hoặc theo dõi đơn hàng.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          {serverError && (
+            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+              {serverError}
+            </div>
+          )}
+
+          <div className="space-y-1.5">
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              {...register("email")}
+            />
+            {errors.email && (
+              <p className="text-xs text-rose-600">{errors.email.message}</p>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="password">Mật khẩu</Label>
+            <div className="relative">
+              <Input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                placeholder="••••••••"
+                className="pr-10"
+                {...register("password")}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
+              </button>
+            </div>
+            {errors.password && (
+              <p className="text-xs text-rose-600">{errors.password.message}</p>
+            )}
+          </div>
+
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="h-10 w-full bg-blue-600 font-semibold hover:bg-blue-700"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                <span>Đang xử lý...</span>
+              </>
+            ) : (
+              "Đăng nhập"
+            )}
+          </Button>
+        </form>
+
+        <div className="mt-5 border-t border-slate-100 pt-4 text-center text-sm text-slate-600">
+          Chưa có tài khoản?{" "}
+          <Link
+            href={
+              callbackUrl !== "/"
+                ? `/dang-ky?callbackUrl=${encodeURIComponent(callbackUrl)}`
+                : "/dang-ky"
+            }
+            className="font-semibold text-blue-600 hover:underline"
+          >
+            Đăng ký ngay
+          </Link>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginFormInner />
+    </Suspense>
+  );
+}
