@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+  <rect width="500" height="500" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="452" height="452" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="44" y="44" width="110" height="28" rx="14" fill="#0F172A" fill-opacity="0.12"/>
+  <text x="99" y="62" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">XIAOMI</text>
+  <rect x="182" y="65" width="136" height="250" rx="24" fill="#0F172A" stroke="#334155" stroke-width="4"/>
+               <rect x="192" y="78" width="116" height="224" rx="16" fill="#0F172A" fill-opacity="0.15"/>
+               <rect x="225" y="84" width="50" height="10" rx="5" fill="#0F172A"/>
+               <circle cx="250" cy="180" r="32" fill="#0F172A" fill-opacity="0.25"/>
+               <circle cx="250" cy="180" r="16" fill="#0F172A" fill-opacity="0.8"/>
+  <text x="250" y="385" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Xiaomi 14 Ultra 5G Leica</text>
+  <text x="250" y="414" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#475569">16GB / 512GB • Đen Da</text>
+  <text x="250" y="446" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#94A3B8">techSale.vn • Chính hãng</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+  <rect width="500" height="500" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="452" height="452" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="44" y="44" width="110" height="28" rx="14" fill="#0F172A" fill-opacity="0.12"/>
+  <text x="99" y="62" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">SONY</text>
+  <path d="M165 205 C165 125 335 125 335 205" fill="none" stroke="#1E293B" stroke-width="14" stroke-linecap="round"/>
+               <rect x="146" y="192" width="38" height="72" rx="16" fill="#0F172A"/>
+               <rect x="316" y="192" width="38" height="72" rx="16" fill="#0F172A"/>
+               <circle cx="250" cy="220" r="24" fill="#0F172A" fill-opacity="0.18"/>
+  <text x="250" y="385" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Sony WH-1000XM5 Chống ồn Chủ động</text>
+  <text x="250" y="414" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#475569">Đen</text>
+  <text x="250" y="446" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#94A3B8">techSale.vn • Chính hãng</text>
+</svg>
