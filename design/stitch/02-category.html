@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Laptop Chính hãng - Danh mục &amp; Bộ lọc | techSale</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#dfe3e7",
+            "text-muted": "#475569",
+            "text-disabled": "#94A3B8",
+            "surface-bg": "#FFFFFF",
+            "on-tertiary-fixed": "#360f00",
+            "surface": "#faf8ff",
+            "status-amber": "#B45309",
+            "background": "#faf8ff",
+            "primary-hover": "#1D4ED8",
+            "outline": "#737686",
+            "surface-muted": "#F8FAFC",
+            "error": "#ba1a1a",
+            "on-primary-container": "#eeefff",
+            "outline-variant": "#c3c6d7",
+            "tertiary-fixed": "#ffdbcd",
+            "on-primary-fixed-variant": "#003ea8",
+            "secondary": "#5a5f62",
+            "tertiary-container": "#bc4800",
+            "status-sky": "#0369A1",
+            "surface-container-low": "#f3f3fe",
+            "on-secondary-fixed": "#171c1f",
+            "inverse-surface": "#2e3039",
+            "on-surface-variant": "#434655",
+            "on-surface": "#191b23",
+            "inverse-on-surface": "#f0f0fb",
+            "tertiary-fixed-dim": "#ffb596",
+            "surface-container": "#ededf9",
+            "inverse-primary": "#b4c5ff",
+            "on-secondary-fixed-variant": "#43474b",
+            "border-standard": "#E2E8F0",
+            "surface-container-high": "#e7e7f3",
+            "on-background": "#191b23",
+            "on-tertiary-container": "#ffede6",
+            "primary-soft": "#EFF6FF",
+            "secondary-fixed-dim": "#c3c7cb",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#00174b",
+            "surface-variant": "#e1e2ed",
+            "on-error": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "primary": "#004ac6",
+            "status-emerald": "#047857",
+            "surface-bright": "#faf8ff",
+            "tertiary": "#943700",
+            "surface-tint": "#0053db",
+            "primary-fixed-dim": "#b4c5ff",
+            "status-rose": "#BE123C",
+            "text-main": "#0F172A",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "price-accent": "#DC2626",
+            "primary-container": "#2563eb",
+            "on-secondary-container": "#5e6367",
+            "on-error-container": "#93000a",
+            "secondary-container": "#dce0e4",
+            "surface-dim": "#d9d9e5",
+            "surface-container-highest": "#e1e2ed",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "section-title": ["Be Vietnam Pro"],
+            "caption": ["Be Vietnam Pro"],
+            "display-hero": ["Be Vietnam Pro"],
+            "mono-code": ["JetBrains Mono"],
+            "card-title": ["Be Vietnam Pro"],
+            "price-card": ["Be Vietnam Pro"],
+            "page-title": ["Be Vietnam Pro"],
+            "body-base": ["Be Vietnam Pro"],
+            "price-pdp": ["Be Vietnam Pro"]
+          },
+          "fontSize": {
+            "section-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "display-hero": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "mono-code": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "card-title": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "price-card": ["18px", { "lineHeight": "24px", "fontWeight": "700" }],
+            "page-title": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-base": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "price-pdp": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface-muted text-text-main antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full h-16 bg-surface-bg border-b border-border-standard">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
+<div class="flex items-center gap-6 flex-1 min-w-0">
+<a class="text-page-title font-page-title text-text-main tracking-tight shrink-0" href="#">techSale</a>
+<nav class="hidden md:flex items-center gap-6 shrink-0">
+<a class="text-body-base font-body-base text-primary-container font-semibold border-b-2 border-primary-container pb-1 hover:text-primary-container transition-colors duration-150" href="#">Danh mục</a>
+</nav>
+<div class="relative flex-1 max-w-md hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[20px]" data-icon="search">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-muted border border-border-standard rounded-xl text-body-base font-body-base text-text-main placeholder:text-text-disabled focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors" placeholder="Tìm kiếm laptop, linh kiện, phụ kiện..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<button aria-label="Giỏ hàng" class="relative p-2 text-text-muted hover:text-primary-container transition-colors duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 bg-price-accent text-on-primary text-caption font-caption rounded-full flex items-center justify-center tabular-nums">2</span>
+</button>
+<a class="h-10 px-4 inline-flex items-center justify-center bg-primary-container hover:bg-primary-hover text-on-primary text-body-base font-body-base font-medium rounded-xl transition-colors duration-150 active:scale-95" href="#">
+          Đăng nhập
+        </a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Category Header -->
+<div class="mb-6">
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-caption font-caption text-text-muted mb-2">
+<a class="hover:text-primary-container transition-colors" href="#">Trang chủ</a>
+<span>/</span>
+<a class="hover:text-primary-container transition-colors" href="#">Laptop</a>
+<span>/</span>
+<span class="text-text-main font-medium">Laptop Văn phòng &amp; Mỏng nhẹ</span>
+</nav>
+<div class="flex flex-wrap items-baseline gap-3">
+<h1 class="text-page-title font-page-title text-text-main">Laptop Chính hãng</h1>
+<span class="text-body-base font-body-base text-text-muted tabular-nums">Tìm thấy 24 sản phẩm</span>
+</div>
+</div>
+<!-- 2-Column Layout -->
+<div class="flex flex-col lg:flex-row items-start gap-6">
+<!-- Left Column: Filter Sidebar -->
+<aside class="w-full lg:w-[260px] shrink-0 bg-surface-bg border border-border-standard rounded-full p-5 space-y-6">
+<!-- Brand Filter -->
+<div>
+<h2 class="text-card-title font-card-title text-text-main mb-3">Thương hiệu</h2>
+<div class="space-y-2.5">
+<label class="flex items-center gap-2.5 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded border-border-standard text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span class="text-body-base font-body-base text-text-main group-hover:text-primary-container transition-colors">Apple</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer group">
+<input class="w-4 h-4 rounded border-border-standard text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span class="text-body-base font-body-base text-text-muted group-hover:text-primary-container transition-colors">Dell</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer group">
+<input class="w-4 h-4 rounded border-border-standard text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span class="text-body-base font-body-base text-text-muted group-hover:text-primary-container transition-colors">Asus</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer group">
+<input class="w-4 h-4 rounded border-border-standard text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span class="text-body-base font-body-base text-text-muted group-hover:text-primary-container transition-colors">Lenovo</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer group">
+<input class="w-4 h-4 rounded border-border-standard text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span class="text-body-base font-body-base text-text-muted group-hover:text-primary-container transition-colors">HP</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer group">
+<input class="w-4 h-4 rounded border-border-standard text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span class="text-body-base font-body-base text-text-muted group-hover:text-primary-container transition-colors">Acer</span>
+</label>
+</div>
+</div>
+<hr class="border-border-standard"/>
+<!-- Price Range Filter -->
+<div>
+<h2 class="text-card-title font-card-title text-text-main mb-3">Khoảng giá</h2>
+<div class="grid grid-cols-2 gap-2 mb-3">
+<button class="px-2.5 py-2 text-caption font-caption text-text-muted bg-surface-bg border border-border-standard rounded-xl hover:border-primary-container hover:text-primary-container transition-colors text-center" type="button">
+              Dưới 10 triệu
+            </button>
+<button class="px-2.5 py-2 text-caption font-caption font-semibold text-primary-container bg-primary-soft border border-primary-container rounded-xl text-center" type="button">
+              10 - 20 triệu
+            </button>
+<button class="px-2.5 py-2 text-caption font-caption text-text-muted bg-surface-bg border border-border-standard rounded-xl hover:border-primary-container hover:text-primary-container transition-colors text-center" type="button">
+              20 - 30 triệu
+            </button>
+<button class="px-2.5 py-2 text-caption font-caption text-text-muted bg-surface-bg border border-border-standard rounded-xl hover:border-primary-container hover:text-primary-container transition-colors text-center" type="button">
+              Trên 30 triệu
+            </button>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-full h-9 px-2.5 bg-surface-muted border border-border-standard rounded-xl text-caption font-caption text-text-main placeholder:text-text-disabled tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" placeholder="Giá từ" type="text"/>
+<span class="text-text-disabled">-</span>
+<input class="w-full h-9 px-2.5 bg-surface-muted border border-border-standard rounded-xl text-caption font-caption text-text-main placeholder:text-text-disabled tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" placeholder="Giá đến" type="text"/>
+</div>
+</div>
+<hr class="border-border-standard"/>
+<!-- Stock Status Filter -->
+<div>
+<h2 class="text-card-title font-card-title text-text-main mb-3">Tình trạng kho</h2>
+<label class="flex items-center justify-between gap-3 cursor-pointer">
+<span class="text-body-base font-body-base text-text-main">Chỉ hiển thị sản phẩm còn hàng</span>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-bg transition duration-200 ease-in-out"></span>
+</button>
+</label>
+</div>
+</aside>
+<!-- Right Column: Toolbar & Product Grid -->
+<div class="flex-1 min-w-0 w-full">
+<!-- Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-border-standard">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-soft border border-primary-container/30 text-primary-container text-caption font-caption rounded-full">
+              Apple
+              <button aria-label="Xóa bộ lọc Apple" class="hover:text-primary-hover font-semibold" type="button">×</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-soft border border-primary-container/30 text-primary-container text-caption font-caption rounded-full">
+              10 - 20 triệu
+              <button aria-label="Xóa bộ lọc 10 - 20 triệu" class="hover:text-primary-hover font-semibold" type="button">×</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-soft border border-primary-container/30 text-primary-container text-caption font-caption rounded-full">
+              Còn hàng
+              <button aria-label="Xóa bộ lọc Còn hàng" class="hover:text-primary-hover font-semibold" type="button">×</button>
+</span>
+<a class="text-caption font-caption text-text-muted hover:text-primary-container underline underline-offset-2 ml-1 transition-colors" href="#">
+              Xóa tất cả bộ lọc
+            </a>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<label class="text-caption font-caption text-text-muted" for="sort-select">Sắp xếp:</label>
+<select class="h-9 pl-3 pr-8 bg-surface-bg border border-border-standard rounded-xl text-body-base font-body-base text-text-main focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="sort-select">
+<option value="newest">Mới nhất</option>
+<option value="price-asc">Giá tăng dần</option>
+<option value="price-desc">Giá giảm dần</option>
+</select>
+</div>
+</div>
+<!-- Product Grid (3x3) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- Card 1 -->
+<article class="group bg-surface-bg border border-border-standard rounded-full p-4 flex flex-col hover:border-primary-container/50 hover:shadow-md transition-all duration-150">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center overflow-hidden">
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-price-accent text-on-primary text-caption font-caption font-semibold rounded-full tabular-nums">-12%</span>
+<img class="w-full h-full object-contain" data-alt="Minimalist studio product photography of a sleek silver MacBook Air M2 13-inch laptop open at a slight angle on a clean light gray surface. High-key soft white lighting, crisp metallic edges, sharp focus, Precision Tech Minimalism aesthetic with neutral white and slate tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrRIPm6Bw1WhGDTt9RUVdmHxRj64TNYBHDnM2QILazNRRB_S0uXJN3DdynOedNZmdjXuYE9ytil6iUHx3w_Y72j6MfCXopSfLzljv8Yy6rIhvLqQk8MNISsiH1TA_T23KFIhpku7Uq9ga3oijUnjMjOPRnihXngRHrc44cjz80dRSNXEh6r3amH2YQbr2TugbiZM_rHNbYl0onegcSAgdXo-ZidaMb7NxFBSLkRuqwoXheDInCZV2RJGe0DyxVfg"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider mb-1">APPLE</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mb-3 flex-1 group-hover:text-primary-container transition-colors">
+              MacBook Air M2 13 inch 16GB/256GB
+            </h3>
+<div class="flex items-baseline gap-2 flex-wrap">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">19.490.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">22.190.000₫</span>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="group bg-surface-bg border border-border-standard rounded-full p-4 flex flex-col hover:border-primary-container/50 hover:shadow-md transition-all duration-150">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center overflow-hidden">
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-price-accent text-on-primary text-caption font-caption font-semibold rounded-full tabular-nums">-10%</span>
+<img class="w-full h-full object-contain" data-alt="Minimalist studio product photography of a modern Dell Inspiron 14 Plus laptop in matte silver aluminum finish, resting on a bright light-mode studio surface. Crisp high-key lighting, clean architectural lines, Precision Tech Minimalism style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3YajrIVh9wc_Qgc8o3N0lox8VpRb7y1qopCskz6wvbZfFuHxaSAUiWpKgFO6CrdYW_VslBL0nAGAcHtn2pNnesbl7GntHddq5UCGu5LEqEx_JysPxjX5SY78CJL41l1Ruqzqrhu7fQOxsd4buSnPLPoEZnrtkBrFWMNbrs8T3Gy6_nZUjhLQDsFnKgRRW9r-LaET55n3QBEixh-T8HJ_OXz7DGlhxN5oAMS5nkKtlelAX762gs235k56nSUwPUA"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider mb-1">DELL</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mb-3 flex-1 group-hover:text-primary-container transition-colors">
+              Dell Inspiron 14 Plus
+            </h3>
+<div class="flex items-baseline gap-2 flex-wrap">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">17.990.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">19.990.000₫</span>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="group bg-surface-bg border border-border-standard rounded-full p-4 flex flex-col hover:border-primary-container/50 hover:shadow-md transition-all duration-150">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center overflow-hidden">
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-price-accent text-on-primary text-caption font-caption font-semibold rounded-full tabular-nums">-15%</span>
+<img class="w-full h-full object-contain" data-alt="Minimalist studio product photography of an ultra-thin ASUS Zenbook 14 OLED laptop in dark slate gray, displaying a vibrant crisp screen on a clean white-gray background. Soft diffused studio lighting, Precision Tech Minimalism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKGKX7u2yAwedu0UeGfyNKD-17_dwFCDMv2pcSaZtPUFtolNeOgyxJNpV5zeuTKzC4VJHy4qN_Utbuh26wZbpJiKUmIWVX18_Uk8sQj1ixqOX9fRUDvTHNqQqhvJyjAip1B3jFfWsmIbUNN1u8YITrvvhGY29ynINPGeuha1BRDdNgaaJ10SLR65q_Ygdv6it4xF1nTDVYfDeineL9TjjhmglcFqE59-VU7WK2MYtnOz7Av4ntgfmYaMvsFEQWSg"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider mb-1">ASUS</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mb-3 flex-1 group-hover:text-primary-container transition-colors">
+              ASUS Zenbook 14 OLED
+            </h3>
+<div class="flex items-baseline gap-2 flex-wrap">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">18.690.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">21.990.000₫</span>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="group bg-surface-bg border border-border-standard rounded-full p-4 flex flex-col hover:border-primary-container/50 hover:shadow-md transition-all duration-150">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center overflow-hidden">
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-price-accent text-on-primary text-caption font-caption font-semibold rounded-full tabular-nums">-10%</span>
+<img class="w-full h-full object-contain" data-alt="Minimalist studio product photography of a Lenovo IdeaPad Slim 5 laptop in cloud gray aluminum, angled cleanly on a light neutral studio backdrop. High-key soft lighting, sharp hardware details, Precision Tech Minimalism style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOMcqsepiOTKpmW2tA5Fsh_fNI05kHo62ZV5htOEKqhZ0rVBetabqBo09bieC3uB92B4Z9Dj3b6t73lx2q-N9SRGcBi4A2bSI6XeDDPAOLQ1mhDI4k1V7cdXh_SRSOrpcmoNneIRMAzwIW068h37e3lz_tKl1S1o7lXm-d1Bhwv21xT05WK-erdF2TsHGtlvwgOVTansCCglnCREy1b1e9bTdmBjsklzKteUHJNVybBIzBC39g9QkomS96WO5Ceg"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider mb-1">LENOVO</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mb-3 flex-1 group-hover:text-primary-container transition-colors">
+              Lenovo IdeaPad Slim 5
+            </h3>
+<div class="flex items-baseline gap-2 flex-wrap">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">15.290.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">16.990.000₫</span>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="group bg-surface-bg border border-border-standard rounded-full p-4 flex flex-col hover:border-primary-container/50 hover:shadow-md transition-all duration-150">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center overflow-hidden">
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-price-accent text-on-primary text-caption font-caption font-semibold rounded-full tabular-nums">-12%</span>
+<img class="w-full h-full object-contain" data-alt="Minimalist studio product photography of an ultralight HP Pavilion Aero 13 laptop in natural silver finish on a clean light-mode studio surface. Crisp shadows, modern engineering aesthetic, Precision Tech Minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIPJKeWIJUKTNL1S9McHIDmKEKrfLHDif_RR_GlMcg5lgruXfitAU5tOnjqDQOrusWhLaHlr1JmOj1PC-qes5pZ1ebbAh8Fd8aHGLKconlZtFU3pdP8Pcm0F4XOTOT48ZPRDqTh-oMYQ3zehL3DKe-S4LoIsxoJRend6DuZD7_hXmuaPczXbG_hra--zaLajO3GyC0p9-z3TsNP_fHIP0e1EY2J4o2W8WfstK84UAwlD6lI_RqqCHvnBEeRBa6vA"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider mb-1">HP</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mb-3 flex-1 group-hover:text-primary-container transition-colors">
+              HP Pavilion Aero 13
+            </h3>
+<div class="flex items-baseline gap-2 flex-wrap">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">16.490.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">18.790.000₫</span>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="group bg-surface-bg border border-border-standard rounded-full p-4 flex flex-col hover:border-primary-container/50 hover:shadow-md transition-all duration-150">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center overflow-hidden">
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-price-accent text-on-primary text-caption font-caption font-semibold rounded-full tabular-nums">-15%</span>
+<img class="w-full h-full object-contain" data-alt="Minimalist studio product photography of an Acer Swift Go 14 thin-and-light laptop in brushed silver aluminum, positioned on a bright neutral studio background. High-key lighting, crisp edges, Precision Tech Minimalism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7oPzstB0XwXT6zIUQOwWHbPscVj7lUaM3lZTvbOPWqxOztpcDqz7GB7_UqUIWHB73Mg4Yzk744jvRyLdp1WGMCVPPBSEIPq1LsdZvJMtHLH5m5CdCpjCVYfqJ3NO3jlN2L_SesRNXwyPe-6TkNCyI6lTHFofrN_aAy5Q3pE82ChYdUgxGNbu2Ur4Kk8Vfo6Wrn_tmjG03Ut5kMfhG-PvqNiut64DnWwT_xhWD_UowlsHyWwEgpZMQalkby7ba0A"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider mb-1">ACER</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mb-3 flex-1 group-hover:text-primary-container transition-colors">
+              Acer Swift Go 14
+            </h3>
+<div class="flex items-baseline gap-2 flex-wrap">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">16.990.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">19.990.000₫</span>
+</div>
+</article>
+<!-- Card 7 -->
+<article class="group bg-surface-bg border border-border-standard rounded-full p-4 flex flex-col hover:border-primary-container/50 hover:shadow-md transition-all duration-150">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center overflow-hidden">
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-price-accent text-on-primary text-caption font-caption font-semibold rounded-full tabular-nums">-10%</span>
+<img class="w-full h-full object-contain" data-alt="Minimalist studio product photography of a midnight-colored MacBook Air M3 13-inch laptop open on a pristine light-mode studio surface. Soft white diffused lighting, sleek anodized aluminum finish, Precision Tech Minimalism style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSf3Vg1Do9_ULXpxgvQpjX1_wicEOsCpoqKbCjPaJrDKATLmZNi2HzlfthPz9tAAtWg_hLJ6EZTPDi8UyWoQwj1E1u_MS15wJyQyFC6cNnQX-1ftqc8Ejk8d-QgeVsrmkJCdJahtIUWu0RGXp95-bcGiNErI53wCXwqzqVrukoHphD0HZPRi2h-4L_Ptb0pieMSevF8XcWIcz91sCuRVttuUKU5CqcsbhdSMK_iW6CveNTpvJgpA4HRcmuU2bt9Q"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider mb-1">APPLE</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mb-3 flex-1 group-hover:text-primary-container transition-colors">
+              MacBook Air M3 13 inch
+            </h3>
+<div class="flex items-baseline gap-2 flex-wrap">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">24.990.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">27.790.000₫</span>
+</div>
+</article>
+<!-- Card 8 -->
+<article class="group bg-surface-bg border border-border-standard rounded-full p-4 flex flex-col hover:border-primary-container/50 hover:shadow-md transition-all duration-150">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center overflow-hidden">
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-price-accent text-on-primary text-caption font-caption font-semibold rounded-full tabular-nums">-12%</span>
+<img class="w-full h-full object-contain" data-alt="Minimalist studio product photography of a flagship Dell XPS 13 9340 laptop in platinum silver CNC-machined aluminum with edge-to-edge display on a clean white-gray studio surface. High-key lighting, Precision Tech Minimalism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1S9nkNxM-3Kc3Se4n21090tgUOiaE8S4b8LJSKk5KZr-XlQuPnkgsFU-Rk2QgcJsrX8LLLta0b9WJeEKETpeY-yW_fWfx05tCZ3mjCCm77vlkHJzYpAbQ4yeZvENaTm8XBqfQP-9YRFt1wZ-tfljsBsKSmrOCeIC6fkmbt_ABErGKHfQoCBP2_I243Jhp04heHF7B6lun9dlbCdDZ3nPZKDzKzPKIc-bmdPnZ6SYWl9Qud6PZyXRJNB3P0oD2Og"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider mb-1">DELL</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mb-3 flex-1 group-hover:text-primary-container transition-colors">
+              Dell XPS 13 9340
+            </h3>
+<div class="flex items-baseline gap-2 flex-wrap">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">34.990.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">39.790.000₫</span>
+</div>
+</article>
+<!-- Card 9 -->
+<article class="group bg-surface-bg border border-border-standard rounded-full p-4 flex flex-col hover:border-primary-container/50 hover:shadow-md transition-all duration-150">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center overflow-hidden">
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-price-accent text-on-primary text-caption font-caption font-semibold rounded-full tabular-nums">-15%</span>
+<img class="w-full h-full object-contain" data-alt="Minimalist studio product photography of an ASUS Vivobook S 14 laptop in cool silver metallic finish, resting on a bright light-mode studio surface. Crisp architectural shadows, Precision Tech Minimalism style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBESjLS0hAsEevxGB0AH6kFhN_xlqsdPyWmChboZvMzceWWAxQpVsAvh1pRAhhdf2juxjDJHrrK8q1IbFaEIor-5Ttfc6MJP747jKxnqSNiyanHSSLqWyW_fRoD26rLti23zZJ-4LL2kcTBZae4dGlKjrYf2-Az42nYu30M7B60BHQAf6KKavR3JLkXVYda6VTdXRElN2Ku7VD-INxzCwRUDO9UhLrAe6XMmrxY17mkU6js-SHeYn75wq9jxRCu4g"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider mb-1">ASUS</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mb-3 flex-1 group-hover:text-primary-container transition-colors">
+              ASUS Vivobook S 14
+            </h3>
+<div class="flex items-baseline gap-2 flex-wrap">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">16.150.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">18.990.000₫</span>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<nav aria-label="Phân trang" class="mt-8 flex items-center justify-center gap-2">
+<button class="h-9 px-3 inline-flex items-center justify-center bg-surface-bg border border-border-standard rounded-xl text-body-base font-body-base text-text-muted hover:border-primary-container hover:text-primary-container transition-colors" type="button">
+            Trước
+          </button>
+<button aria-current="page" class="h-9 w-9 inline-flex items-center justify-center bg-primary-container text-on-primary rounded-xl text-body-base font-body-base font-semibold tabular-nums" type="button">
+            1
+          </button>
+<button class="h-9 w-9 inline-flex items-center justify-center bg-surface-bg border border-border-standard rounded-xl text-body-base font-body-base text-text-main hover:border-primary-container hover:text-primary-container transition-colors tabular-nums" type="button">
+            2
+          </button>
+<button class="h-9 w-9 inline-flex items-center justify-center bg-surface-bg border border-border-standard rounded-xl text-body-base font-body-base text-text-main hover:border-primary-container hover:text-primary-container transition-colors tabular-nums" type="button">
+            3
+          </button>
+<button class="h-9 px-3 inline-flex items-center justify-center bg-surface-bg border border-border-standard rounded-xl text-body-base font-body-base text-text-main hover:border-primary-container hover:text-primary-container transition-colors" type="button">
+            Sau
+          </button>
+</nav>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-bg border-t border-border-standard mt-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div>
+<span class="text-section-title font-section-title text-text-main block mb-2">techSale</span>
+<p class="text-body-base font-body-base text-text-muted">Nền tảng thương mại điện tử thiết bị công nghệ chính hãng.</p>
+</div>
+<div class="flex flex-col gap-2.5">
+<a class="text-body-base font-body-base text-text-muted hover:text-primary-container transition-colors duration-150" href="#">Về techSale</a>
+<a class="text-body-base font-body-base text-text-muted hover:text-primary-container transition-colors duration-150" href="#">Chính sách bảo hành</a>
+<a class="text-body-base font-body-base text-text-muted hover:text-primary-container transition-colors duration-150" href="#">Hỗ trợ khách hàng</a>
+</div>
+<div class="md:text-right flex flex-col justify-end">
+<p class="text-caption font-caption text-text-muted">© 2025 techSale. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</body></html>

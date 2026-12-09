@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>techSale Admin — Tổng quan Kinh doanh</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#faf8ff",
+            "on-secondary-fixed-variant": "#43474b",
+            "surface-bg": "#FFFFFF",
+            "surface-dim": "#d9d9e5",
+            "surface-variant": "#e1e2ed",
+            "tertiary-container": "#bc4800",
+            "primary-fixed-dim": "#b4c5ff",
+            "on-secondary-container": "#5e6367",
+            "inverse-primary": "#b4c5ff",
+            "background": "#faf8ff",
+            "surface-container-highest": "#e1e2ed",
+            "tertiary": "#943700",
+            "outline": "#737686",
+            "secondary-container": "#dce0e4",
+            "status-emerald": "#047857",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#ffede6",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#191b23",
+            "primary-soft": "#EFF6FF",
+            "inverse-on-surface": "#f0f0fb",
+            "primary-hover": "#1D4ED8",
+            "price-accent": "#DC2626",
+            "error-container": "#ffdad6",
+            "on-primary-fixed": "#00174b",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "tertiary-fixed-dim": "#ffb596",
+            "inverse-surface": "#2e3039",
+            "status-rose": "#BE123C",
+            "text-disabled": "#94A3B8",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#171c1f",
+            "primary": "#004ac6",
+            "on-tertiary-fixed": "#360f00",
+            "text-main": "#0F172A",
+            "primary-fixed": "#dbe1ff",
+            "surface-tint": "#0053db",
+            "secondary-fixed-dim": "#c3c7cb",
+            "surface-muted": "#F8FAFC",
+            "primary-container": "#2563eb",
+            "on-primary-container": "#eeefff",
+            "surface-bright": "#faf8ff",
+            "error": "#ba1a1a",
+            "text-muted": "#475569",
+            "outline-variant": "#c3c6d7",
+            "tertiary-fixed": "#ffdbcd",
+            "border-standard": "#E2E8F0",
+            "surface-container-high": "#e7e7f3",
+            "on-background": "#191b23",
+            "surface-container-low": "#f3f3fe",
+            "secondary-fixed": "#dfe3e7",
+            "on-error-container": "#93000a",
+            "secondary": "#5a5f62",
+            "on-surface-variant": "#434655",
+            "on-primary-fixed-variant": "#003ea8",
+            "status-sky": "#0369A1",
+            "on-primary": "#ffffff",
+            "status-amber": "#B45309",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#ededf9"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "caption": ["Be Vietnam Pro"],
+            "display-hero": ["Be Vietnam Pro"],
+            "page-title": ["Be Vietnam Pro"],
+            "price-pdp": ["Be Vietnam Pro"],
+            "body-base": ["Be Vietnam Pro"],
+            "mono-code": ["JetBrains Mono"],
+            "section-title": ["Be Vietnam Pro"],
+            "card-title": ["Be Vietnam Pro"],
+            "price-card": ["Be Vietnam Pro"]
+          },
+          "fontSize": {
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "display-hero": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "page-title": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "price-pdp": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "body-base": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "mono-code": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "section-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "card-title": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "price-card": ["18px", { "lineHeight": "24px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface-muted text-text-main antialiased min-h-screen flex">
+<!-- Fixed Left Sidebar (240px) -->
+<aside class="fixed inset-y-0 left-0 w-[240px] bg-surface-bg border-r border-border-standard flex flex-col z-30">
+<!-- Brand Header -->
+<div class="h-[56px] px-5 border-b border-border-standard flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-page-title text-page-title text-text-main tracking-tight">techSale</span>
+<span class="px-2 py-0.5 text-caption font-caption bg-primary-soft text-primary-container border border-primary-fixed rounded-lg">Admin</span>
+</div>
+</div>
+<!-- Vertical Navigation -->
+<nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary-soft text-primary-container font-semibold text-body-base transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Tổng quan</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-text-muted hover:bg-surface-muted hover:text-text-main font-body-base text-body-base transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span>Đơn hàng</span>
+</div>
+<span class="px-2 py-0.5 text-caption font-caption tabular-nums bg-tertiary-fixed/40 text-status-amber border border-status-amber/25 rounded-full">12</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-muted hover:bg-surface-muted hover:text-text-main font-body-base text-body-base transition-colors" href="#">
+<span class="material-symbols-outlined">devices</span>
+<span>Sản phẩm</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-muted hover:bg-surface-muted hover:text-text-main font-body-base text-body-base transition-colors" href="#">
+<span class="material-symbols-outlined">category</span>
+<span>Danh mục</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-muted hover:bg-surface-muted hover:text-text-main font-body-base text-body-base transition-colors" href="#">
+<span class="material-symbols-outlined">verified</span>
+<span>Thương hiệu</span>
+</a>
+</nav>
+<!-- Sidebar Footer -->
+<div class="p-3 border-t border-border-standard">
+<a class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-border-standard bg-surface-bg text-text-main hover:bg-surface-muted font-body-base text-body-base font-medium transition-colors" href="/">
+<span>← Về cửa hàng</span>
+</a>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="flex-1 pl-[240px] flex flex-col min-w-0">
+<!-- Topbar (56px) -->
+<header class="sticky top-0 z-20 h-[56px] bg-surface-bg border-b border-border-standard px-6 flex items-center justify-between">
+<!-- Left: Breadcrumb -->
+<div class="flex items-center gap-2 text-body-base font-body-base">
+<span class="text-text-muted">Quản trị</span>
+<span class="text-text-disabled">/</span>
+<span class="text-text-main font-medium">Tổng quan</span>
+</div>
+<!-- Right: Admin Info & Logout -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-body-base font-body-base text-text-muted">
+<span class="material-symbols-outlined text-text-muted">account_circle</span>
+<span>Quản trị viên (<span class="text-text-main font-medium">admin@techsale.vn</span>)</span>
+</div>
+<button class="px-3 py-1.5 rounded-xl border border-border-standard bg-surface-bg text-text-main hover:bg-surface-muted text-caption font-caption transition-colors" type="button">
+          Đăng xuất
+        </button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-6 space-y-6 max-w-[1600px] w-full mx-auto">
+<!-- Page Title -->
+<div class="flex items-center justify-between">
+<h1 class="font-page-title text-page-title text-text-main">Tổng quan Kinh doanh</h1>
+</div>
+<!-- Row 1: 4 KPI Cards -->
+<section class="grid grid-cols-4 gap-4">
+<!-- KPI 1: Tổng doanh thu -->
+<div class="bg-surface-bg border border-border-standard rounded-xl p-5 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between gap-2">
+<span class="text-body-base font-body-base text-text-muted font-medium">Tổng doanh thu</span>
+<select class="text-caption font-caption text-text-main bg-surface-bg border border-border-standard rounded-xl px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-primary-container" id="revenuePeriodSelect">
+<option selected="" value="7d">7 ngày qua</option>
+<option value="30d">30 ngày qua</option>
+</select>
+</div>
+<div>
+<div class="font-price-pdp text-price-pdp text-text-main tabular-nums" id="kpiRevenueValue">482.500.000₫</div>
+<div class="mt-1 text-caption font-caption text-status-emerald tabular-nums" id="kpiRevenueDelta">+14,2% so với kỳ trước</div>
+</div>
+</div>
+<!-- KPI 2: Đơn hàng chờ xử lý -->
+<div class="bg-surface-bg border border-border-standard rounded-xl p-5 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-body-base font-body-base text-text-muted font-medium">Đơn hàng chờ xử lý</span>
+</div>
+<div>
+<div class="font-price-pdp text-price-pdp text-text-main tabular-nums">12</div>
+<a class="mt-1 inline-block text-caption font-caption text-primary-container hover:text-primary-hover font-medium transition-colors" href="#">
+              Xem đơn PENDING -&gt;
+            </a>
+</div>
+</div>
+<!-- KPI 3: Sản phẩm đang kinh doanh -->
+<div class="bg-surface-bg border border-border-standard rounded-xl p-5 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-body-base font-body-base text-text-muted font-medium">Sản phẩm đang kinh doanh</span>
+</div>
+<div>
+<div class="font-price-pdp text-price-pdp text-text-main tabular-nums">148</div>
+<div class="mt-1 text-caption font-caption text-text-muted">Thuộc 6 danh mục</div>
+</div>
+</div>
+<!-- KPI 4: Biến thể sắp hết hàng -->
+<div class="bg-surface-bg border border-border-standard rounded-xl p-5 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-body-base font-body-base text-text-muted font-medium">Biến thể sắp hết hàng</span>
+</div>
+<div>
+<div class="font-price-pdp text-price-pdp text-status-amber tabular-nums">7</div>
+<div class="mt-1 text-caption font-caption text-text-muted">Tồn kho &lt;= 5 sản phẩm</div>
+</div>
+</div>
+</section>
+<!-- Row 2: 60% Chart / 40% Low Stock Alert -->
+<section class="grid grid-cols-12 gap-5">
+<!-- Left 60% (7 cols): Biểu đồ Doanh thu theo ngày -->
+<div class="col-span-7 bg-surface-bg border border-border-standard rounded-xl p-5 flex flex-col">
+<div class="flex items-center justify-between mb-5">
+<h2 class="font-card-title text-card-title text-text-main">Biểu đồ Doanh thu theo ngày</h2>
+<span class="text-caption font-caption text-text-muted">Đơn vị: Triệu đồng (VNĐ)</span>
+</div>
+<!-- Chart Container -->
+<div class="relative flex-1 min-h-[240px] flex flex-col justify-end pt-4">
+<!-- Y-Axis & Gridlines -->
+<div class="relative h-[200px] flex">
+<!-- Y-Axis Labels -->
+<div class="w-12 pr-3 flex flex-col justify-between text-right text-caption font-caption text-text-muted tabular-nums select-none">
+<span>100tr</span>
+<span>75tr</span>
+<span>50tr</span>
+<span>25tr</span>
+<span>0tr</span>
+</div>
+<!-- Plot Area -->
+<div class="flex-1 relative border-l border-b border-border-standard">
+<!-- Horizontal Gridlines -->
+<div class="absolute inset-x-0 top-0 border-t border-border-standard"></div>
+<div class="absolute inset-x-0 top-1/4 border-t border-border-standard"></div>
+<div class="absolute inset-x-0 top-2/4 border-t border-border-standard"></div>
+<div class="absolute inset-x-0 top-3/4 border-t border-border-standard"></div>
+<!-- Bars Grid -->
+<div class="relative z-10 h-full grid grid-cols-7 gap-4 px-4 items-end" id="revenueChartBars">
+<!-- Bars injected by JS -->
+</div>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="flex mt-2.5">
+<div class="w-12"></div>
+<div class="flex-1 grid grid-cols-7 gap-4 px-4 text-center text-caption font-caption text-text-muted tabular-nums" id="revenueChartLabels">
+<!-- Labels injected by JS -->
+</div>
+</div>
+</div>
+</div>
+<!-- Right 40% (5 cols): Cảnh báo Tồn kho thấp -->
+<div class="col-span-5 bg-surface-bg border border-border-standard rounded-xl p-5 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-card-title text-card-title text-text-main">Cảnh báo Tồn kho thấp</h2>
+<span class="text-caption font-caption text-text-muted">Ưu tiên nhập hàng</span>
+</div>
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-standard text-caption font-caption text-text-muted">
+<th class="py-2.5 pr-3 font-medium">Mã SKU</th>
+<th class="py-2.5 px-2 font-medium">Sản phẩm &amp; Biến thể</th>
+<th class="py-2.5 px-2 font-medium">Tồn kho</th>
+<th class="py-2.5 pl-2 text-right font-medium">Thao tác</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-standard text-body-base font-body-base">
+<tr class="hover:bg-surface-muted/70 transition-colors">
+<td class="py-3 pr-3 font-mono-code text-mono-code text-text-muted whitespace-nowrap">IP16PM-256-TI</td>
+<td class="py-3 px-2">
+<div class="text-text-main font-medium leading-snug">iPhone 16 Pro Max</div>
+<div class="text-caption font-caption text-text-muted">256GB • Titan Sa Mạc</div>
+</td>
+<td class="py-3 px-2 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-caption tabular-nums bg-tertiary-fixed/40 text-status-amber border border-status-amber/25">Còn 2</span>
+</td>
+<td class="py-3 pl-2 text-right whitespace-nowrap">
+<button class="text-caption font-caption text-primary-container hover:text-primary-hover font-medium" onclick="handleRestock('IP16PM-256-TI')" type="button">Nhập kho</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-muted/70 transition-colors">
+<td class="py-3 pr-3 font-mono-code text-mono-code text-text-muted whitespace-nowrap">MBP14-M4-16-SL</td>
+<td class="py-3 px-2">
+<div class="text-text-main font-medium leading-snug">MacBook Pro 14 M4</div>
+<div class="text-caption font-caption text-text-muted">16GB/512GB • Bạc</div>
+</td>
+<td class="py-3 px-2 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-caption tabular-nums bg-error-container/50 text-status-rose border border-status-rose/25">Hết hàng 0</span>
+</td>
+<td class="py-3 pl-2 text-right whitespace-nowrap">
+<button class="text-caption font-caption text-primary-container hover:text-primary-hover font-medium" onclick="handleRestock('MBP14-M4-16-SL')" type="button">Nhập kho</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-muted/70 transition-colors">
+<td class="py-3 pr-3 font-mono-code text-mono-code text-text-muted whitespace-nowrap">SS-S24U-512-GR</td>
+<td class="py-3 px-2">
+<div class="text-text-main font-medium leading-snug">Samsung Galaxy S24 Ultra</div>
+<div class="text-caption font-caption text-text-muted">512GB • Xám Titan</div>
+</td>
+<td class="py-3 px-2 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-caption tabular-nums bg-tertiary-fixed/40 text-status-amber border border-status-amber/25">Còn 2</span>
+</td>
+<td class="py-3 pl-2 text-right whitespace-nowrap">
+<button class="text-caption font-caption text-primary-container hover:text-primary-hover font-medium" onclick="handleRestock('SS-S24U-512-GR')" type="button">Nhập kho</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-muted/70 transition-colors">
+<td class="py-3 pr-3 font-mono-code text-mono-code text-text-muted whitespace-nowrap">SONY-XM5-BLK</td>
+<td class="py-3 px-2">
+<div class="text-text-main font-medium leading-snug">Sony WH-1000XM5</div>
+<div class="text-caption font-caption text-text-muted">Chống ồn • Đen</div>
+</td>
+<td class="py-3 px-2 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-caption tabular-nums bg-error-container/50 text-status-rose border border-status-rose/25">Hết hàng 0</span>
+</td>
+<td class="py-3 pl-2 text-right whitespace-nowrap">
+<button class="text-caption font-caption text-primary-container hover:text-primary-hover font-medium" onclick="handleRestock('SONY-XM5-BLK')" type="button">Nhập kho</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Row 3: 5 Đơn hàng mới nhất cần xử lý -->
+<section class="bg-surface-bg border border-border-standard rounded-xl overflow-hidden">
+<div class="px-5 py-4 border-b border-border-standard flex items-center justify-between">
+<h2 class="font-card-title text-card-title text-text-main">5 Đơn hàng mới nhất cần xử lý</h2>
+<a class="text-caption font-caption text-primary-container hover:text-primary-hover font-medium" href="#">Xem tất cả đơn hàng -&gt;</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-muted/60 border-b border-border-standard text-caption font-caption text-text-muted">
+<th class="py-3 px-5 font-medium">Mã đơn</th>
+<th class="py-3 px-4 font-medium">Ngày đặt</th>
+<th class="py-3 px-4 font-medium">Khách hàng</th>
+<th class="py-3 px-4 font-medium">Thanh toán</th>
+<th class="py-3 px-4 font-medium">Trạng thái đơn</th>
+<th class="py-3 px-4 text-right font-medium">Tổng tiền</th>
+<th class="py-3 px-5 text-right font-medium">Thao tác</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-standard text-body-base font-body-base">
+<tr class="hover:bg-surface-muted/70 transition-colors">
+<td class="py-3.5 px-5 font-mono-code text-mono-code text-text-main font-medium whitespace-nowrap">TS-20261209-8492</td>
+<td class="py-3.5 px-4 text-text-muted tabular-nums whitespace-nowrap">09/12/2026 14:22</td>
+<td class="py-3.5 px-4">
+<div class="text-text-main font-medium">Nguyễn Minh Tuấn</div>
+<div class="text-caption font-caption text-text-muted tabular-nums">0903 412 889</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="text-caption font-caption text-status-emerald font-medium">VietQR • Đã thanh toán</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-caption bg-tertiary-fixed/40 text-status-amber border border-status-amber/25">Chờ xác nhận</span>
+</td>
+<td class="py-3.5 px-4 text-right font-medium text-text-main tabular-nums whitespace-nowrap">34.990.000₫</td>
+<td class="py-3.5 px-5 text-right whitespace-nowrap">
+<button class="px-3 py-1.5 rounded-xl border border-border-standard bg-surface-bg text-text-main hover:bg-surface-muted text-caption font-caption transition-colors" type="button">Chi tiết</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-muted/70 transition-colors">
+<td class="py-3.5 px-5 font-mono-code text-mono-code text-text-main font-medium whitespace-nowrap">TS-20261209-8491</td>
+<td class="py-3.5 px-4 text-text-muted tabular-nums whitespace-nowrap">09/12/2026 13:05</td>
+<td class="py-3.5 px-4">
+<div class="text-text-main font-medium">Trần Thị Bảo Ngọc</div>
+<div class="text-caption font-caption text-text-muted tabular-nums">0987 651 204</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="text-caption font-caption text-text-muted">COD • Chưa thanh toán</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-caption bg-primary-soft text-status-sky border border-status-sky/25">Đang đóng gói</span>
+</td>
+<td class="py-3.5 px-4 text-right font-medium text-text-main tabular-nums whitespace-nowrap">18.450.000₫</td>
+<td class="py-3.5 px-5 text-right whitespace-nowrap">
+<button class="px-3 py-1.5 rounded-xl border border-border-standard bg-surface-bg text-text-main hover:bg-surface-muted text-caption font-caption transition-colors" type="button">Chi tiết</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-muted/70 transition-colors">
+<td class="py-3.5 px-5 font-mono-code text-mono-code text-text-main font-medium whitespace-nowrap">TS-20261209-8490</td>
+<td class="py-3.5 px-4 text-text-muted tabular-nums whitespace-nowrap">09/12/2026 11:48</td>
+<td class="py-3.5 px-4">
+<div class="text-text-main font-medium">Lê Hoàng Phúc</div>
+<div class="text-caption font-caption text-text-muted tabular-nums">0918 220 391</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="text-caption font-caption text-status-emerald font-medium">VietQR • Đã thanh toán</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-caption bg-tertiary-fixed/40 text-status-amber border border-status-amber/25">Chờ xác nhận</span>
+</td>
+<td class="py-3.5 px-4 text-right font-medium text-text-main tabular-nums whitespace-nowrap">42.990.000₫</td>
+<td class="py-3.5 px-5 text-right whitespace-nowrap">
+<button class="px-3 py-1.5 rounded-xl border border-border-standard bg-surface-bg text-text-main hover:bg-surface-muted text-caption font-caption transition-colors" type="button">Chi tiết</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-muted/70 transition-colors">
+<td class="py-3.5 px-5 font-mono-code text-mono-code text-text-main font-medium whitespace-nowrap">TS-20261209-8489</td>
+<td class="py-3.5 px-4 text-text-muted tabular-nums whitespace-nowrap">09/12/2026 10:15</td>
+<td class="py-3.5 px-4">
+<div class="text-text-main font-medium">Phạm Quốc Huy</div>
+<div class="text-caption font-caption text-text-muted tabular-nums">0932 774 510</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="text-caption font-caption text-status-emerald font-medium">VietQR • Đã thanh toán</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-caption bg-primary-soft text-status-emerald border border-status-emerald/25">Đang giao hàng</span>
+</td>
+<td class="py-3.5 px-4 text-right font-medium text-text-main tabular-nums whitespace-nowrap">8.290.000₫</td>
+<td class="py-3.5 px-5 text-right whitespace-nowrap">
+<button class="px-3 py-1.5 rounded-xl border border-border-standard bg-surface-bg text-text-main hover:bg-surface-muted text-caption font-caption transition-colors" type="button">Chi tiết</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-muted/70 transition-colors">
+<td class="py-3.5 px-5 font-mono-code text-mono-code text-text-main font-medium whitespace-nowrap">TS-20261209-8488</td>
+<td class="py-3.5 px-4 text-text-muted tabular-nums whitespace-nowrap">09/12/2026 09:30</td>
+<td class="py-3.5 px-4">
+<div class="text-text-main font-medium">Võ Thị Mai Anh</div>
+<div class="text-caption font-caption text-text-muted tabular-nums">0974 119 632</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="text-caption font-caption text-text-muted">COD • Chưa thanh toán</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-caption bg-tertiary-fixed/40 text-status-amber border border-status-amber/25">Chờ xác nhận</span>
+</td>
+<td class="py-3.5 px-4 text-right font-medium text-text-main tabular-nums whitespace-nowrap">26.790.000₫</td>
+<td class="py-3.5 px-5 text-right whitespace-nowrap">
+<button class="px-3 py-1.5 rounded-xl border border-border-standard bg-surface-bg text-text-main hover:bg-surface-muted text-caption font-caption transition-colors" type="button">Chi tiết</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Toast Notification for Micro-interactions -->
+<div class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface-bg border border-border-standard shadow-lg text-body-base font-body-base text-text-main" id="adminToast">
+<span class="material-symbols-outlined text-primary-container">info</span>
+<span id="adminToastText"></span>
+</div>
+<script>
+    const chartData7d = [
+      { date: '03/12', value: 54.2 },
+      { date: '04/12', value: 62.8 },
+      { date: '05/12', value: 48.5 },
+      { date: '06/12', value: 78.4 },
+      { date: '07/12', value: 71.0 },
+      { date: '08/12', value: 89.2 },
+      { date: '09/12', value: 78.4 }
+    ];
+
+    function renderChart(data) {
+      const barsContainer = document.getElementById('revenueChartBars');
+      const labelsContainer = document.getElementById('revenueChartLabels');
+      barsContainer.innerHTML = '';
+      labelsContainer.innerHTML = '';
+
+      data.forEach((item) => {
+        const heightPercent = Math.min(100, Math.round((item.value / 100) * 100));
+
+        const barWrapper = document.createElement('div');
+        barWrapper.className = 'group relative h-full flex items-end justify-center';
+
+        const tooltip = document.createElement('div');
+        tooltip.className = 'pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 px-2 py-1 rounded-lg bg-text-main text-surface-bg text-caption font-caption tabular-nums whitespace-nowrap z-20';
+        tooltip.textContent = `${item.value.toFixed(1).replace('.', ',')}tr₫`;
+
+        const bar = document.createElement('div');
+        bar.className = 'w-full max-w-[36px] bg-primary-container hover:bg-primary-hover rounded-t-lg transition-colors cursor-pointer';
+        bar.style.height = `${heightPercent}%`;
+
+        barWrapper.appendChild(tooltip);
+        barWrapper.appendChild(bar);
+        barsContainer.appendChild(barWrapper);
+
+        const label = document.createElement('div');
+        label.textContent = item.date;
+        labelsContainer.appendChild(label);
+      });
+    }
+
+    renderChart(chartData7d);
+
+    document.getElementById('revenuePeriodSelect').addEventListener('change', (e) => {
+      const val = e.target.value;
+      const revEl = document.getElementById('kpiRevenueValue');
+      const deltaEl = document.getElementById('kpiRevenueDelta');
+      if (val === '30d') {
+        revEl.textContent = '1.842.900.000₫';
+        deltaEl.textContent = '+18,6% so với kỳ trước';
+      } else {
+        revEl.textContent = '482.500.000₫';
+        deltaEl.textContent = '+14,2% so với kỳ trước';
+      }
+    });
+
+    function handleRestock(sku) {
+      const toast = document.getElementById('adminToast');
+      const toastText = document.getElementById('adminToastText');
+      toastText.textContent = `Đã mở phiếu nhập kho cho SKU ${sku}`;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+  </script>
+</body></html>

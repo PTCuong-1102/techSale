@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>techSale — Thiết bị điện tử chính hãng</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "outline": "#737686",
+            "surface-container-high": "#e7e7f3",
+            "surface-bright": "#faf8ff",
+            "primary": "#004ac6",
+            "error-container": "#ffdad6",
+            "on-surface": "#191b23",
+            "on-secondary-container": "#5e6367",
+            "on-error": "#ffffff",
+            "outline-variant": "#c3c6d7",
+            "background": "#faf8ff",
+            "inverse-on-surface": "#f0f0fb",
+            "tertiary-fixed": "#ffdbcd",
+            "inverse-primary": "#b4c5ff",
+            "tertiary": "#943700",
+            "inverse-surface": "#2e3039",
+            "surface": "#faf8ff",
+            "text-main": "#0F172A",
+            "tertiary-container": "#bc4800",
+            "primary-fixed-dim": "#b4c5ff",
+            "on-background": "#191b23",
+            "text-muted": "#475569",
+            "secondary-fixed-dim": "#c3c7cb",
+            "status-amber": "#B45309",
+            "on-secondary-fixed-variant": "#43474b",
+            "on-primary-fixed": "#00174b",
+            "secondary": "#5a5f62",
+            "surface-container-low": "#f3f3fe",
+            "tertiary-fixed-dim": "#ffb596",
+            "surface-variant": "#e1e2ed",
+            "surface-tint": "#0053db",
+            "surface-container-lowest": "#ffffff",
+            "primary-hover": "#1D4ED8",
+            "surface-dim": "#d9d9e5",
+            "primary-container": "#2563eb",
+            "on-error-container": "#93000a",
+            "surface-container": "#ededf9",
+            "primary-soft": "#EFF6FF",
+            "price-accent": "#DC2626",
+            "on-surface-variant": "#434655",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed": "#360f00",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "on-primary": "#ffffff",
+            "secondary-container": "#dce0e4",
+            "surface-muted": "#F8FAFC",
+            "text-disabled": "#94A3B8",
+            "on-secondary-fixed": "#171c1f",
+            "surface-bg": "#FFFFFF",
+            "status-rose": "#BE123C",
+            "border-standard": "#E2E8F0",
+            "secondary-fixed": "#dfe3e7",
+            "on-primary-container": "#eeefff",
+            "surface-container-highest": "#e1e2ed",
+            "status-sky": "#0369A1",
+            "on-tertiary-container": "#ffede6",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "status-emerald": "#047857"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-base": [
+              "Be Vietnam Pro"
+            ],
+            "price-card": [
+              "Be Vietnam Pro"
+            ],
+            "display-hero": [
+              "Be Vietnam Pro"
+            ],
+            "price-pdp": [
+              "Be Vietnam Pro"
+            ],
+            "caption": [
+              "Be Vietnam Pro"
+            ],
+            "card-title": [
+              "Be Vietnam Pro"
+            ],
+            "page-title": [
+              "Be Vietnam Pro"
+            ],
+            "section-title": [
+              "Be Vietnam Pro"
+            ],
+            "mono-code": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {
+            "body-base": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "price-card": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "700"
+              }
+            ],
+            "display-hero": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.025em",
+                "fontWeight": "700"
+              }
+            ],
+            "price-pdp": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "fontWeight": "700"
+              }
+            ],
+            "caption": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "500"
+              }
+            ],
+            "card-title": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "600"
+              }
+            ],
+            "page-title": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "section-title": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "mono-code": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface-muted text-text-main font-body-base text-body-base antialiased">
+<!-- 1. TopNavBar -->
+<header class="sticky top-0 z-50 w-full h-16 bg-surface-bg dark:bg-inverse-surface border-b border-border-standard dark:border-outline-variant">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
+<!-- Left: Brand + Category Dropdown -->
+<div class="flex items-center gap-6 shrink-0">
+<a class="text-page-title font-page-title text-text-main dark:text-inverse-on-surface tracking-tight flex items-center" href="/">
+          tech<span class="text-primary-container">Sale</span>
+</a>
+<div class="relative">
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border-standard bg-surface-bg text-body-base font-body-base font-medium text-text-main hover:text-primary-container hover:border-primary-container transition-colors duration-150" id="category-menu-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="menu">menu</span>
+<span>Danh mục</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</button>
+</div>
+</div>
+<!-- Center: Global Search -->
+<div class="flex-1 max-w-xl">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-text-muted text-[20px] pointer-events-none" data-icon="search">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-xl border border-border-standard bg-surface-muted text-body-base font-body-base text-text-main placeholder:text-text-disabled focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container focus:bg-surface-bg transition-colors duration-150" placeholder="Tìm laptop, điện thoại, phụ kiện chính hãng..." type="text"/>
+</div>
+</div>
+<!-- Right: Cart + Login -->
+<div class="flex items-center gap-3 shrink-0">
+<a aria-label="Giỏ hàng" class="relative flex items-center justify-center w-10 h-10 rounded-xl border border-border-standard bg-surface-bg text-text-main hover:text-primary-container hover:border-primary-container transition-colors duration-150" href="/cart">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1.5 rounded-full bg-primary-container text-on-primary text-caption font-caption flex items-center justify-center tabular-nums">2</span>
+</a>
+<a class="h-10 px-4 rounded-xl bg-primary-container hover:bg-primary-hover text-on-primary text-body-base font-body-base font-medium flex items-center justify-center transition-colors duration-150 active:scale-95" href="/login">
+          Đăng nhập
+        </a>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+<!-- 2. Hero Banner Section (2/3 left + 1/3 right) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<!-- Left 2/3 -->
+<div class="lg:col-span-8 rounded-full border border-border-standard bg-surface-bg p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex-1 space-y-4">
+<span class="inline-block px-2.5 py-1 rounded-lg bg-primary-soft text-primary-container text-caption font-caption">
+            ƯU ĐÃI ĐỘC QUYỀN
+          </span>
+<h1 class="text-display-hero font-display-hero text-text-main">
+            MacBook Air M3 16GB — Chuẩn mực hiệu năng di động
+          </h1>
+<p class="text-body-base font-body-base text-text-muted max-w-md">
+            Thiết kế nhôm nguyên khối siêu mỏng nhẹ, chip Apple M3 thế hệ mới xử lý mượt mà mọi tác vụ văn phòng và sáng tạo.
+          </p>
+<div class="pt-1 flex items-baseline gap-3">
+<span class="text-caption font-caption text-text-muted">Giá ưu đãi từ</span>
+<span class="text-price-pdp font-price-pdp text-price-accent tabular-nums">27.990.000₫</span>
+</div>
+<div class="pt-2">
+<a class="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-primary-container hover:bg-primary-hover text-on-primary text-body-base font-body-base font-semibold transition-colors duration-150" href="/product/macbook-air-m3-16gb">
+<span>Khám phá ngay</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="w-full md:w-72 lg:w-80 aspect-square bg-surface-muted rounded-xl p-4 flex items-center justify-center shrink-0">
+<img class="w-full h-full object-contain" data-alt="A sleek silver Apple MacBook Air M3 laptop angled slightly open on a clean pure white studio surface, showcasing its ultra-thin aluminum chassis and crisp high-resolution display. Minimalist precision tech photography with soft even studio lighting, sharp metallic edges, and zero clutter, matching a bright light-mode e-commerce aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQNhLE5p3Svj_9hb3GI3AwR_YxECfKOcGFJahtslTE80GWgNowbDy6LFT421BQ3Zc8OTyU2OrXlDSY6ooNjCIOTpIGxKXGDHp2_NrlM2cR3h4K4U0Ai3FVRUW8Jd2wFhe1sPfMaTyv_2x1wmYz2pkbE_IWYI2mY4oKtxEzI5ttWL-xWIynZhHGqsnjG0RHKrdHFIw23MO-abHaUMp5oLqC3-StqHmW0TvAuB5CD0xlrP4Uf_emFDVXYZULTrGZmg"/>
+</div>
+</div>
+<!-- Right 1/3: 2 Stacked Featured Cards -->
+<div class="lg:col-span-4 flex flex-col gap-5">
+<!-- Card 1 -->
+<a class="flex-1 rounded-full border border-border-standard bg-surface-bg p-4 flex items-center gap-4 hover:border-primary-container transition-colors duration-150" href="/product/iphone-16-pro-max-256gb">
+<div class="relative w-28 h-28 aspect-square bg-surface-muted rounded-xl p-2 shrink-0 flex items-center justify-center">
+<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-10%</span>
+<img class="w-full h-full object-contain" data-alt="A titanium Apple iPhone 16 Pro Max smartphone standing upright on a clean light gray studio background, showing its triple-lens pro camera system and thin-bezel OLED screen. Crisp commercial hardware photography with bright neutral lighting and sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaFxSMV-KjFmV4VAsxQ0i98AdIvBdgobXJb-HaFmx7ZtpE_7z_htGIzNvt_lgNqHmtHw5VkdwhfbEl_aRZ97HKYlHbdnNgq6ur2KuYv3UNloOKwKhd0vvQWqdUAY_bpDu54CzgUzH5cOw_TZIFzuZppi_kBuEcV7Xywo5oIvt_Kj8ruRnuL4L5G_RLVZjFWc_vy5aq5NmciuPeviXkW4YaEMBUGuCkY2p_DVKalezpilh25NDHFB7bgsatMfKBQw"/>
+</div>
+<div class="flex-1 min-w-0 space-y-1.5">
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">APPLE</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2">iPhone 16 Pro Max 256GB</h3>
+<div class="flex items-baseline gap-2 pt-1">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">31.490.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">34.990.000₫</span>
+</div>
+</div>
+</a>
+<!-- Card 2 -->
+<a class="flex-1 rounded-full border border-border-standard bg-surface-bg p-4 flex items-center gap-4 hover:border-primary-container transition-colors duration-150" href="/product/dell-ultrasharp-27-4k">
+<div class="relative w-28 h-28 aspect-square bg-surface-muted rounded-xl p-2 shrink-0 flex items-center justify-center">
+<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-15%</span>
+<img class="w-full h-full object-contain" data-alt="A Dell UltraSharp 27-inch 4K IPS Black computer monitor with an ultra-thin bezel and silver ergonomic stand on a clean white studio surface. Precision tech minimalism product photography with soft diffused lighting and crisp geometric lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMT-XGTwicBOUlLYZb4_RXbL2SZ1td1iZzLyur1aHaLec-iBBPnUWR3m6VKtv1h1g-vw15si-0nArHHcKSWWnSlG_yFI3A8JXmKIwaAjQL-Nbbtirg10U4j6B6iTHLDT8EHPZ0m86kOK7bcCit-thoO6QtZLvI1RD0h-S905cBd7k34atnwCVhAR2QdQpjyVm2YuOmZqeaj9VaWAzjv-EhVnypgvjJt-30dVH8RA1pfaVbF3jm9Z43AzO9TLaTsQ"/>
+</div>
+<div class="flex-1 min-w-0 space-y-1.5">
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">DELL</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2">Màn hình Dell UltraSharp 27" 4K</h3>
+<div class="flex items-baseline gap-2 pt-1">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">12.990.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">15.290.000₫</span>
+</div>
+</div>
+</a>
+</div>
+</section>
+<!-- 3. Quick Categories -->
+<section>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col items-center justify-center gap-2.5 hover:border-primary-container hover:text-primary-container transition-colors duration-150" href="/category/laptop">
+<span class="material-symbols-outlined text-[28px] text-text-main" data-icon="laptop_mac">laptop_mac</span>
+<span class="text-body-base font-body-base font-medium text-text-main">Laptop</span>
+</a>
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col items-center justify-center gap-2.5 hover:border-primary-container hover:text-primary-container transition-colors duration-150" href="/category/dien-thoai">
+<span class="material-symbols-outlined text-[28px] text-text-main" data-icon="smartphone">smartphone</span>
+<span class="text-body-base font-body-base font-medium text-text-main">Điện thoại</span>
+</a>
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col items-center justify-center gap-2.5 hover:border-primary-container hover:text-primary-container transition-colors duration-150" href="/category/may-tinh-bang">
+<span class="material-symbols-outlined text-[28px] text-text-main" data-icon="tablet_mac">tablet_mac</span>
+<span class="text-body-base font-body-base font-medium text-text-main">Máy tính bảng</span>
+</a>
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col items-center justify-center gap-2.5 hover:border-primary-container hover:text-primary-container transition-colors duration-150" href="/category/man-hinh">
+<span class="material-symbols-outlined text-[28px] text-text-main" data-icon="monitor">monitor</span>
+<span class="text-body-base font-body-base font-medium text-text-main">Màn hình</span>
+</a>
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col items-center justify-center gap-2.5 hover:border-primary-container hover:text-primary-container transition-colors duration-150" href="/category/phu-kien">
+<span class="material-symbols-outlined text-[28px] text-text-main" data-icon="keyboard">keyboard</span>
+<span class="text-body-base font-body-base font-medium text-text-main">Phụ kiện</span>
+</a>
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col items-center justify-center gap-2.5 hover:border-primary-container hover:text-primary-container transition-colors duration-150" href="/category/am-thanh">
+<span class="material-symbols-outlined text-[28px] text-text-main" data-icon="headphones">headphones</span>
+<span class="text-body-base font-body-base font-medium text-text-main">Âm thanh</span>
+</a>
+</div>
+</section>
+<!-- 4. Sản phẩm Nổi bật (4 cols x 2 rows = 8 Product Cards) -->
+<section class="space-y-5">
+<div class="flex items-center justify-between">
+<h2 class="text-section-title font-section-title text-text-main">Sản phẩm Nổi bật</h2>
+<a class="inline-flex items-center gap-1 text-body-base font-body-base font-medium text-primary-container hover:text-primary-hover transition-colors duration-150" href="/products/featured">
+<span>Xem tất cả</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Product 1 -->
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col hover:border-primary-container transition-colors duration-150" href="/product/1">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-12%</span>
+<img class="w-full h-full object-contain" data-alt="A space black Apple MacBook Pro 14-inch M4 laptop viewed from a three-quarter angle on a clean light gray studio surface. Minimalist commercial hardware photography with bright even lighting and sharp metallic details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq2XLoeGye1iw5AdrqnUWVBWQ-WuN9cplUgIrkNEXEs1WVRNjxWxMUh4TO9NVoQgrNPZY7S4rhq7PabCI7h1TM0M9CvqtmBD35CLSLA4LwbAbmdzVu5ALnld_Vx9qzbx0vnAC8zQ-CAEGJ5IHrzrsLVCv8cQr_UvolJCpnCyiKn9CoMZtUGmbWlagsvu_OB-gnE9RZMOOgDCaZll2lkA3LmsEC-Lr7foOwjPX6_1vKwRWOyVWBkXZhjAPzSBfqyg"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">APPLE</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mt-1 mb-3">MacBook Pro 14 inch M4 16GB / 512GB</h3>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">39.990.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">45.490.000₫</span>
+</div>
+</a>
+<!-- Product 2 -->
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col hover:border-primary-container transition-colors duration-150" href="/product/2">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-15%</span>
+<img class="w-full h-full object-contain" data-alt="A Dell XPS 13 9340 ultrabook in platinum silver with an edge-to-edge InfinityEdge display on a clean light gray studio surface. Precision tech minimalism photography with crisp shadows and bright neutral lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnAB5FZOdPe-ksmUF0LjS6LuvZmp61tlbPpjgzurVwfDAOIjv1jtvOJr-cuY_VuTkp4nsr9EwHID0wo9hPjE6xn8gH6OLvMsTzTfZ95r7KX8DACkIWmbQD01fzSjb-MkA3qV9do1gjyT4SsBAIPStKg4dGRiyoYMzeE1JeNCs7-hitwp2kI7tg5JJp8-luQ6jVXOhPCC_t4AD-GruLHOm2fZZ9Cf_dcs9g7HVqKQxGX9rCutWGYE5SU-EVNwjT_g"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">DELL</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mt-1 mb-3">Dell XPS 13 9340 Core Ultra 7 16GB / 1TB</h3>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">36.490.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">42.990.000₫</span>
+</div>
+</a>
+<!-- Product 3 -->
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col hover:border-primary-container transition-colors duration-150" href="/product/3">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-10%</span>
+<img class="w-full h-full object-contain" data-alt="An ASUS ROG Zephyrus G14 gaming laptop in eclipse gray with a clean CNC-milled aluminum lid on a bright neutral studio background. Modern minimalist tech product photography with sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTUmAtIZ-65qX5do6YHPIHHmisdeBvtK0R1NHRQH3YjnDCRZGenQuTyC5xJeYptvyJGmO8CKlCs6ahWx2Ts-7fz2ln1AaQbbstMF_zx8s_OHhnDRpJqcCp3nrmUe4NIKykJxzRz0BbOTk8Jmyk5JS8T0pMH2g_vRcM_US3koHR0UWGCArIzgM6fiusEAkUMwJAeMh-wxluQh_G2M3GssWliuQziasoE82nueBQiaQpg6psU4MnYRoDHLqB8I41Uw"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">ASUS</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mt-1 mb-3">ASUS ROG Zephyrus G14 OLED RTX 4060</h3>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">44.990.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">49.990.000₫</span>
+</div>
+</a>
+<!-- Product 4 -->
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col hover:border-primary-container transition-colors duration-150" href="/product/4">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-18%</span>
+<img class="w-full h-full object-contain" data-alt="A Samsung Galaxy S24 Ultra smartphone in titanium gray with S Pen resting beside it on a clean white studio surface. High-key commercial electronics photography with crisp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcXhpvSEMlVbynjqcAzVR2N_8qY7M-_Za2An-7Y0Z6o4bPWVh2FH7jvVCp_O0uvP1ASHSOZBn6YSVyRHZFjD4MNCa2UvjO4OGqgQgpJwfZHrNg_qY2rIhqWN4U3DP25uXhsJbEdl2ozU8DcWknH_1H_sGDW6STEQ4K9qZlYzejYEZXyP5XS2Ub-XNGJNUe98pMk0ou-fblBcjFbmkrm68s8tUsZuFGYzUAV7jzH-1jCUvBK2KQki1W2FSPazigcQ"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">SAMSUNG</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mt-1 mb-3">Samsung Galaxy S24 Ultra 5G 256GB</h3>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">26.990.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">32.990.000₫</span>
+</div>
+</a>
+<!-- Product 5 -->
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col hover:border-primary-container transition-colors duration-150" href="/product/5">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-20%</span>
+<img class="w-full h-full object-contain" data-alt="Sony WH-1000XM5 wireless noise-canceling over-ear headphones in matte black positioned cleanly on a light gray studio background. Minimalist precision audio hardware photography with soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9cHamGeChFnlnB3QjTqt9ILgQVk0GmESGTxfRDJK6buj9yA_r_BAV3UUbnExvKAtuGFgBXeS3y-n2FAs8Xjb2NPs6h3MRvCbD1059nGNOfsUzZpygtQPZIN55UTXT1ABKzfo8CIHJmt_NA3eq9I3aC9eBnPvkthsGTsiEs_PUhKAUcDAqDaIlMRW0vzY_zA2i-OxWOxOLMy-Mhdeb5DN54bzSsdIQMnqQr8cdb8e1kGvZE5qs-AT5zLMtKOVk1A"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">SONY</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mt-1 mb-3">Tai nghe chống ồn Sony WH-1000XM5</h3>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">6.390.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">7.990.000₫</span>
+</div>
+</a>
+<!-- Product 6 -->
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col hover:border-primary-container transition-colors duration-150" href="/product/6">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-14%</span>
+<img class="w-full h-full object-contain" data-alt="A Logitech MX Master 3S wireless ergonomic mouse in graphite gray on a clean white studio surface. Sharp precision tech product photography with soft neutral shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG47wmtZ0VIu6-erlga-w_lyLqqgwku69kW_g-cH3VlgvfFkzhLPPYoUKhJt0zCznQePSWiujytaRTWAJg_VWCKakxYpu1FVcmHeSECGOvVsaiNXlfrtuyGmEkTtGiqFsLQ5u8ufe2SZWNpZwxXXCfELVu4Ng80pp41guRT0rluV5KO15KO2hEwF_ZFEKaRgF6lgxdycy3ATeLWx1fGf8Kzxr6zkyGoLh66GyfU9wm0c5aRXMFSDTxzVmHI2YmEA"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">LOGITECH</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mt-1 mb-3">Chuột không dây Logitech MX Master 3S</h3>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">2.150.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">2.490.000₫</span>
+</div>
+</a>
+<!-- Product 7 -->
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col hover:border-primary-container transition-colors duration-150" href="/product/7">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-8%</span>
+<img class="w-full h-full object-contain" data-alt="An Apple iPad Air M2 11-inch tablet in starlight finish showing its sleek aluminum body and edge-to-edge Liquid Retina display on a light gray studio surface. Bright minimalist product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHrYDIdQ3Wh6sBOiUYWfTfpz708IJroP4JD9kqIg8FhzOdEbbqmSpd2x8cftE_IAeSypkldnwx9P0_MNiRDcymeT6tATKHgeC2D52HaXilK1fEpn04q-0qGmp-AOcxEhQgQXpVpaXNRfbnEgMHXiTJMzQ1J4AsQstiELSFqfZcqdgO50aWd_04PWxMGecEHshqCe8cbzny6SQ3aXa6YuAb8PjOqEo7gxnpazHP_ZQ2utUbEYE7Unrj-vI5ANdfLQ"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">APPLE</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mt-1 mb-3">iPad Air M2 11 inch Wi-Fi 128GB</h3>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">15.590.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">16.990.000₫</span>
+</div>
+</a>
+<!-- Product 8 -->
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col hover:border-primary-container transition-colors duration-150" href="/product/8">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-16%</span>
+<img class="w-full h-full object-contain" data-alt="A Samsung Odyssey G7 28-inch 4K gaming monitor with slim matte black bezels on a clean white studio background. Precision tech minimalism photography with crisp lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhv8PQ-3UuIBqlNCpq3G8wfwDusBI9fcKjbqxx5UUmoJe2q9d04YBkg5upY9rsPvO9ZZKU7JAK8aynVeOkVdTfxO6AQMkdhCaeGilUvj-k57R18aO6Dn-f60iYI7xBwrZ1MPN1EL2ytclEd92i5F4iAPRkV1knskJaFa15LW9NYPhH_eDwUAf0LakVJy2aRs7UIqzRB709trw7Uq_9Vt_6ca57YbM99jfxFt1RFVovUorI1JexGxJBz_aoOQrr9w"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">SAMSUNG</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mt-1 mb-3">Màn hình Samsung Odyssey G7 28" 4K 144Hz</h3>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">11.990.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">14.290.000₫</span>
+</div>
+</a>
+</div>
+</section>
+<!-- 5. Sản phẩm Mới ra mắt (4 cols x 1 row = 4 Product Cards) -->
+<section class="space-y-5">
+<div class="flex items-center justify-between">
+<h2 class="text-section-title font-section-title text-text-main">Sản phẩm Mới ra mắt</h2>
+<a class="inline-flex items-center gap-1 text-body-base font-body-base font-medium text-primary-container hover:text-primary-hover transition-colors duration-150" href="/products/new">
+<span>Xem tất cả</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- New Product 1 -->
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col hover:border-primary-container transition-colors duration-150" href="/product/new-1">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-5%</span>
+<img class="w-full h-full object-contain" data-alt="An Apple Watch Series 10 smartwatch with a jet black aluminum case and sport band on a clean light gray studio background. Minimalist precision tech product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYpMf8MbJklLC0SgQaFZXXQlKRdDLbVBsYNLGf6-Af8NOyGp0EeopZPl36A5WiQvLfoaVS0kr1bl3VOZAUwGwbsdZXLO4NadOIVpkT7JDaLL5dqtep4Div605FzUOI2vfJs8zcJa52O14H_Lz5cMjD-JKmPo8BPf4G5NovqA1u17_aMHzA0dVQsN0UvrNYr16LKVhqd3hJ3ygcNembcgukPHUWIGhaT7UVf9D7bPPfk1lwPkvZQ6YOIw6CKkf8lg"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">APPLE</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mt-1 mb-3">Apple Watch Series 10 GPS 42mm</h3>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">10.490.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">10.990.000₫</span>
+</div>
+</a>
+<!-- New Product 2 -->
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col hover:border-primary-container transition-colors duration-150" href="/product/new-2">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-10%</span>
+<img class="w-full h-full object-contain" data-alt="A Logitech MX Keys S wireless illuminated mechanical-feel keyboard in pale gray on a clean white studio surface. Crisp commercial hardware photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADfGsNsx747kLWw_WcJgapKulmKGnSp0DTdlTgbyGxFkCe8Ch29egfH4or8YK9UZKL7IXSP_NVba6rXNL8sQ7rUY2o6x36OTN_dcPWHvC21pqanOoYjjEbx_io7SvLc71wJwGGy03kL7A1c0Ew8DE2r26IIuPMscK_kwPtRL_yZmrB2-Yl6xlpb6d3w-2b39LcFbdjD9LSXNwFWJMzbS5Biy4O021j4Zjb41yRe7dhDN2-Vwv-gyXaNUitYBSCHg"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">LOGITECH</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mt-1 mb-3">Bàn phím không dây Logitech MX Keys S</h3>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">2.690.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">2.990.000₫</span>
+</div>
+</a>
+<!-- New Product 3 -->
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col hover:border-primary-container transition-colors duration-150" href="/product/new-3">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-12%</span>
+<img class="w-full h-full object-contain" data-alt="An ASUS Zenbook S 14 OLED ultra-thin laptop in zumaia gray ceramic-aluminum finish on a clean light gray studio surface. Minimalist tech photography with soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC95vCj3PRC_dC4fr1JLrWRG_QXNY9_jtn1LYt7UU3Wdlo-5v0kEuoSwTfAJ2M7-JWIDZRhA9rPZerGwlPzm_s2wMe3NuVNCBCyCBO_Mne4eSIh7i95uVxYLrEH7nufwXAvXWbbnacO60_mnwM4USQXoET-3_L8fkNMF92eRq8FAq_0H1aHvFaXszFnMFQUZUzwTgy39D_wEVhZ12An2oO8RyAAzL6h9q_jIPViAHbCHBxjYEIYQkvLIpIMBOwGyA"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">ASUS</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mt-1 mb-3">ASUS Zenbook S 14 OLED Core Ultra 7</h3>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">36.990.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">41.990.000₫</span>
+</div>
+</a>
+<!-- New Product 4 -->
+<a class="rounded-full border border-border-standard bg-surface-bg p-4 flex flex-col hover:border-primary-container transition-colors duration-150" href="/product/new-4">
+<div class="relative aspect-square bg-surface-muted rounded-xl p-4 mb-3 flex items-center justify-center">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-price-accent text-on-primary text-caption font-caption tabular-nums">-15%</span>
+<img class="w-full h-full object-contain" data-alt="Sony WF-1000XM5 true wireless noise-canceling earbuds with their compact matte black charging case on a clean white studio surface. Minimalist hardware photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTlARkJMNLHLVvmjGZMFohCFUgnSusADSYsh_W6zIfOMgQCPAwjS9rrQ-LwO-1TrwNOm67sje_JkRfAoK1tPFckdC7TO9CsWYjM3zogtVIVWIomPykwms_3js_3Z1J7lU7qdBWhlHT9ANNUgent3Ru6O4uu-iA4WlZJD7X_FN6mas9X-_fAu3oJLc02GXjVh1hCAMm3ayQFu1kAS05un5sj1BN-ukvOxPY92sWHlSB6IxMJ47BLPWpvuXMtcwUIQ"/>
+</div>
+<span class="text-caption font-caption text-text-muted uppercase tracking-wider">SONY</span>
+<h3 class="text-card-title font-card-title text-text-main line-clamp-2 mt-1 mb-3">Tai nghe True Wireless Sony WF-1000XM5</h3>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="text-price-card font-price-card text-price-accent tabular-nums">5.490.000₫</span>
+<span class="text-caption font-caption text-text-disabled line-through tabular-nums">6.490.000₫</span>
+</div>
+</a>
+</div>
+</section>
+<!-- 6. Thanh Cam kết (Trust Bar) -->
+<section>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="rounded-full border border-border-standard bg-surface-bg p-5 flex items-center gap-3.5">
+<span class="material-symbols-outlined text-[28px] text-primary-container shrink-0" data-icon="verified">verified</span>
+<span class="text-body-base font-body-base font-semibold text-text-main">Hàng chính hãng 100%</span>
+</div>
+<div class="rounded-full border border-border-standard bg-surface-bg p-5 flex items-center gap-3.5">
+<span class="material-symbols-outlined text-[28px] text-primary-container shrink-0" data-icon="shield">shield</span>
+<span class="text-body-base font-body-base font-semibold text-text-main">Bảo hành minh bạch</span>
+</div>
+<div class="rounded-full border border-border-standard bg-surface-bg p-5 flex items-center gap-3.5">
+<span class="material-symbols-outlined text-[28px] text-primary-container shrink-0" data-icon="local_shipping">local_shipping</span>
+<span class="text-body-base font-body-base font-semibold text-text-main">Giao hàng toàn quốc</span>
+</div>
+<div class="rounded-full border border-border-standard bg-surface-bg p-5 flex items-center gap-3.5">
+<span class="material-symbols-outlined text-[28px] text-primary-container shrink-0" data-icon="qr_code_2">qr_code_2</span>
+<span class="text-body-base font-body-base font-semibold text-text-main">Thanh toán COD &amp; VietQR</span>
+</div>
+</div>
+</section>
+</main>
+<!-- 7. Footer (minimal_3_col) -->
+<footer class="bg-surface-bg dark:bg-inverse-surface border-t border-border-standard dark:border-outline-variant mt-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Column 1: Brand -->
+<div class="space-y-3">
+<a class="text-section-title font-section-title text-text-main dark:text-inverse-on-surface inline-block" href="/">
+          tech<span class="text-primary-container">Sale</span>
+</a>
+<p class="text-body-base font-body-base text-text-muted max-w-xs">
+          Nền tảng thương mại điện tử thiết bị điện tử chính hãng, minh bạch giá cả và thông số kỹ thuật.
+        </p>
+<p class="text-caption font-caption text-text-muted pt-2">
+          © 2025 techSale. All rights reserved.
+        </p>
+</div>
+<!-- Column 2: Main Categories -->
+<div class="space-y-3">
+<h4 class="text-card-title font-card-title text-text-main">Danh mục chính</h4>
+<ul class="space-y-2 text-body-base font-body-base text-text-muted">
+<li><a class="hover:text-primary-container transition-colors duration-150" href="/category/laptop">Laptop &amp; MacBook</a></li>
+<li><a class="hover:text-primary-container transition-colors duration-150" href="/category/dien-thoai">Điện thoại &amp; Máy tính bảng</a></li>
+<li><a class="hover:text-primary-container transition-colors duration-150" href="/category/man-hinh">Màn hình &amp; Phụ kiện</a></li>
+</ul>
+</div>
+<!-- Column 3: Contact & Policies -->
+<div class="space-y-3">
+<h4 class="text-card-title font-card-title text-text-main">Thông tin &amp; Chính sách</h4>
+<ul class="space-y-2 text-body-base font-body-base text-text-muted">
+<li><a class="hover:text-primary-container transition-colors duration-150" href="/about">Về techSale</a></li>
+<li><a class="hover:text-primary-container transition-colors duration-150" href="/warranty">Chính sách bảo hành</a></li>
+<li><a class="hover:text-primary-container transition-colors duration-150" href="/support">Hỗ trợ khách hàng</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body></html>

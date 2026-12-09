@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tạo sản phẩm mới — techSale Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-bright": "#faf8ff",
+            "primary-container": "#2563eb",
+            "on-surface": "#191b23",
+            "on-surface-variant": "#434655",
+            "outline": "#737686",
+            "surface-dim": "#d9d9e5",
+            "text-main": "#0F172A",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "primary-hover": "#1D4ED8",
+            "secondary-fixed": "#dfe3e7",
+            "on-primary-fixed": "#00174b",
+            "background": "#faf8ff",
+            "tertiary-fixed-dim": "#ffb596",
+            "outline-variant": "#c3c6d7",
+            "status-sky": "#0369A1",
+            "surface-container-low": "#f3f3fe",
+            "surface-bg": "#FFFFFF",
+            "error-container": "#ffdad6",
+            "status-emerald": "#047857",
+            "surface-muted": "#F8FAFC",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#dbe1ff",
+            "price-accent": "#DC2626",
+            "on-secondary-fixed": "#171c1f",
+            "inverse-on-surface": "#f0f0fb",
+            "text-muted": "#475569",
+            "tertiary-fixed": "#ffdbcd",
+            "surface-container-highest": "#e1e2ed",
+            "primary-soft": "#EFF6FF",
+            "tertiary-container": "#bc4800",
+            "surface-container": "#ededf9",
+            "on-tertiary-fixed": "#360f00",
+            "surface-tint": "#0053db",
+            "inverse-surface": "#2e3039",
+            "inverse-primary": "#b4c5ff",
+            "tertiary": "#943700",
+            "surface": "#faf8ff",
+            "on-secondary-fixed-variant": "#43474b",
+            "status-amber": "#B45309",
+            "secondary-container": "#dce0e4",
+            "on-background": "#191b23",
+            "secondary-fixed-dim": "#c3c7cb",
+            "on-primary-fixed-variant": "#003ea8",
+            "error": "#ba1a1a",
+            "primary": "#004ac6",
+            "on-tertiary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "secondary": "#5a5f62",
+            "on-primary": "#ffffff",
+            "status-rose": "#BE123C",
+            "on-primary-container": "#eeefff",
+            "on-error": "#ffffff",
+            "on-secondary-container": "#5e6367",
+            "text-disabled": "#94A3B8",
+            "surface-container-high": "#e7e7f3",
+            "on-tertiary-container": "#ffede6",
+            "surface-variant": "#e1e2ed",
+            "border-standard": "#E2E8F0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "page-title": ["Be Vietnam Pro"],
+            "card-title": ["Be Vietnam Pro"],
+            "section-title": ["Be Vietnam Pro"],
+            "price-pdp": ["Be Vietnam Pro"],
+            "display-hero": ["Be Vietnam Pro"],
+            "price-card": ["Be Vietnam Pro"],
+            "caption": ["Be Vietnam Pro"],
+            "mono-code": ["JetBrains Mono"],
+            "body-base": ["Be Vietnam Pro"]
+          },
+          "fontSize": {
+            "page-title": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "card-title": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "section-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "price-pdp": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "display-hero": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "price-card": ["18px", { "lineHeight": "24px", "fontWeight": "700" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "mono-code": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-base": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface-muted text-text-main font-body-base text-body-base antialiased">
+<div class="min-h-screen flex">
+<!-- Fixed Left Sidebar (240px) -->
+<aside class="fixed inset-y-0 left-0 w-60 bg-surface-bg border-r border-border-standard flex flex-col justify-between z-30">
+<div>
+<!-- Logo -->
+<div class="h-14 px-5 flex items-center border-b border-border-standard">
+<a class="flex items-center gap-2" href="#">
+<span class="w-7 h-7 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-card-title text-card-title">t</span>
+<span class="font-card-title text-card-title text-text-main tracking-tight">techSale <span class="text-text-muted font-body-base">Admin</span></span>
+</a>
+</div>
+<!-- Navigation Menu -->
+<nav class="p-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-muted hover:bg-surface-muted hover:text-text-main transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-body-base text-body-base">Tổng quan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-muted hover:bg-surface-muted hover:text-text-main transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="font-body-base text-body-base">Đơn hàng</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary-soft text-primary-container font-semibold" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-body-base text-body-base font-semibold">Sản phẩm</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-muted hover:bg-surface-muted hover:text-text-main transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">category</span>
+<span class="font-body-base text-body-base">Danh mục</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-muted hover:bg-surface-muted hover:text-text-main transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+<span class="font-body-base text-body-base">Thương hiệu</span>
+</a>
+</nav>
+</div>
+<!-- Back to Storefront -->
+<div class="p-3 border-t border-border-standard">
+<a class="flex items-center gap-2 px-3 py-2 rounded-lg text-text-muted hover:bg-surface-muted hover:text-text-main transition-colors font-body-base text-body-base" href="#">
+<span>← Về cửa hàng</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-60 flex flex-col min-h-screen">
+<!-- Topbar (56px) -->
+<header class="sticky top-0 z-20 h-14 bg-surface-bg border-b border-border-standard px-6 flex items-center justify-between">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body-base text-body-base">
+<a class="text-text-muted hover:text-text-main transition-colors" href="#">Quản trị</a>
+<span class="text-text-disabled">/</span>
+<a class="text-text-muted hover:text-text-main transition-colors" href="#">Sản phẩm</a>
+<span class="text-text-disabled">/</span>
+<span class="text-text-main font-medium">Tạo sản phẩm mới</span>
+</nav>
+<!-- Admin Info & Logout -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-status-emerald"></span>
+<span class="font-body-base text-body-base text-text-muted">admin@techsale.vn</span>
+</div>
+<div class="h-4 w-px bg-border-standard"></div>
+<button class="flex items-center gap-1.5 font-body-base text-body-base text-text-muted hover:text-price-accent transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Đăng xuất</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-6 pb-24 max-w-[1200px] w-full mx-auto space-y-6">
+<!-- Page Header -->
+<div class="flex items-center justify-between">
+<h1 class="font-page-title text-page-title text-text-main">Tạo sản phẩm mới</h1>
+<a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main hover:bg-surface-muted transition-colors font-body-base text-body-base font-medium" href="#">
+<span>← Quay lại danh sách</span>
+</a>
+</div>
+<!-- Card 1: Thông tin chung -->
+<section class="rounded-xl border border-border-standard bg-surface-bg p-6 space-y-5">
+<div class="border-b border-border-standard pb-3">
+<h2 class="font-section-title text-section-title text-text-main">Thông tin chung</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Tên sản phẩm -->
+<div class="space-y-1.5">
+<label class="block font-body-base text-body-base font-medium text-text-main" for="product-name">
+                Tên sản phẩm <span class="text-price-accent">*</span>
+</label>
+<input class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="product-name" type="text" value="MacBook Air 13 inch M3 2024"/>
+</div>
+<!-- Đường dẫn (Slug) -->
+<div class="space-y-1.5">
+<label class="block font-body-base text-body-base font-medium text-text-main" for="product-slug">
+                Đường dẫn (Slug) <span class="text-price-accent">*</span>
+</label>
+<input class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-muted text-text-main font-mono-code text-mono-code focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="product-slug" type="text" value="macbook-air-13-inch-m3-2024"/>
+</div>
+<!-- Danh mục -->
+<div class="space-y-1.5">
+<label class="block font-body-base text-body-base font-medium text-text-main" for="product-category">
+                Danh mục
+              </label>
+<select class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="product-category">
+<option selected="" value="laptop">Laptop</option>
+<option value="smartphone">Điện thoại</option>
+<option value="tablet">Máy tính bảng</option>
+<option value="accessories">Phụ kiện</option>
+</select>
+</div>
+<!-- Thương hiệu -->
+<div class="space-y-1.5">
+<label class="block font-body-base text-body-base font-medium text-text-main" for="product-brand">
+                Thương hiệu
+              </label>
+<select class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="product-brand">
+<option selected="" value="apple">Apple</option>
+<option value="dell">Dell</option>
+<option value="asus">ASUS</option>
+<option value="lenovo">Lenovo</option>
+</select>
+</div>
+</div>
+<!-- Mô tả ngắn -->
+<div class="space-y-1.5">
+<label class="block font-body-base text-body-base font-medium text-text-main" for="short-desc">
+              Mô tả ngắn
+            </label>
+<input class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="short-desc" type="text" value="MacBook Air M3 13 inch 2024 siêu mỏng nhẹ, hiệu năng vượt trội với chip Apple M3 8 nhân và thời lượng pin lên đến 18 giờ."/>
+</div>
+<!-- Bài viết mô tả chi tiết -->
+<div class="space-y-1.5">
+<label class="block font-body-base text-body-base font-medium text-text-main" for="long-desc">
+              Bài viết mô tả chi tiết
+            </label>
+<textarea class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="long-desc" rows="4">MacBook Air 13 inch M3 2024 mang đến bước nhảy vọt về hiệu năng nhờ vi xử lý Apple M3 tiến trình 3nm. Thiết kế vỏ nhôm nguyên khối mỏng chỉ 11.3mm, trọng lượng 1.24kg cùng màn hình Liquid Retina 13.6 inch hỗ trợ 1 tỷ màu sắc nét.</textarea>
+</div>
+<!-- Switch Sản phẩm nổi bật -->
+<div class="flex items-center justify-between pt-2">
+<div>
+<p class="font-body-base text-body-base font-medium text-text-main">Sản phẩm nổi bật (is_featured)</p>
+<p class="font-caption text-caption text-text-muted">Hiển thị sản phẩm tại khu vực nổi bật trên trang chủ cửa hàng.</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-bg transition duration-150 translate-x-5"></span>
+</button>
+</div>
+</section>
+<!-- Card 2: Thư viện Ảnh (Upload Cloudflare R2) -->
+<section class="rounded-xl border border-border-standard bg-surface-bg p-6 space-y-5">
+<div class="border-b border-border-standard pb-3 flex items-center justify-between">
+<h2 class="font-section-title text-section-title text-text-main">Thư viện Ảnh (Upload Cloudflare R2)</h2>
+<span class="font-caption text-caption text-text-muted">Tối đa 10 ảnh • Dung lượng tối đa 5MB/ảnh</span>
+</div>
+<!-- Dropzone -->
+<label class="flex flex-col items-center justify-center w-full py-8 px-4 rounded-xl border border-dashed border-outline-variant bg-surface-muted hover:bg-primary-soft/40 hover:border-primary-container transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[32px] text-text-muted mb-2">cloud_upload</span>
+<p class="font-body-base text-body-base text-text-main font-medium">Kéo thả ảnh vào đây hoặc bấm để chọn file — PNG, JPG, WebP</p>
+<input accept="image/png, image/jpeg, image/webp" class="hidden" multiple="" type="file"/>
+</label>
+<!-- 3 Uploaded Thumbnails -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="image-gallery">
+<!-- Thumbnail 1 (Primary) -->
+<div class="group relative rounded-xl border-2 border-primary-container bg-surface-bg p-3 flex flex-col gap-3">
+<div class="relative aspect-square rounded-lg bg-surface-muted overflow-hidden flex items-center justify-center p-4">
+<span class="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-primary-container text-on-primary font-caption text-caption">
+                  Ảnh đại diện chính
+                </span>
+<img class="w-full h-full object-contain" data-alt="A sleek silver Apple MacBook Air 13-inch M3 laptop photographed from a three-quarter front angle on a pure white studio surface. Crisp, high-key lighting highlights the anodized aluminum chassis and sharp minimalist edges, matching a precision tech minimalism light-mode aesthetic with clean neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB5_Qhk0pn1PwBP2-shLLQTMVoP7QG-YsSWxG4SDlq6DBnK7pwHJejvti5GdAt1358FXYMWGk8Nr1Sgl07GLMlCdBVChnK-szm5JEPQ9_FKAZ1o8biNjVhU6ovAUTvyDbMjBthGqqyw0CHkr-SNvJUywu37Us6jBig83-RhBH0XTOj1oTwG2Cc8EhLYr5A3TtLgdSNBtNLtYRqRKkaxFGZnNzU3gRsKcjWIdFUb7UONoaXVdp_T7q2FOuRhj8wsw"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-primary-container font-semibold">Đang chọn làm ảnh chính</span>
+<button class="p-1.5 rounded-lg text-text-muted hover:text-price-accent hover:bg-error-container/40 transition-colors" title="Xóa ảnh" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Thumbnail 2 -->
+<div class="group relative rounded-xl border border-border-standard bg-surface-bg p-3 flex flex-col gap-3">
+<div class="relative aspect-square rounded-lg bg-surface-muted overflow-hidden flex items-center justify-center p-4">
+<img class="w-full h-full object-contain" data-alt="A space gray Apple MacBook Air 13-inch M3 laptop viewed from the side profile showing its ultra-thin aluminum unibody and USB-C MagSafe ports. Set against a clean light slate studio background with soft diffused lighting, emphasizing precision engineering and minimalist hardware aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlIYqKyAeQ-wwcBKI8nVDj7IUCMlaNkW22CnVfVxyYqdn2_f6YyLCv8Qw_tikNThvc6Ce-WIw0_QtQq4P8cuShfOtsZsrC_T70y-ffsW_xbC9EjTXtofXJ3UF4M6Cb1PwuI7cu0Nht4B5gOL7tCn9rx2p8Ar9qt2vrseeBeOYyG2Zy1uf2YFZGGk8tHyOONsle9SeGgBuE458pXSu1wCh2sLPmbDHkjg_0zwPOSOvHbmZnVmPTpg6CjjO7W4hirg"/>
+</div>
+<div class="flex items-center justify-between">
+<button class="px-2.5 py-1 rounded-lg border border-border-standard bg-surface-bg text-text-main hover:border-primary-container hover:text-primary-container font-caption text-caption transition-colors" type="button">
+                  Chọn làm ảnh chính
+                </button>
+<button class="p-1.5 rounded-lg text-text-muted hover:text-price-accent hover:bg-error-container/40 transition-colors" title="Xóa ảnh" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Thumbnail 3 -->
+<div class="group relative rounded-xl border border-border-standard bg-surface-bg p-3 flex flex-col gap-3">
+<div class="relative aspect-square rounded-lg bg-surface-muted overflow-hidden flex items-center justify-center p-4">
+<img class="w-full h-full object-contain" data-alt="Top-down close-up of a midnight blue Apple MacBook Air M3 keyboard and Force Touch trackpad on a crisp white desk. Bright, even studio illumination showcases the precision-machined dark aluminum finish and backlit keys, evoking a clean, technical light-mode e-commerce aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSY72KqJRN4NdmvAgEVoHpz72COC3PPveFU4RTS7Ly6PhfoZ6kkDsGX39M3E3pk7f1oZrJEZ4-D1mN1ROr-spu4Q3I2SeSjxazl7HreADSLfN9lKgLMQBf0cD4aRv-yZRL59fQ3_dISTzVALcpsQlhHCtAmF5dJGIFrekWUOXZdN_tsdZfG7q_y7qHCFsApCJ3CQC2eja1XBXpxqXCOMqrNop5hskOetuSfTUimECUHwY2E9ezbK8iqhqZnItNUw"/>
+</div>
+<div class="flex items-center justify-between">
+<button class="px-2.5 py-1 rounded-lg border border-border-standard bg-surface-bg text-text-main hover:border-primary-container hover:text-primary-container font-caption text-caption transition-colors" type="button">
+                  Chọn làm ảnh chính
+                </button>
+<button class="p-1.5 rounded-lg text-text-muted hover:text-price-accent hover:bg-error-container/40 transition-colors" title="Xóa ảnh" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Card 3: Bảng Thông số Kỹ thuật (specifications) -->
+<section class="rounded-xl border border-border-standard bg-surface-bg p-6 space-y-5">
+<div class="border-b border-border-standard pb-3 flex items-center justify-between">
+<h2 class="font-section-title text-section-title text-text-main">Bảng Thông số Kỹ thuật (specifications)</h2>
+</div>
+<div class="space-y-3" id="specs-container">
+<!-- Row 1 -->
+<div class="grid grid-cols-12 gap-3 items-center spec-row">
+<div class="col-span-5">
+<input class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" placeholder="Tên thông số" type="text" value="Bộ vi xử lý"/>
+</div>
+<div class="col-span-6">
+<input class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" placeholder="Giá trị" type="text" value="Apple M3 8 nhân CPU"/>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-2 rounded-lg text-text-muted hover:text-price-accent hover:bg-error-container/40 transition-colors" onclick="removeRow(this, '.spec-row')" title="Xóa dòng" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 gap-3 items-center spec-row">
+<div class="col-span-5">
+<input class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" placeholder="Tên thông số" type="text" value="Bộ nhớ RAM"/>
+</div>
+<div class="col-span-6">
+<input class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" placeholder="Giá trị" type="text" value="16GB Unified Memory"/>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-2 rounded-lg text-text-muted hover:text-price-accent hover:bg-error-container/40 transition-colors" onclick="removeRow(this, '.spec-row')" title="Xóa dòng" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 gap-3 items-center spec-row">
+<div class="col-span-5">
+<input class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" placeholder="Tên thông số" type="text" value="Màn hình"/>
+</div>
+<div class="col-span-6">
+<input class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" placeholder="Giá trị" type="text" value="13.6 inch Liquid Retina"/>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="p-2 rounded-lg text-text-muted hover:text-price-accent hover:bg-error-container/40 transition-colors" onclick="removeRow(this, '.spec-row')" title="Xóa dòng" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<div>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main hover:bg-surface-muted transition-colors font-body-base text-body-base font-medium" onclick="addSpecRow()" type="button">
+<span>+ Thêm dòng thông số</span>
+</button>
+</div>
+</section>
+<!-- Card 4: Bảng Quản lý Biến thể (SKU Matrix) -->
+<section class="rounded-xl border border-border-standard bg-surface-bg p-6 space-y-5">
+<div class="border-b border-border-standard pb-3 flex items-center justify-between">
+<h2 class="font-section-title text-section-title text-text-main">Quản lý Biến thể (SKU Matrix)</h2>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border-standard bg-surface-bg text-primary-container hover:bg-primary-soft transition-colors font-body-base text-body-base font-medium" onclick="addSkuRow()" type="button">
+<span>+ Thêm biến thể</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-standard bg-surface-muted">
+<th class="py-2.5 px-3 font-caption text-caption text-text-muted uppercase tracking-wider">Mã SKU</th>
+<th class="py-2.5 px-3 font-caption text-caption text-text-muted uppercase tracking-wider">Cấu hình</th>
+<th class="py-2.5 px-3 font-caption text-caption text-text-muted uppercase tracking-wider">Màu sắc</th>
+<th class="py-2.5 px-3 font-caption text-caption text-text-muted uppercase tracking-wider">Giá niêm yết (VNĐ)</th>
+<th class="py-2.5 px-3 font-caption text-caption text-text-muted uppercase tracking-wider">Giá bán (VNĐ)</th>
+<th class="py-2.5 px-3 font-caption text-caption text-text-muted uppercase tracking-wider w-24">Tồn kho</th>
+<th class="py-2.5 px-3 font-caption text-caption text-text-muted uppercase tracking-wider text-center">Trạng thái</th>
+<th class="py-2.5 px-3 font-caption text-caption text-text-muted uppercase tracking-wider text-right">Xóa</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-standard" id="sku-tbody">
+<!-- Row 1 -->
+<tr class="sku-row align-top">
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-mono-code text-mono-code focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="MBA-M3-16-256-SLV"/>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="16GB / 256GB"/>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="Bạc"/>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="31.990.000"/>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="27.990.000"/>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-primary-container" type="number" value="14"/>
+</td>
+<td class="py-3 px-2 text-center pt-4">
+<button aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-150" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-surface-bg transition duration-150 translate-x-4"></span>
+</button>
+</td>
+<td class="py-3 px-2 text-right pt-3.5">
+<button class="p-1.5 rounded-lg text-text-muted hover:text-price-accent hover:bg-error-container/40 transition-colors" onclick="removeRow(this, '.sku-row')" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="sku-row align-top">
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-mono-code text-mono-code focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="MBA-M3-16-512-GRY"/>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="16GB / 512GB"/>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="Xám không gian"/>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="36.990.000"/>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="33.490.000"/>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-primary-container" type="number" value="6"/>
+</td>
+<td class="py-3 px-2 text-center pt-4">
+<button aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-150" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-surface-bg transition duration-150 translate-x-4"></span>
+</button>
+</td>
+<td class="py-3 px-2 text-right pt-3.5">
+<button class="p-1.5 rounded-lg text-text-muted hover:text-price-accent hover:bg-error-container/40 transition-colors" onclick="removeRow(this, '.sku-row')" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 (Inline Validation Error) -->
+<tr class="sku-row align-top bg-error-container/10">
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-mono-code text-mono-code focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="MBA-M3-24-512-BLU"/>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="24GB / 512GB"/>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="Xanh đêm"/>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="39.990.000"/>
+</td>
+<td class="py-3 px-2">
+<input aria-invalid="true" class="w-full px-2.5 py-1.5 rounded-lg border border-price-accent bg-surface-bg text-price-accent font-body-base text-body-base tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-price-accent" type="text" value="41.500.000"/>
+<p class="mt-1 font-caption text-caption text-price-accent">Giá bán phải nhỏ hơn hoặc bằng giá niêm yết</p>
+</td>
+<td class="py-3 px-2">
+<input class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-primary-container" type="number" value="0"/>
+</td>
+<td class="py-3 px-2 text-center pt-4">
+<button aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-150" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-surface-bg transition duration-150 translate-x-4"></span>
+</button>
+</td>
+<td class="py-3 px-2 text-right pt-3.5">
+<button class="p-1.5 rounded-lg text-text-muted hover:text-price-accent hover:bg-error-container/40 transition-colors" onclick="removeRow(this, '.sku-row')" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Sticky Action Bar -->
+<footer class="fixed bottom-0 right-0 left-60 z-20 bg-surface-bg border-t border-border-standard px-6 py-4 flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main hover:bg-surface-muted transition-colors font-body-base text-body-base font-medium" type="button">
+          Hủy
+        </button>
+<button class="px-5 py-2 rounded-lg bg-primary-container hover:bg-primary-hover text-on-primary transition-colors font-body-base text-body-base font-semibold" type="button">
+          Lưu sản phẩm
+        </button>
+</footer>
+</div>
+</div>
+<script>
+    function toggleSwitch(btn) {
+      const isChecked = btn.getAttribute('aria-checked') === 'true';
+      const knob = btn.querySelector('span');
+      const isSmall = btn.classList.contains('h-5');
+      if (isChecked) {
+        btn.setAttribute('aria-checked', 'false');
+        btn.classList.remove('bg-primary-container');
+        btn.classList.add('bg-outline-variant');
+        knob.classList.remove(isSmall ? 'translate-x-4' : 'translate-x-5');
+        knob.classList.add('translate-x-0');
+      } else {
+        btn.setAttribute('aria-checked', 'true');
+        btn.classList.remove('bg-outline-variant');
+        btn.classList.add('bg-primary-container');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add(isSmall ? 'translate-x-4' : 'translate-x-5');
+      }
+    }
+
+    function removeRow(btn, selector) {
+      const row = btn.closest(selector);
+      if (row) row.remove();
+    }
+
+    function addSpecRow() {
+      const container = document.getElementById('specs-container');
+      const div = document.createElement('div');
+      div.className = 'grid grid-cols-12 gap-3 items-center spec-row';
+      div.innerHTML = `
+        <div class="col-span-5">
+          <input type="text" placeholder="Tên thông số" class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container">
+        </div>
+        <div class="col-span-6">
+          <input type="text" placeholder="Giá trị" class="w-full px-3 py-2 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container">
+        </div>
+        <div class="col-span-1 flex justify-end">
+          <button type="button" onclick="removeRow(this, '.spec-row')" title="Xóa dòng" class="p-2 rounded-lg text-text-muted hover:text-price-accent hover:bg-error-container/40 transition-colors">
+            <span class="material-symbols-outlined text-[18px]">delete</span>
+          </button>
+        </div>
+      `;
+      container.appendChild(div);
+    }
+
+    function addSkuRow() {
+      const tbody = document.getElementById('sku-tbody');
+      const tr = document.createElement('tr');
+      tr.className = 'sku-row align-top';
+      tr.innerHTML = `
+        <td class="py-3 px-2"><input type="text" placeholder="MBA-M3-..." class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-mono-code text-mono-code focus:outline-none focus:ring-2 focus:ring-primary-container"></td>
+        <td class="py-3 px-2"><input type="text" placeholder="16GB / 256GB" class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container"></td>
+        <td class="py-3 px-2"><input type="text" placeholder="Màu sắc" class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base focus:outline-none focus:ring-2 focus:ring-primary-container"></td>
+        <td class="py-3 px-2"><input type="text" placeholder="0" class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-primary-container"></td>
+        <td class="py-3 px-2"><input type="text" placeholder="0" class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-primary-container"></td>
+        <td class="py-3 px-2"><input type="number" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-border-standard bg-surface-bg text-text-main font-body-base text-body-base tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-primary-container"></td>
+        <td class="py-3 px-2 text-center pt-4">
+          <button type="button" role="switch" aria-checked="true" onclick="toggleSwitch(this)" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-150">
+            <span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-surface-bg transition duration-150 translate-x-4"></span>
+          </button>
+        </td>
+        <td class="py-3 px-2 text-right pt-3.5">
+          <button type="button" onclick="removeRow(this, '.sku-row')" class="p-1.5 rounded-lg text-text-muted hover:text-price-accent hover:bg-error-container/40 transition-colors">
+            <span class="material-symbols-outlined text-[18px]">delete</span>
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    }
+  </script>
+</body></html>

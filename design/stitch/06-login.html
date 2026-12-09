@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Đăng nhập tài khoản - techSale</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#bc4800",
+            "text-disabled": "#94A3B8",
+            "on-tertiary-container": "#ffede6",
+            "tertiary-fixed": "#ffdbcd",
+            "border-standard": "#E2E8F0",
+            "text-main": "#0F172A",
+            "tertiary-fixed-dim": "#ffb596",
+            "primary-hover": "#1D4ED8",
+            "secondary-container": "#dce0e4",
+            "status-rose": "#BE123C",
+            "on-surface": "#191b23",
+            "status-amber": "#B45309",
+            "surface": "#faf8ff",
+            "on-background": "#191b23",
+            "surface-tint": "#0053db",
+            "surface-dim": "#d9d9e5",
+            "surface-variant": "#e1e2ed",
+            "on-tertiary": "#ffffff",
+            "outline": "#737686",
+            "status-sky": "#0369A1",
+            "on-primary-fixed-variant": "#003ea8",
+            "surface-muted": "#F8FAFC",
+            "on-surface-variant": "#434655",
+            "surface-container-highest": "#e1e2ed",
+            "text-muted": "#475569",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#00174b",
+            "surface-bg": "#FFFFFF",
+            "on-secondary-fixed-variant": "#43474b",
+            "surface-container-lowest": "#ffffff",
+            "primary-soft": "#EFF6FF",
+            "on-error": "#ffffff",
+            "surface-container-high": "#e7e7f3",
+            "inverse-primary": "#b4c5ff",
+            "inverse-on-surface": "#f0f0fb",
+            "secondary-fixed-dim": "#c3c7cb",
+            "error-container": "#ffdad6",
+            "on-primary-container": "#eeefff",
+            "status-emerald": "#047857",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-container-low": "#f3f3fe",
+            "secondary-fixed": "#dfe3e7",
+            "primary-container": "#2563eb",
+            "price-accent": "#DC2626",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "surface-container": "#ededf9",
+            "on-secondary-fixed": "#171c1f",
+            "on-tertiary-fixed": "#360f00",
+            "inverse-surface": "#2e3039",
+            "background": "#faf8ff",
+            "surface-bright": "#faf8ff",
+            "outline-variant": "#c3c6d7",
+            "on-secondary-container": "#5e6367",
+            "primary": "#004ac6",
+            "on-secondary": "#ffffff",
+            "secondary": "#5a5f62",
+            "tertiary": "#943700",
+            "primary-fixed": "#dbe1ff",
+            "error": "#ba1a1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "display-hero": ["Be Vietnam Pro"],
+            "caption": ["Be Vietnam Pro"],
+            "price-pdp": ["Be Vietnam Pro"],
+            "mono-code": ["JetBrains Mono"],
+            "page-title": ["Be Vietnam Pro"],
+            "price-card": ["Be Vietnam Pro"],
+            "card-title": ["Be Vietnam Pro"],
+            "section-title": ["Be Vietnam Pro"],
+            "body-base": ["Be Vietnam Pro"]
+          },
+          "fontSize": {
+            "display-hero": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "price-pdp": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "mono-code": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "page-title": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "price-card": ["18px", { "lineHeight": "24px", "fontWeight": "700" }],
+            "card-title": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "section-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-base": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-fast {
+      animation: spin 0.8s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface-muted text-text-main font-body-base text-body-base antialiased flex flex-col justify-between">
+<!-- Minimal Top Navigation -->
+<header class="w-full">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center">
+<a class="inline-flex items-center gap-2 font-body-base text-body-base font-medium text-text-muted hover:text-primary-container transition-colors duration-150" href="/">
+<span>← Quay lại trang chủ techSale</span>
+</a>
+</div>
+</header>
+<!-- Centered Login Container -->
+<main class="flex-1 flex flex-col items-center justify-center px-4 py-12">
+<div class="w-full max-w-md">
+<!-- Brand Logo Centered Above Card -->
+<div class="text-center mb-6">
+<a class="inline-block font-page-title text-page-title text-text-main tracking-tight" href="/">
+          techSale
+        </a>
+</div>
+<!-- Main Auth Card -->
+<section class="bg-surface-bg border border-border-standard rounded-xl p-8">
+<div class="mb-6">
+<h1 class="font-page-title text-page-title text-text-main mb-2">
+            Đăng nhập tài khoản
+          </h1>
+<p class="font-body-base text-body-base text-text-muted">
+            Đăng nhập để quản lý đơn hàng và tiếp tục thanh toán
+          </p>
+</div>
+<form class="space-y-5" id="login-form" novalidate="">
+<!-- Email Field -->
+<div>
+<label class="block font-body-base text-body-base font-medium text-text-main mb-1.5" for="email">
+              Email
+            </label>
+<input autocomplete="email" class="w-full h-[44px] px-3.5 bg-surface-bg border border-border-standard rounded-lg font-body-base text-body-base text-text-main placeholder:text-text-disabled focus:outline-none focus:border-primary-container focus-visible:ring-2 focus-visible:ring-primary-container/20 transition-colors duration-150" id="email" name="email" placeholder="example@techsale.vn" required="" type="email"/>
+</div>
+<!-- Password Field -->
+<div>
+<label class="block font-body-base text-body-base font-medium text-text-main mb-1.5" for="password">
+              Mật khẩu
+            </label>
+<div class="relative">
+<input autocomplete="current-password" class="w-full h-[44px] pl-3.5 pr-11 bg-surface-bg border border-border-standard rounded-lg font-body-base text-body-base text-text-main placeholder:text-text-disabled focus:outline-none focus:border-primary-container focus-visible:ring-2 focus-visible:ring-primary-container/20 transition-colors duration-150" id="password" name="password" placeholder="Nhập mật khẩu của bạn" required="" type="password"/>
+<button aria-label="Hiện mật khẩu" class="absolute inset-y-0 right-0 px-3 flex items-center text-text-muted hover:text-text-main transition-colors duration-150 focus:outline-none" id="toggle-password" type="button">
+<span class="material-symbols-outlined text-[20px]" id="toggle-password-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me Row -->
+<div class="flex items-center justify-between">
+<label class="inline-flex items-center gap-2.5 cursor-pointer select-none" for="remember-me">
+<input class="w-4 h-4 rounded border-border-standard text-primary-container focus:ring-primary-container focus:ring-offset-0" id="remember-me" name="remember-me" type="checkbox"/>
+<span class="font-body-base text-body-base text-text-muted">Ghi nhớ đăng nhập</span>
+</label>
+</div>
+<!-- Primary CTA Button -->
+<button class="w-full h-[44px] bg-primary-container hover:bg-primary-hover text-on-primary font-body-base text-body-base font-semibold rounded-lg flex items-center justify-center gap-2 transition-colors duration-150 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed" id="submit-btn" type="submit">
+<span class="hidden material-symbols-outlined text-[18px] animate-spin-fast" id="submit-spinner">progress_activity</span>
+<span id="submit-text">Đăng nhập</span>
+</button>
+</form>
+<!-- 1px Divider -->
+<div class="my-6 border-t border-border-standard"></div>
+<!-- Card Footer -->
+<p class="text-center font-body-base text-body-base text-text-muted">
+          Chưa có tài khoản?
+          <a class="font-semibold text-primary-container hover:text-primary-hover transition-colors duration-150 ml-1" href="/dang-ky">
+            Đăng ký ngay
+          </a>
+</p>
+</section>
+</div>
+</main>
+<!-- Minimal Copyright Footer -->
+<footer class="w-full py-6 px-4">
+<p class="text-center font-caption text-caption text-text-muted">
+      © 2026 techSale. Thiết bị công nghệ chính hãng.
+    </p>
+</footer>
+<script>
+    const toggleBtn = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+    const toggleIcon = document.getElementById('toggle-password-icon');
+
+    toggleBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      toggleBtn.setAttribute('aria-label', isPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+    });
+
+    const loginForm = document.getElementById('login-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const submitSpinner = document.getElementById('submit-spinner');
+    const submitText = document.getElementById('submit-text');
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!loginForm.checkValidity()) {
+        loginForm.reportValidity();
+        return;
+      }
+      submitBtn.disabled = true;
+      submitSpinner.classList.remove('hidden');
+      submitText.textContent = 'Đang xử lý...';
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitSpinner.classList.add('hidden');
+        submitText.textContent = 'Đăng nhập';
+      }, 1200);
+    });
+  </script>
+</body></html>

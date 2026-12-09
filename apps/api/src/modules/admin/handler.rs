@@ -74,6 +74,7 @@ pub async fn low_stock(
 #[utoipa::path(
     get,
     path = "/api/v1/admin/categories",
+    operation_id = "admin_list_categories",
     tag = "Admin",
     responses((status = 200, description = "Tất cả danh mục", body = ApiResponse<Vec<AdminCategoryDto>>))
 )]
@@ -88,6 +89,7 @@ pub async fn list_categories(
 #[utoipa::path(
     post,
     path = "/api/v1/admin/categories",
+    operation_id = "admin_create_category",
     tag = "Admin",
     request_body = CreateCategoryRequest,
     responses((status = 201, description = "Tạo danh mục mới", body = ApiResponse<AdminCategoryDto>))
@@ -105,6 +107,7 @@ pub async fn create_category(
 #[utoipa::path(
     patch,
     path = "/api/v1/admin/categories/{id}",
+    operation_id = "admin_update_category",
     tag = "Admin",
     params(("id" = Uuid, Path, description = "ID danh mục")),
     request_body = UpdateCategoryRequest,
@@ -124,6 +127,7 @@ pub async fn update_category(
 #[utoipa::path(
     get,
     path = "/api/v1/admin/brands",
+    operation_id = "admin_list_brands",
     tag = "Admin",
     responses((status = 200, description = "Danh sách thương hiệu", body = ApiResponse<Vec<AdminBrandDto>>))
 )]
@@ -138,6 +142,7 @@ pub async fn list_brands(
 #[utoipa::path(
     post,
     path = "/api/v1/admin/brands",
+    operation_id = "admin_create_brand",
     tag = "Admin",
     request_body = CreateBrandRequest,
     responses((status = 201, description = "Tạo thương hiệu mới", body = ApiResponse<AdminBrandDto>))
@@ -155,6 +160,7 @@ pub async fn create_brand(
 #[utoipa::path(
     patch,
     path = "/api/v1/admin/brands/{id}",
+    operation_id = "admin_update_brand",
     tag = "Admin",
     params(("id" = Uuid, Path, description = "ID thương hiệu")),
     request_body = UpdateBrandRequest,
@@ -219,6 +225,7 @@ pub async fn local_upload_put(
 #[utoipa::path(
     get,
     path = "/api/v1/admin/products",
+    operation_id = "admin_list_products",
     tag = "Admin",
     params(AdminProductsQuery),
     responses((status = 200, description = "Danh sách sản phẩm quản trị", body = PaginatedResponse<AdminProductListItemDto>))
@@ -235,6 +242,7 @@ pub async fn list_products(
 #[utoipa::path(
     get,
     path = "/api/v1/admin/products/{id}",
+    operation_id = "admin_get_product",
     tag = "Admin",
     params(("id" = Uuid, Path, description = "ID sản phẩm")),
     responses((status = 200, description = "Chi tiết sản phẩm quản trị", body = ApiResponse<AdminProductDetailDto>))
@@ -251,6 +259,7 @@ pub async fn get_product(
 #[utoipa::path(
     post,
     path = "/api/v1/admin/products",
+    operation_id = "admin_create_product",
     tag = "Admin",
     request_body = UpsertProductRequest,
     responses((status = 201, description = "Tạo sản phẩm + biến thể thành công", body = ApiResponse<AdminProductDetailDto>))
@@ -268,6 +277,7 @@ pub async fn create_product(
 #[utoipa::path(
     put,
     path = "/api/v1/admin/products/{id}",
+    operation_id = "admin_update_product",
     tag = "Admin",
     params(("id" = Uuid, Path, description = "ID sản phẩm")),
     request_body = UpsertProductRequest,
@@ -287,6 +297,7 @@ pub async fn update_product(
 #[utoipa::path(
     patch,
     path = "/api/v1/admin/products/{id}/status",
+    operation_id = "admin_patch_product_status",
     tag = "Admin",
     params(("id" = Uuid, Path, description = "ID sản phẩm")),
     request_body = PatchProductStatusRequest,
@@ -305,6 +316,7 @@ pub async fn patch_product_status(
 #[utoipa::path(
     get,
     path = "/api/v1/admin/orders",
+    operation_id = "admin_list_orders",
     tag = "Admin",
     params(AdminOrdersQuery),
     responses((status = 200, description = "Danh sách đơn hàng quản trị", body = PaginatedResponse<AdminOrderListItemDto>))
@@ -321,6 +333,7 @@ pub async fn list_orders(
 #[utoipa::path(
     get,
     path = "/api/v1/admin/orders/{id}",
+    operation_id = "admin_get_order",
     tag = "Admin",
     params(("id" = Uuid, Path, description = "ID đơn hàng")),
     responses((status = 200, description = "Chi tiết đơn hàng và giao dịch thanh toán", body = ApiResponse<AdminOrderDetailDto>))
@@ -337,6 +350,7 @@ pub async fn get_order(
 #[utoipa::path(
     patch,
     path = "/api/v1/admin/orders/{id}/status",
+    operation_id = "admin_update_order_status",
     tag = "Admin",
     params(("id" = Uuid, Path, description = "ID đơn hàng")),
     request_body = UpdateOrderStatusRequest,
