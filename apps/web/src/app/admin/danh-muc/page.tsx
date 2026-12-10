@@ -270,7 +270,7 @@ export default function AdminCategoriesPage() {
           onClick={openCreateDialog}
           className="bg-blue-600 text-white hover:bg-blue-700"
         >
-          <Plus className="h-4 w-4" strokeWidth={1.75} />
+          <Plus className="h-4 w-4" strokeWidth={1.5} />
           <span>Thêm mới</span>
         </Button>
       </div>
@@ -383,7 +383,7 @@ export default function AdminCategoriesPage() {
                         onClick={() => openEditDialog(cat)}
                         className="border-slate-200"
                       >
-                        <Pencil className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Sửa</span>
                       </Button>
                     </TableCell>

@@ -139,7 +139,7 @@ export default function CartPage() {
                         aria-label="Xóa khỏi giỏ"
                         className="text-slate-400 hover:text-rose-600"
                       >
-                        <Trash2 className="h-4 w-4" strokeWidth={1.75} />
+                        <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                       </Button>
                     </div>
                   </div>
@@ -191,7 +191,7 @@ export default function CartPage() {
                   render={<Link href={checkoutHref} />}
                 >
                   <span>Tiến hành thanh toán</span>
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                 </Button>
               )}
 

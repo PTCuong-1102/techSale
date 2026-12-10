@@ -201,7 +201,7 @@ export default function AdminProductsPage() {
           render={<Link href="/admin/san-pham/moi" />}
           className="bg-blue-600 text-white hover:bg-blue-700"
         >
-          <Plus className="h-4 w-4" strokeWidth={1.75} />
+          <Plus className="h-4 w-4" strokeWidth={1.5} />
           <span>Thêm sản phẩm</span>
         </Button>
       </div>
@@ -211,7 +211,7 @@ export default function AdminProductsPage() {
         <div className="relative lg:col-span-5">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
-            strokeWidth={1.75}
+            strokeWidth={1.5}
           />
           <Input
             value={searchInput}
@@ -478,7 +478,7 @@ export default function AdminProductsPage() {
                         render={<Link href={`/admin/san-pham/${p.id}`} />}
                         className="border-slate-200"
                       >
-                        <Pencil className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Sửa</span>
                       </Button>
                     </TableCell>

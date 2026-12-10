@@ -48,7 +48,7 @@ export default function AccountLayout({
                       : "text-slate-700 hover:bg-slate-50"
                   )}
                 >
-                  <Icon className="h-4 w-4" strokeWidth={1.75} />
+                  <Icon className="h-4 w-4" strokeWidth={1.5} />
                   <span>{item.label}</span>
                 </Link>
               );
@@ -58,7 +58,7 @@ export default function AccountLayout({
               onClick={handleLogout}
               className="flex shrink-0 items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium text-rose-600 transition-colors hover:bg-rose-50 lg:mt-2 lg:border-t lg:border-slate-100 lg:pt-3"
             >
-              <LogOut className="h-4 w-4" strokeWidth={1.75} />
+              <LogOut className="h-4 w-4" strokeWidth={1.5} />
               <span>Đăng xuất</span>
             </button>
           </nav>

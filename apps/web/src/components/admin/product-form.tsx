@@ -855,7 +855,7 @@ export function ProductForm({
               className="mt-4 border-slate-200 bg-white"
               onClick={() => fileInputRef.current?.click()}
             >
-              <ImagePlus className="h-4 w-4" strokeWidth={1.75} />
+              <ImagePlus className="h-4 w-4" strokeWidth={1.5} />
               <span>Chọn tệp ảnh</span>
             </Button>
           </div>
@@ -917,7 +917,7 @@ export function ProductForm({
                   onClick={handleAddManualUrl}
                   disabled={!manualImageUrl.trim()}
                 >
-                  <Link2 className="h-4 w-4" strokeWidth={1.75} />
+                  <Link2 className="h-4 w-4" strokeWidth={1.5} />
                   <span>Thêm URL</span>
                 </Button>
               </div>
@@ -964,7 +964,7 @@ export function ProductForm({
                         className="h-full w-full object-contain"
                       />
                       {isPrimary && (
-                        <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-blue-600 px-2 py-0.5 text-[11px] font-semibold text-white">
+                        <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">
                           <Star className="h-3 w-3 fill-current" />
                           Ảnh đại diện
                         </span>
@@ -1002,7 +1002,7 @@ export function ProductForm({
                       </Button>
 
                       <div className="space-y-1">
-                        <span className="text-[11px] font-medium text-slate-500">
+                        <span className="text-xs font-medium text-slate-500">
                           Gắn với SKU biến thể
                         </span>
                         <Controller
@@ -1069,7 +1069,7 @@ export function ProductForm({
             size="sm"
             onClick={() => specsFieldArray.append({ label: "", value: "" })}
           >
-            <Plus className="h-4 w-4" strokeWidth={1.75} />
+            <Plus className="h-4 w-4" strokeWidth={1.5} />
             <span>Thêm dòng thông số</span>
           </Button>
         </CardHeader>
@@ -1159,7 +1159,7 @@ export function ProductForm({
               })
             }
           >
-            <Plus className="h-4 w-4" strokeWidth={1.75} />
+            <Plus className="h-4 w-4" strokeWidth={1.5} />
             <span>Thêm biến thể</span>
           </Button>
         </CardHeader>
@@ -1234,7 +1234,7 @@ export function ProductForm({
                           })}
                         />
                         {skuErrorMsg && (
-                          <p className="mt-1 text-[11px] font-medium text-red-600">
+                          <p className="mt-1 text-xs font-medium text-red-600">
                             {skuErrorMsg}
                           </p>
                         )}
@@ -1271,7 +1271,7 @@ export function ProductForm({
                           })}
                         />
                         {comboErrorMsg && (
-                          <p className="mt-1 text-[11px] font-medium text-red-600">
+                          <p className="mt-1 text-xs font-medium text-red-600">
                             {comboErrorMsg}
                           </p>
                         )}
@@ -1295,7 +1295,7 @@ export function ProductForm({
                           })}
                         />
                         {origErrorMsg && (
-                          <p className="mt-1 text-[11px] font-medium text-red-600">
+                          <p className="mt-1 text-xs font-medium text-red-600">
                             {origErrorMsg}
                           </p>
                         )}
@@ -1319,7 +1319,7 @@ export function ProductForm({
                           })}
                         />
                         {saleErrorMsg && (
-                          <p className="mt-1 text-[11px] font-medium text-red-600">
+                          <p className="mt-1 text-xs font-medium text-red-600">
                             {saleErrorMsg}
                           </p>
                         )}
@@ -1342,7 +1342,7 @@ export function ProductForm({
                           })}
                         />
                         {stockErrorMsg && (
-                          <p className="mt-1 text-[11px] font-medium text-red-600">
+                          <p className="mt-1 text-xs font-medium text-red-600">
                             {stockErrorMsg}
                           </p>
                         )}
@@ -1385,7 +1385,7 @@ export function ProductForm({
       </Card>
 
       {/* Sticky Action Bar */}
-      <div className="sticky bottom-4 z-20 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white/95 px-5 py-3.5 shadow-lg backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+      <div className="sticky bottom-4 z-20 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white/95 px-5 py-3.5 shadow-sm backdrop-blur sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-slate-600">
           {isEdit
             ? "Các thay đổi sẽ được áp dụng ngay sau khi bấm Lưu sản phẩm."

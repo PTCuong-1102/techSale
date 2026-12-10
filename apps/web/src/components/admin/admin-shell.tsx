@@ -150,14 +150,14 @@ function SidebarContent({
           onClick={onNavigate}
           className="flex items-center gap-2.5 focus-visible:outline-none"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-semibold text-white">
             tS
           </div>
           <div className="flex flex-col leading-none">
-            <span className="text-sm font-bold tracking-tight text-slate-900">
+            <span className="text-sm font-semibold tracking-tight text-slate-900">
               techSale
             </span>
-            <span className="mt-0.5 text-[11px] font-semibold tracking-wider text-blue-600 uppercase">
+            <span className="mt-0.5 text-xs font-medium text-blue-600">
               Admin
             </span>
           </div>
@@ -175,9 +175,9 @@ function SidebarContent({
               href={item.href}
               onClick={onNavigate}
               className={cn(
-                "flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150",
+                "flex h-9 items-center justify-between rounded-lg px-3 text-sm font-medium transition-colors duration-150",
                 active
-                  ? "border border-blue-100 bg-blue-50 font-semibold text-blue-600"
+                  ? "border border-blue-100 bg-blue-50 text-blue-600"
                   : "border border-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               )}
             >
@@ -187,7 +187,7 @@ function SidebarContent({
                     "h-5 w-5 shrink-0",
                     active ? "text-blue-600" : "text-slate-500"
                   )}
-                  strokeWidth={1.75}
+                  strokeWidth={1.5}
                 />
                 <span>{item.label}</span>
               </span>
@@ -209,7 +209,7 @@ function SidebarContent({
           nativeButton={false}
           render={<Link href="/" onClick={onNavigate} />}
         >
-          <Store className="h-4 w-4 text-slate-500" strokeWidth={1.75} />
+          <Store className="h-4 w-4 text-slate-500" strokeWidth={1.5} />
           <span>Về cửa hàng</span>
         </Button>
       </div>
@@ -320,7 +320,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   />
                 }
               >
-                <Menu className="h-5 w-5" strokeWidth={1.75} />
+                <Menu className="h-5 w-5" strokeWidth={1.5} />
               </SheetTrigger>
               <SheetContent side="left" className="w-[240px] p-0 sm:max-w-[240px]">
                 <SheetHeader className="sr-only">
@@ -394,7 +394,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               disabled={isLoggingOut}
               className="border-slate-200 text-slate-700 hover:bg-slate-100"
             >
-              <LogOut className="h-4 w-4" strokeWidth={1.75} />
+              <LogOut className="h-4 w-4" strokeWidth={1.5} />
               <span className="hidden sm:inline">
                 {isLoggingOut ? "Đang thoát..." : "Đăng xuất"}
               </span>

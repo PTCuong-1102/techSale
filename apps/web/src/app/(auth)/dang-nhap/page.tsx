@@ -79,7 +79,7 @@ function LoginFormInner() {
 
     await queryClient.invalidateQueries({ queryKey: ["auth"] });
     await queryClient.invalidateQueries({ queryKey: ["cart"] });
-    toast.success(`Chào mừng ${data.data.full_name} quay trở lại!`);
+    toast.success("Đăng nhập thành công");
 
     if (callbackUrl === "/" && data.data.role === "ADMIN") {
       router.push("/admin");
@@ -92,7 +92,7 @@ function LoginFormInner() {
   return (
     <Card className="border-slate-200 bg-white shadow-xs">
       <CardHeader className="space-y-1">
-        <CardTitle className="text-xl font-bold text-slate-900">
+        <CardTitle className="text-xl font-semibold text-slate-900">
           Đăng nhập tài khoản
         </CardTitle>
         <CardDescription>

@@ -62,9 +62,9 @@ function PaymentResultInner() {
         <CardContent className="p-8 text-center">
           {paymentStatus === "PAID" ? (
             <>
-              <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600" />
-              <h1 className="mt-4 text-2xl font-bold text-slate-900">
-                Thanh toán thành công!
+              <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600" strokeWidth={1.5} />
+              <h1 className="mt-4 text-2xl font-semibold text-slate-900">
+                Thanh toán thành công
               </h1>
               <p className="mt-2 text-sm text-slate-600">
                 Đơn hàng{" "}
@@ -72,7 +72,7 @@ function PaymentResultInner() {
                   {orderCode}
                 </span>{" "}
                 đã được xác nhận thanh toán{" "}
-                <span className="font-bold text-red-600 tabular-nums">
+                <span className="font-semibold text-red-600 tabular-nums">
                   {statusData ? formatVnd(statusData.total_amount) : ""}
                 </span>
                 .

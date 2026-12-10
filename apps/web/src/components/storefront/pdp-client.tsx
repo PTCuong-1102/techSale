@@ -187,7 +187,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
                     key={img.id}
                     type="button"
                     onClick={() => setActiveImageUrl(img.image_url)}
-                    className={`h-16 w-16 shrink-0 overflow-hidden rounded-lg border bg-white p-1.5 transition-all ${
+                    className={`h-16 w-16 shrink-0 overflow-hidden rounded-lg border bg-white p-1.5 transition-colors duration-150 ease-out ${
                       active
                         ? "border-2 border-blue-600 ring-2 ring-blue-100"
                         : "border-slate-200 hover:border-slate-400"
@@ -210,7 +210,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Link
               href={`/tim-kiem?brand=${product.brand.slug}`}
-              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-0.5 text-xs font-semibold tracking-wider text-slate-700 uppercase hover:border-blue-300 hover:text-blue-600"
+              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-0.5 text-xs font-medium text-slate-600 hover:border-blue-300 hover:text-blue-600"
             >
               {product.brand.name}
             </Link>
@@ -221,7 +221,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
             )}
           </div>
 
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl">
             {product.name}
           </h1>
 
@@ -246,7 +246,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
           {/* Variant Selector: Configuration */}
           {configurations.length > 0 && (
             <div className="mt-6">
-              <p className="mb-2.5 text-xs font-semibold tracking-wide text-slate-600 uppercase">
+              <p className="mb-2.5 text-xs font-medium text-slate-500">
                 Cấu hình
               </p>
               <div className="flex flex-wrap gap-2">
@@ -274,7 +274,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
           {/* Variant Selector: Color */}
           {colors.length > 0 && (
             <div className="mt-5">
-              <p className="mb-2.5 text-xs font-semibold tracking-wide text-slate-600 uppercase">
+              <p className="mb-2.5 text-xs font-medium text-slate-500">
                 Màu sắc
               </p>
               <div className="flex flex-wrap gap-2">
@@ -339,7 +339,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
                 <span>Tạm hết hàng</span>
               ) : (
                 <>
-                  <ShoppingCart className="h-4 w-4" strokeWidth={1.75} />
+                  <ShoppingCart className="h-4 w-4" strokeWidth={1.5} />
                   <span>Thêm vào giỏ hàng</span>
                 </>
               )}
@@ -352,18 +352,18 @@ export function PdpClient({ product }: { product: ProductDetail }) {
               onClick={handleBuyNow}
               className="h-11 border-blue-600 text-sm font-semibold text-blue-600 hover:bg-blue-50"
             >
-              <Zap className="h-4 w-4" strokeWidth={1.75} />
+              <Zap className="h-4 w-4" strokeWidth={1.5} />
               <span>{outOfStock ? "Tạm hết hàng" : "Mua ngay"}</span>
             </Button>
           </div>
 
           <div className="mt-6 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-600">
             <p className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+              <CheckCircle2 className="h-4 w-4 text-emerald-600" strokeWidth={1.5} />
               <span>Cam kết hàng chính hãng 100%, nguyên seal, VAT đầy đủ.</span>
             </p>
             <p className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" strokeWidth={1.75} />
+              <CheckCircle2 className="h-4 w-4 text-emerald-600" strokeWidth={1.5} />
               <span>Miễn phí giao hàng toàn quốc cho đơn từ 2.000.000 ₫.</span>
             </p>
           </div>
@@ -379,7 +379,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
           <div className="rounded-xl border border-slate-200 bg-white p-6">
             <div
               className={`prose prose-slate max-w-none text-sm leading-relaxed text-slate-700 ${
-                !descExpanded ? "max-h-[420px] overflow-hidden" : ""
+                !descExpanded ? "max-h-96 overflow-hidden" : ""
               }`}
               dangerouslySetInnerHTML={{
                 __html: sanitizeProductHtml(
@@ -425,10 +425,10 @@ export function PdpClient({ product }: { product: ProductDetail }) {
 
       {/* Mobile Sticky Bottom Bar */}
       {selectedVariant && (
-        <div className="fixed right-0 bottom-0 left-0 z-30 flex items-center justify-between gap-3 border-t border-slate-200 bg-white px-4 py-3 shadow-lg md:hidden">
+        <div className="fixed right-0 bottom-0 left-0 z-30 flex items-center justify-between gap-3 border-t border-slate-200 bg-white px-4 py-3 shadow-sm md:hidden">
           <div>
             <p className="text-xs text-slate-500">Giá bán</p>
-            <p className="text-base font-bold text-red-600 tabular-nums">
+            <p className="text-base font-semibold text-red-600 tabular-nums">
               {formatVnd(selectedVariant.sale_price)}
             </p>
           </div>

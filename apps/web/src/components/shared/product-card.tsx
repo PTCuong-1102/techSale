@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: ProductCardItem }) {
   return (
     <Link
       href={`/san-pham/${product.slug}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-all duration-200 hover:border-blue-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+      className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-[border-color,box-shadow] duration-150 ease-out hover:border-slate-300 hover:shadow-xs focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
     >
       <div className="relative aspect-square w-full overflow-hidden bg-slate-50 p-4">
         {discount > 0 && (
@@ -24,7 +24,7 @@ export function ProductCard({ product }: { product: ProductCardItem }) {
           </span>
         )}
         {outOfStock && (
-          <span className="absolute top-3 right-3 z-10 rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-rose-700">
+          <span className="absolute top-3 right-3 z-10 rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700">
             Hết hàng
           </span>
         )}
@@ -32,16 +32,16 @@ export function ProductCard({ product }: { product: ProductCardItem }) {
           src={product.thumbnail_url}
           alt={product.name}
           loading="lazy"
-          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+          className="h-full w-full object-contain"
         />
       </div>
 
       <div className="flex flex-1 flex-col justify-between p-4">
         <div>
-          <p className="text-xs font-medium tracking-wider text-slate-500 uppercase">
+          <p className="text-xs font-medium text-slate-500">
             {product.brand.name}
           </p>
-          <h3 className="mt-1 line-clamp-2 min-h-[2.75rem] text-sm font-semibold leading-snug text-slate-900 md:text-base">
+          <h3 className="mt-1 line-clamp-2 min-h-11 text-sm font-semibold leading-snug text-slate-900 md:text-base">
             {product.name}
           </h3>
         </div>

@@ -298,7 +298,7 @@ export default function CheckoutPage() {
                             </span>
                             <span className="text-slate-500">• {addr.phone}</span>
                             {addr.is_default && (
-                              <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-medium text-blue-700">
+                              <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700">
                                 Mặc định
                               </span>
                             )}
@@ -455,7 +455,7 @@ export default function CheckoutPage() {
                     <RadioGroupItem value="COD" className="mt-1" />
                     <Banknote
                       className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600"
-                      strokeWidth={1.75}
+                      strokeWidth={1.5}
                     />
                     <div>
                       <p className="text-sm font-semibold text-slate-900">
@@ -477,7 +477,7 @@ export default function CheckoutPage() {
                     <RadioGroupItem value="ONLINE" className="mt-1" />
                     <QrCode
                       className="mt-0.5 h-5 w-5 shrink-0 text-blue-600"
-                      strokeWidth={1.75}
+                      strokeWidth={1.5}
                     />
                     <div>
                       <p className="text-sm font-semibold text-slate-900">

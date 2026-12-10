@@ -34,7 +34,7 @@ export function CartDrawer({
       <SheetContent side="right" className="flex w-full flex-col p-0 sm:max-w-md">
         <SheetHeader className="border-b border-slate-200 px-5 py-4">
           <SheetTitle className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <ShoppingBag className="h-5 w-5 text-blue-600" strokeWidth={1.75} />
+            <ShoppingBag className="h-5 w-5 text-blue-600" strokeWidth={1.5} />
             <span>Giỏ hàng ({cart.total_items})</span>
           </SheetTitle>
         </SheetHeader>
@@ -104,7 +104,7 @@ export function CartDrawer({
                             })
                           }
                         />
-                        <span className="text-sm font-bold text-red-600 tabular-nums">
+                        <span className="text-sm font-semibold text-red-600 tabular-nums">
                           {formatVnd(item.line_total)}
                         </span>
                       </div>
@@ -117,7 +117,7 @@ export function CartDrawer({
                       aria-label="Xóa sản phẩm"
                       className="text-slate-400 hover:text-rose-600"
                     >
-                      <Trash2 className="h-4 w-4" strokeWidth={1.75} />
+                      <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                     </Button>
                   </div>
                 );
@@ -129,7 +129,7 @@ export function CartDrawer({
                 <span className="text-sm font-medium text-slate-600">
                   Tạm tính
                 </span>
-                <span className="text-lg font-bold text-red-600 tabular-nums">
+                <span className="text-lg font-semibold text-red-600 tabular-nums">
                   {formatVnd(cart.subtotal)}
                 </span>
               </div>

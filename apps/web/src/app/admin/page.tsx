@@ -98,11 +98,11 @@ function RevenueTooltip({
   if (!active || !payload?.length || !payload[0]?.payload) return null;
   const point = payload[0].payload;
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs shadow-lg">
+    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs shadow-sm">
       <p className="font-semibold text-slate-900">
         {formatDateShort(point.date)}
       </p>
-      <p className="mt-1 font-bold text-blue-600 tabular-nums">
+      <p className="mt-1 font-semibold text-blue-600 tabular-nums">
         Doanh thu: {formatVnd(point.revenue)}
       </p>
       <p className="text-slate-600 tabular-nums">
@@ -180,12 +180,12 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
           Tổng quan hệ thống
         </h1>
         <p className="mt-1 text-sm text-slate-600">
           Theo dõi doanh thu, đơn hàng chờ xử lý và cảnh báo tồn kho theo thời
-          gian thực.
+          gian thực
         </p>
       </div>
 
@@ -229,12 +229,10 @@ export default function AdminDashboardPage() {
               <Skeleton className="h-8 w-40" />
             ) : (
               <div className="flex items-center justify-between gap-2">
-                <p className="text-2xl font-bold text-slate-900 tabular-nums">
+                <p className="text-2xl font-semibold text-slate-900 tabular-nums">
                   {formatVnd(summary?.total_revenue ?? 0)}
                 </p>
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                  <DollarSign className="h-5 w-5" strokeWidth={1.75} />
-                </div>
+                <DollarSign className="h-4 w-4 shrink-0 text-slate-400" strokeWidth={1.5} />
               </div>
             )}
             <p className="mt-1.5 text-xs text-slate-500">
@@ -245,31 +243,24 @@ export default function AdminDashboardPage() {
 
         {/* KPI 2: Pending Orders */}
         <Link href="/admin/don-hang?status=PENDING" className="block">
-          <Card className="h-full border border-slate-200 bg-white ring-0 transition-all duration-150 hover:border-blue-300 hover:shadow-sm">
+          <Card className="h-full border border-slate-200 bg-white ring-0 transition-[border-color,box-shadow] duration-150 ease-out hover:border-slate-300 hover:shadow-xs">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-xs font-medium text-slate-500">
                 Đơn hàng chờ xử lý
               </CardTitle>
-              <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
-                PENDING
-              </span>
+              <Clock className="h-4 w-4 text-slate-400" strokeWidth={1.5} />
             </CardHeader>
             <CardContent>
               {summaryQuery.isLoading ? (
                 <Skeleton className="h-8 w-20" />
               ) : (
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-2xl font-bold text-slate-900 tabular-nums">
-                    {summary?.pending_orders_count ?? 0}
-                  </p>
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
-                    <Clock className="h-5 w-5" strokeWidth={1.75} />
-                  </div>
-                </div>
+                <p className="text-2xl font-semibold text-slate-900 tabular-nums">
+                  {summary?.pending_orders_count ?? 0}
+                </p>
               )}
               <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-blue-600">
                 <span>Xử lý ngay</span>
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </p>
             </CardContent>
           </Card>
@@ -277,24 +268,20 @@ export default function AdminDashboardPage() {
 
         {/* KPI 3: Active Products */}
         <Link href="/admin/san-pham" className="block">
-          <Card className="h-full border border-slate-200 bg-white ring-0 transition-all duration-150 hover:border-blue-300 hover:shadow-sm">
+          <Card className="h-full border border-slate-200 bg-white ring-0 transition-[border-color,box-shadow] duration-150 ease-out hover:border-slate-300 hover:shadow-xs">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-xs font-medium text-slate-500">
                 Sản phẩm đang kinh doanh
               </CardTitle>
+              <PackageCheck className="h-4 w-4 text-slate-400" strokeWidth={1.5} />
             </CardHeader>
             <CardContent>
               {summaryQuery.isLoading ? (
                 <Skeleton className="h-8 w-20" />
               ) : (
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-2xl font-bold text-slate-900 tabular-nums">
-                    {summary?.active_products_count ?? 0}
-                  </p>
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
-                    <PackageCheck className="h-5 w-5" strokeWidth={1.75} />
-                  </div>
-                </div>
+                <p className="text-2xl font-semibold text-slate-900 tabular-nums">
+                  {summary?.active_products_count ?? 0}
+                </p>
               )}
               <p className="mt-1.5 text-xs text-slate-500">
                 Đang hiển thị trên cửa hàng
@@ -310,7 +297,7 @@ export default function AdminDashboardPage() {
               Biến thể sắp hết hàng
             </CardTitle>
             {(summary?.low_stock_variants_count ?? 0) > 0 && (
-              <span className="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-rose-700">
+              <span className="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700">
                 Cần nhập kho
               </span>
             )}
@@ -320,12 +307,10 @@ export default function AdminDashboardPage() {
               <Skeleton className="h-8 w-20" />
             ) : (
               <div className="flex items-center justify-between gap-2">
-                <p className="text-2xl font-bold text-slate-900 tabular-nums">
+                <p className="text-2xl font-semibold text-slate-900 tabular-nums">
                   {summary?.low_stock_variants_count ?? 0}
                 </p>
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
-                  <AlertTriangle className="h-5 w-5" strokeWidth={1.75} />
-                </div>
+                <AlertTriangle className="h-4 w-4 shrink-0 text-rose-500" strokeWidth={1.5} />
               </div>
             )}
             <p className="mt-1.5 text-xs text-slate-500">
@@ -475,7 +460,7 @@ export default function AdminDashboardPage() {
                 </p>
               </div>
             ) : (
-              <div className="max-h-[332px] overflow-y-auto">
+              <div className="max-h-80 overflow-y-auto">
                 <Table>
                   <TableHeader className="bg-slate-50">
                     <TableRow className="hover:bg-slate-50">
@@ -498,7 +483,7 @@ export default function AdminDashboardPage() {
                             {item.product_name}
                           </p>
                           <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-                            <span className="font-mono text-[11px] font-medium text-slate-700">
+                            <span className="font-mono text-xs font-medium text-slate-700">
                               {item.sku}
                             </span>
                             <span>•</span>
@@ -548,7 +533,7 @@ export default function AdminDashboardPage() {
       <Card className="border border-slate-200 bg-white ring-0">
         <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-slate-100 pb-4">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="h-5 w-5 text-blue-600" strokeWidth={1.75} />
+            <ShoppingBag className="h-5 w-5 text-blue-600" strokeWidth={1.5} />
             <CardTitle className="text-base font-semibold text-slate-900">
               5 đơn hàng mới nhất
             </CardTitle>
@@ -561,7 +546,7 @@ export default function AdminDashboardPage() {
             className="text-blue-600 hover:bg-blue-50 hover:text-blue-700"
           >
             <span>Xem tất cả</span>
-            <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+            <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
           </Button>
         </CardHeader>
         <CardContent className="p-0">
@@ -621,7 +606,7 @@ export default function AdminDashboardPage() {
                     </TableCell>
                     <TableCell className="px-4 py-3">
                       <div className="flex items-center gap-1.5">
-                        <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-700">
+                        <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-xs font-medium text-slate-700">
                           {order.payment_method}
                         </span>
                         <PaymentStatusBadge status={order.payment_status} />

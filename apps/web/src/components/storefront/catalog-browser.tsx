@@ -331,7 +331,7 @@ export function CatalogBrowser({
                     <Button variant="outline" size="sm" className="lg:hidden" />
                   }
                 >
-                  <SlidersHorizontal className="h-4 w-4" strokeWidth={1.75} />
+                  <SlidersHorizontal className="h-4 w-4" strokeWidth={1.5} />
                   <span>Bộ lọc</span>
                 </SheetTrigger>
                 <SheetContent side="left" className="w-80 overflow-y-auto">

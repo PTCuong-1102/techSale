@@ -232,7 +232,7 @@ export default function AdminOrderDetailPage() {
           nativeButton={false}
           render={<Link href="/admin/don-hang" />}
         >
-          <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
+          <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
           <span>Danh sách đơn hàng</span>
         </Button>
       </div>
@@ -244,7 +244,7 @@ export default function AdminOrderDetailPage() {
           {/* Order Items Card */}
           <Card className="border border-slate-200 bg-white ring-0">
             <CardHeader className="flex flex-row items-center gap-2 border-b border-slate-100 pb-4">
-              <Package className="h-5 w-5 text-blue-600" strokeWidth={1.75} />
+              <Package className="h-5 w-5 text-blue-600" strokeWidth={1.5} />
               <CardTitle className="text-base font-semibold text-slate-900">
                 Sản phẩm trong đơn ({order.items.length})
               </CardTitle>
@@ -275,7 +275,7 @@ export default function AdminOrderDetailPage() {
                           {item.product_name_snapshot}
                         </p>
                         <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                          <span className="font-mono text-[11px] font-medium text-slate-700">
+                          <span className="font-mono text-xs font-medium text-slate-700">
                             {item.sku_snapshot}
                           </span>
                           {item.variant_name_snapshot && (
@@ -332,7 +332,7 @@ export default function AdminOrderDetailPage() {
           <Card className="border border-slate-200 bg-white ring-0">
             <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-slate-100 pb-4">
               <div className="flex items-center gap-2">
-                <Code2 className="h-5 w-5 text-blue-600" strokeWidth={1.75} />
+                <Code2 className="h-5 w-5 text-blue-600" strokeWidth={1.5} />
                 <CardTitle className="text-base font-semibold text-slate-900">
                   Lịch sử Giao dịch & Webhook ({order.transactions.length})
                 </CardTitle>
@@ -383,7 +383,7 @@ export default function AdminOrderDetailPage() {
                                 {tx.provider}
                               </span>
                               {tx.needs_review && (
-                                <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
+                                <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700">
                                   <AlertTriangle className="h-3 w-3" />
                                   needs_review
                                 </span>
@@ -461,7 +461,7 @@ export default function AdminOrderDetailPage() {
                     {updateStatusMutation.isPending ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
-                      <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
+                      <CheckCircle2 className="h-4 w-4" strokeWidth={1.5} />
                     )}
                     <span>Xác nhận đơn</span>
                   </Button>
@@ -472,7 +472,7 @@ export default function AdminOrderDetailPage() {
                     disabled={updateStatusMutation.isPending}
                     onClick={() => openReasonDialog("CANCELLED")}
                   >
-                    <XCircle className="h-4 w-4" strokeWidth={1.75} />
+                    <XCircle className="h-4 w-4" strokeWidth={1.5} />
                     <span>Hủy đơn</span>
                   </Button>
                 </div>
@@ -490,7 +490,7 @@ export default function AdminOrderDetailPage() {
                     {updateStatusMutation.isPending ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
-                      <Truck className="h-4 w-4" strokeWidth={1.75} />
+                      <Truck className="h-4 w-4" strokeWidth={1.5} />
                     )}
                     <span>Bàn giao vận chuyển</span>
                   </Button>
@@ -501,7 +501,7 @@ export default function AdminOrderDetailPage() {
                     disabled={updateStatusMutation.isPending}
                     onClick={() => openReasonDialog("CANCELLED")}
                   >
-                    <XCircle className="h-4 w-4" strokeWidth={1.75} />
+                    <XCircle className="h-4 w-4" strokeWidth={1.5} />
                     <span>Hủy đơn</span>
                   </Button>
                 </div>
@@ -519,7 +519,7 @@ export default function AdminOrderDetailPage() {
                     {updateStatusMutation.isPending ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
-                      <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
+                      <CheckCircle2 className="h-4 w-4" strokeWidth={1.5} />
                     )}
                     <span>Hoàn thành giao hàng</span>
                   </Button>
@@ -538,7 +538,7 @@ export default function AdminOrderDetailPage() {
                     disabled={updateStatusMutation.isPending}
                     onClick={() => openReasonDialog("RETURNED")}
                   >
-                    <RotateCcw className="h-4 w-4" strokeWidth={1.75} />
+                    <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
                     <span>Giao thất bại / Hoàn hàng</span>
                   </Button>
                 </div>
@@ -563,7 +563,7 @@ export default function AdminOrderDetailPage() {
               <div className="flex items-start gap-3">
                 <User
                   className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
-                  strokeWidth={1.75}
+                  strokeWidth={1.5}
                 />
                 <div className="min-w-0">
                   <p className="font-semibold text-slate-900">
@@ -579,7 +579,7 @@ export default function AdminOrderDetailPage() {
                 <div className="flex items-start gap-3">
                   <MapPin
                     className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
-                    strokeWidth={1.75}
+                    strokeWidth={1.5}
                   />
                   <div className="space-y-1">
                     <p className="font-semibold text-slate-900">

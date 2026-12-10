@@ -169,7 +169,7 @@ export default function CustomerOrderDetailPage() {
           {/* Address & Payment */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="rounded-xl border border-slate-200 p-4 text-sm">
-              <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+              <p className="text-xs font-medium text-slate-500">
                 Địa chỉ nhận hàng
               </p>
               <p className="mt-2 font-semibold text-slate-900">
@@ -190,7 +190,7 @@ export default function CustomerOrderDetailPage() {
             </div>
 
             <div className="rounded-xl border border-slate-200 p-4 text-sm">
-              <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+              <p className="text-xs font-medium text-slate-500">
                 Thanh toán
               </p>
               <p className="mt-2 font-medium text-slate-900">

@@ -136,7 +136,7 @@ export function StorefrontHeader({
                   />
                 }
               >
-                <Menu className="h-5 w-5" strokeWidth={1.75} />
+                <Menu className="h-5 w-5" strokeWidth={1.5} />
               </SheetTrigger>
               <SheetContent side="left" className="w-80 p-0">
                 <SheetHeader className="border-b border-slate-200 p-4">
@@ -176,9 +176,9 @@ export function StorefrontHeader({
 
             <Link
               href="/"
-              className="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900"
+              className="flex items-center gap-2 text-lg font-semibold tracking-tight text-slate-900"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-semibold text-white">
                 tS
               </span>
               <span>
@@ -196,9 +196,9 @@ export function StorefrontHeader({
                   />
                 }
               >
-                <Menu className="h-4 w-4" strokeWidth={1.75} />
+                <Menu className="h-4 w-4" strokeWidth={1.5} />
                 <span>Danh mục</span>
-                <ChevronDown className="h-3.5 w-3.5 text-slate-400" strokeWidth={1.75} />
+                <ChevronDown className="h-3.5 w-3.5 text-slate-400" strokeWidth={1.5} />
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-64 p-2" align="start">
                 {categories.map((cat) => (
@@ -232,7 +232,7 @@ export function StorefrontHeader({
             <form onSubmit={handleSearchSubmit} className="relative">
               <Search
                 className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
-                strokeWidth={1.75}
+                strokeWidth={1.5}
               />
               <Input
                 value={searchText}
@@ -256,7 +256,7 @@ export function StorefrontHeader({
             </form>
 
             {showSuggestions && searchText.trim().length >= 2 && (
-              <div className="absolute top-full right-0 left-0 z-50 mt-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg">
+              <div className="absolute top-full right-0 left-0 z-50 mt-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md">
                 {isSearching ? (
                   <div className="p-4 text-center text-xs text-slate-500">
                     Đang tìm kiếm...
@@ -287,7 +287,7 @@ export function StorefrontHeader({
                             {item.brand_name}
                           </p>
                         </div>
-                        <span className="text-sm font-bold text-red-600 tabular-nums">
+                        <span className="text-sm font-semibold text-red-600 tabular-nums">
                           {formatVnd(item.min_sale_price)}
                         </span>
                       </Link>
@@ -319,10 +319,10 @@ export function StorefrontHeader({
               className="relative h-9 border-slate-200 px-3 text-slate-700"
               aria-label="Mở giỏ hàng"
             >
-              <ShoppingCart className="h-5 w-5" strokeWidth={1.75} />
+              <ShoppingCart className="h-5 w-5" strokeWidth={1.5} />
               <span className="hidden sm:inline">Giỏ hàng</span>
               {cart.total_items > 0 && (
-                <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1.5 text-[11px] font-bold text-white tabular-nums">
+                <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1.5 text-xs font-semibold text-white tabular-nums">
                   {cart.total_items}
                 </span>
               )}
@@ -334,7 +334,7 @@ export function StorefrontHeader({
                 className="h-9 bg-blue-600 hover:bg-blue-700"
                 render={<Link href="/dang-nhap" />}
               >
-                <User className="h-4 w-4" strokeWidth={1.75} />
+                <User className="h-4 w-4" strokeWidth={1.5} />
                 <span>Đăng nhập</span>
               </Button>
             ) : (
@@ -348,13 +348,13 @@ export function StorefrontHeader({
                     />
                   }
                 >
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">
                     {initials}
                   </span>
                   <span className="hidden max-w-28 truncate text-sm font-medium text-slate-800 sm:inline">
                     {user?.full_name}
                   </span>
-                  <ChevronDown className="h-3.5 w-3.5 text-slate-400" strokeWidth={1.75} />
+                  <ChevronDown className="h-3.5 w-3.5 text-slate-400" strokeWidth={1.5} />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56">
                   <DropdownMenuGroup>
@@ -371,15 +371,15 @@ export function StorefrontHeader({
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem render={<Link href="/tai-khoan/ho-so" />}>
-                    <User className="h-4 w-4" strokeWidth={1.75} />
+                    <User className="h-4 w-4" strokeWidth={1.5} />
                     <span>Hồ sơ cá nhân</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem render={<Link href="/tai-khoan/don-hang" />}>
-                    <Package className="h-4 w-4" strokeWidth={1.75} />
+                    <Package className="h-4 w-4" strokeWidth={1.5} />
                     <span>Đơn hàng của tôi</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem render={<Link href="/tai-khoan/dia-chi" />}>
-                    <MapPin className="h-4 w-4" strokeWidth={1.75} />
+                    <MapPin className="h-4 w-4" strokeWidth={1.5} />
                     <span>Sổ địa chỉ</span>
                   </DropdownMenuItem>
                   {isAdmin && (
@@ -389,7 +389,7 @@ export function StorefrontHeader({
                         render={<Link href="/admin" />}
                         className="font-semibold text-blue-600"
                       >
-                        <LayoutDashboard className="h-4 w-4" strokeWidth={1.75} />
+                        <LayoutDashboard className="h-4 w-4" strokeWidth={1.5} />
                         <span>Vào trang Quản trị</span>
                       </DropdownMenuItem>
                     </>
@@ -399,7 +399,7 @@ export function StorefrontHeader({
                     variant="destructive"
                     onClick={handleLogout}
                   >
-                    <LogOut className="h-4 w-4" strokeWidth={1.75} />
+                    <LogOut className="h-4 w-4" strokeWidth={1.5} />
                     <span>Đăng xuất</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -413,7 +413,7 @@ export function StorefrontHeader({
           <form onSubmit={handleSearchSubmit} className="relative">
             <Search
               className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
-              strokeWidth={1.75}
+              strokeWidth={1.5}
             />
             <Input
               value={searchText}

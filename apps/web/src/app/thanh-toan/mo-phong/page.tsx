@@ -67,7 +67,7 @@ function MockGatewayInner() {
       <Card className="w-full max-w-md border-slate-200 bg-white">
         <CardHeader className="border-b border-slate-100 text-center">
           <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-            <QrCode className="h-6 w-6" strokeWidth={1.75} />
+            <QrCode className="h-6 w-6" strokeWidth={1.5} />
           </div>
           <CardTitle className="text-lg font-bold text-slate-900">
             Cổng Thanh toán VietQR Mô phỏng

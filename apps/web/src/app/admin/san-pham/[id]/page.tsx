@@ -46,7 +46,7 @@ export default function AdminEditProductPage() {
           nativeButton={false}
           render={<Link href="/admin/san-pham" />}
         >
-          <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
+          <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
           <span>Quay lại danh sách</span>
         </Button>
       </div>

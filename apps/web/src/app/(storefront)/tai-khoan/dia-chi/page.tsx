@@ -193,7 +193,7 @@ export default function AddressesPage() {
                     </span>
                     <span className="text-slate-500">• {addr.phone}</span>
                     {addr.is_default && (
-                      <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700">
+                      <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">
                         Mặc định
                       </span>
                     )}

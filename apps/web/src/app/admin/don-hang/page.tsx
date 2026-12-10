@@ -168,7 +168,7 @@ function AdminOrdersContent() {
           <div className="relative sm:col-span-8">
             <Search
               className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
-              strokeWidth={1.75}
+              strokeWidth={1.5}
             />
             <Input
               value={searchInput}
@@ -283,7 +283,7 @@ function AdminOrdersContent() {
                   </TableCell>
                   <TableCell className="px-4 py-3">
                     <div className="flex items-center gap-1.5">
-                      <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-700">
+                      <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-xs font-medium text-slate-700">
                         {order.payment_method}
                       </span>
                       <PaymentStatusBadge status={order.payment_status} />
@@ -303,7 +303,7 @@ function AdminOrdersContent() {
                       render={<Link href={`/admin/don-hang/${order.id}`} />}
                       className="border-slate-200"
                     >
-                      <Eye className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
                       <span>Chi tiết</span>
                     </Button>
                   </TableCell>
