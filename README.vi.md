@@ -2,7 +2,7 @@
 
 # techSale — Electronics E-Commerce Platform
 
-**Nền tảng Thương mại Điện tử bán lẻ Thiết bị Điện tử & Công nghệ Chính hãng**  
+**Nền tảng Thương mại Điện tử bán lẻ Thiết bị Điện tử & Công nghệ Chính hãng**<br>
 Kiến trúc **Decoupled Monorepo** kết hợp **Next.js 16 (App Router)** và **Rust (Axum + SQLx + PostgreSQL 16)** với chuẩn **End-to-End Type-Safety** qua OpenAPI 3.1.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js)
