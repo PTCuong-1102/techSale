@@ -3,7 +3,10 @@ use super::dto::{
     ProductListItemDto, ProductListQuery, ProductSpecItem, ProductSuggestionDto,
     ProductVariantDto, ValidatedVariantDto,
 };
-use crate::{common::PaginatedResponse, error::AppError};
+use crate::{
+    common::{PaginatedResponse, escape_like},
+    error::AppError,
+};
 use chrono::{DateTime, Utc};
 use sqlx::{PgPool, Postgres, QueryBuilder};
 use std::collections::HashMap;
@@ -107,15 +110,15 @@ fn push_product_filters(
         qb.push(
             " AND p.category_id IN (
                 WITH RECURSIVE cat_tree AS (
-                    SELECT id FROM categories WHERE slug = ",
+                    SELECT id, 0 AS depth FROM categories WHERE slug = ",
         );
         qb.push_bind(cat_slug.to_string());
         qb.push(
             " AND is_active = TRUE
                     UNION ALL
-                    SELECT child.id FROM categories child
+                    SELECT child.id, ct.depth + 1 FROM categories child
                     JOIN cat_tree ct ON child.parent_id = ct.id
-                    WHERE child.is_active = TRUE
+                    WHERE child.is_active = TRUE AND ct.depth < 10
                 )
                 SELECT id FROM cat_tree
             ) ",
@@ -133,7 +136,7 @@ fn push_product_filters(
     }
 
     if let Some(search) = q.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-        let pattern = format!("%{search}%");
+        let pattern = format!("%{}%", escape_like(search));
         qb.push(" AND (p.name ILIKE ");
         qb.push_bind(pattern.clone());
         qb.push(" OR b.name ILIKE ");
@@ -160,9 +163,12 @@ fn push_having_filters(
         }
     };
 
+    // A product can have several variants priced differently. The filter must
+    // match when *any* variant falls inside the requested range, i.e. the
+    // product price range overlaps [min, max].
     if let Some(min_p) = min_price {
         ensure_having(qb);
-        qb.push(" MIN(pv.sale_price) >= ");
+        qb.push(" MAX(pv.sale_price) >= ");
         qb.push_bind(min_p);
     }
     if let Some(max_p) = max_price {
@@ -316,7 +322,7 @@ pub async fn product_suggestions(
     if keyword.chars().count() < 2 {
         return Ok(vec![]);
     }
-    let pattern = format!("%{keyword}%");
+    let pattern = format!("%{}%", escape_like(&keyword));
 
     let rows = sqlx::query_as::<_, ProductSuggestionDto>(
         r#"
@@ -448,6 +454,11 @@ pub async fn validate_variants(
 ) -> Result<Vec<ValidatedVariantDto>, AppError> {
     if variant_ids.is_empty() {
         return Ok(vec![]);
+    }
+    if variant_ids.len() > 100 {
+        return Err(AppError::invalid_input(
+            "Chỉ có thể kiểm tra tối đa 100 biến thể trong một yêu cầu.",
+        ));
     }
 
     let rows = sqlx::query_as::<_, ValidatedVariantDto>(

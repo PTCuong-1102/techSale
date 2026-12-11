@@ -6,9 +6,13 @@ use axum::{
     response::Response,
 };
 use std::{
-    net::SocketAddr,
+    net::{IpAddr, SocketAddr},
     time::{Duration, Instant},
 };
+
+/// Hard upper bound on tracked rate-limit buckets. Without it, a spoofed
+/// X-Forwarded-For header could grow the map forever.
+const MAX_TRACKED_KEYS: usize = 4096;
 
 #[derive(Clone, Copy)]
 pub struct RateLimitConfig {
@@ -26,8 +30,9 @@ fn extract_client_ip(req: &Request<Body>, trust_proxy: bool) -> String {
         && let Some(first) = forwarded.split(',').next()
     {
         let trimmed = first.trim();
-        if !trimmed.is_empty() {
-            return trimmed.to_string();
+        // Only accept a syntactically valid IP, never an arbitrary string.
+        if let Ok(ip) = trimmed.parse::<IpAddr>() {
+            return ip.to_string();
         }
     }
     if let Some(ConnectInfo(addr)) = req.extensions().get::<ConnectInfo<SocketAddr>>() {
@@ -48,12 +53,17 @@ pub async fn rate_limit_middleware(
 
     {
         let mut store = state.rate_limits.lock().await;
-        if store.len() > 2048 {
+        if store.len() > MAX_TRACKED_KEYS / 2 {
             store.retain(|_, q| {
                 q.back()
                     .map(|&t| now.duration_since(t) <= window)
                     .unwrap_or(false)
             });
+        }
+        if store.len() >= MAX_TRACKED_KEYS && !store.contains_key(&key) {
+            // Still full of live buckets: degrade gracefully instead of
+            // letting memory grow without bound.
+            store.clear();
         }
         let entries = store.entry(key).or_default();
         while let Some(&front) = entries.front() {

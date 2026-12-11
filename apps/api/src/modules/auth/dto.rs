@@ -9,7 +9,11 @@ use validator::Validate;
 pub struct RegisterRequest {
     #[validate(email(message = "Email không đúng định dạng."))]
     pub email: String,
-    #[validate(length(min = 8, message = "Mật khẩu phải có ít nhất 8 ký tự."))]
+    #[validate(length(
+        min = 8,
+        max = 128,
+        message = "Mật khẩu phải có từ 8 đến 128 ký tự."
+    ))]
     pub password: String,
     #[validate(length(min = 1, max = 150, message = "Họ và tên không được để trống."))]
     pub full_name: String,
@@ -19,7 +23,7 @@ pub struct RegisterRequest {
 pub struct LoginRequest {
     #[validate(email(message = "Email không đúng định dạng."))]
     pub email: String,
-    #[validate(length(min = 1, message = "Vui lòng nhập mật khẩu."))]
+    #[validate(length(min = 1, max = 128, message = "Mật khẩu không hợp lệ."))]
     pub password: String,
 }
 

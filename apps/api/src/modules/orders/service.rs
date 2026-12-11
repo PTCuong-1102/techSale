@@ -75,12 +75,14 @@ pub async fn restock_order_items_tx(
 
 /// Shared atomic transition + restock helper.
 /// Returns `Ok(true)` if the row matched `allowed_from` and transitioned, `Ok(false)` otherwise.
+/// When `forbid_when_paid` is set, orders already paid are never cancelled (they need a refund flow).
 pub async fn atomic_cancel_and_restock_tx(
     tx: &mut Transaction<'_, Postgres>,
     order_id: Uuid,
     allowed_from: &[&str],
     cancel_reason: Option<&str>,
     user_filter: Option<Uuid>,
+    forbid_when_paid: bool,
 ) -> Result<bool, AppError> {
     let updated: Option<(Uuid,)> = if let Some(uid) = user_filter {
         sqlx::query_as(
@@ -92,6 +94,7 @@ pub async fn atomic_cancel_and_restock_tx(
             WHERE id = $2
               AND user_id = $3
               AND order_status::text = ANY($4)
+              AND (NOT $5 OR payment_status <> 'PAID')
             RETURNING id
             "#,
         )
@@ -99,6 +102,7 @@ pub async fn atomic_cancel_and_restock_tx(
         .bind(order_id)
         .bind(uid)
         .bind(allowed_from)
+        .bind(forbid_when_paid)
         .fetch_optional(&mut **tx)
         .await?
     } else {
@@ -110,12 +114,14 @@ pub async fn atomic_cancel_and_restock_tx(
                 updated_at = NOW()
             WHERE id = $2
               AND order_status::text = ANY($3)
+              AND (NOT $4 OR payment_status <> 'PAID')
             RETURNING id
             "#,
         )
         .bind(cancel_reason)
         .bind(order_id)
         .bind(allowed_from)
+        .bind(forbid_when_paid)
         .fetch_optional(&mut **tx)
         .await?
     };
@@ -140,6 +146,7 @@ pub async fn cancel_and_restock_pool(
         &["PENDING", "CONFIRMED"],
         Some(reason),
         None,
+        false,
     )
     .await?;
     tx.commit().await?;
@@ -534,19 +541,56 @@ pub async fn list_user_orders(
         .await?
     };
 
-    let mut summaries = Vec::with_capacity(orders.len());
-    for o in orders {
-        let items = sqlx::query_as::<_, OrderItemDto>(
+    let order_ids: Vec<Uuid> = orders.iter().map(|o| o.id).collect();
+    let mut items_by_order: std::collections::HashMap<Uuid, Vec<OrderItemDto>> =
+        std::collections::HashMap::new();
+    if !order_ids.is_empty() {
+        #[derive(sqlx::FromRow)]
+        struct OrderItemRow {
+            id: Uuid,
+            order_id: Uuid,
+            variant_id: Option<Uuid>,
+            product_name_snapshot: String,
+            variant_name_snapshot: Option<String>,
+            sku_snapshot: String,
+            unit_price: i64,
+            quantity: i32,
+            line_total: i64,
+        }
+
+        let rows = sqlx::query_as::<_, OrderItemRow>(
             r#"
-            SELECT id, variant_id, product_name_snapshot, variant_name_snapshot,
+            SELECT id, order_id, variant_id, product_name_snapshot, variant_name_snapshot,
                    sku_snapshot, unit_price, quantity, line_total
             FROM order_items
-            WHERE order_id = $1
+            WHERE order_id = ANY($1)
+            ORDER BY order_id, id
             "#,
         )
-        .bind(o.id)
+        .bind(&order_ids)
         .fetch_all(pool)
         .await?;
+
+        for row in rows {
+            items_by_order
+                .entry(row.order_id)
+                .or_default()
+                .push(OrderItemDto {
+                    id: row.id,
+                    variant_id: row.variant_id,
+                    product_name_snapshot: row.product_name_snapshot,
+                    variant_name_snapshot: row.variant_name_snapshot,
+                    sku_snapshot: row.sku_snapshot,
+                    unit_price: row.unit_price,
+                    quantity: row.quantity,
+                    line_total: row.line_total,
+                });
+        }
+    }
+
+    let mut summaries = Vec::with_capacity(orders.len());
+    for o in orders {
+        let items = items_by_order.remove(&o.id).unwrap_or_default();
 
         let items_count = items.iter().map(|i| i.quantity as i64).sum();
         let preview_items = items.into_iter().take(2).collect();
@@ -658,15 +702,28 @@ pub async fn cancel_user_order(
         .unwrap_or_else(|| "Khách hàng yêu cầu hủy đơn".to_string());
 
     let mut tx = pool.begin().await?;
-    let exists: Option<(OrderStatus,)> =
-        sqlx::query_as("SELECT order_status FROM orders WHERE id = $1 AND user_id = $2")
-            .bind(order_id)
-            .bind(user_id)
-            .fetch_optional(&mut *tx)
-            .await?;
+    let exists: Option<(OrderStatus, PaymentStatus)> = sqlx::query_as(
+        "SELECT order_status, payment_status FROM orders WHERE id = $1 AND user_id = $2",
+    )
+    .bind(order_id)
+    .bind(user_id)
+    .fetch_optional(&mut *tx)
+    .await?;
 
-    if exists.is_none() {
+    let Some((_current_status, current_payment_status)) = exists else {
         return Err(AppError::NotFound("Không tìm thấy đơn hàng.".to_string()));
+    };
+
+    // An order already paid must never be cancelled directly: stock would be
+    // restocked while the customer's money stays with the shop. The refund
+    // flow (admin) has to handle it explicitly.
+    if current_payment_status == PaymentStatus::Paid {
+        tx.rollback().await?;
+        return Err(AppError::Conflict {
+            code: "ORDER_ALREADY_PAID",
+            message: "Đơn hàng đã được thanh toán nên không thể hủy trực tiếp. Vui lòng liên hệ bộ phận hỗ trợ để được hoàn tiền.".to_string(),
+            details: vec![],
+        });
     }
 
     let ok = atomic_cancel_and_restock_tx(
@@ -675,13 +732,14 @@ pub async fn cancel_user_order(
         &["PENDING"],
         Some(&reason),
         Some(user_id),
+        true,
     )
     .await?;
 
     if !ok {
         tx.rollback().await?;
         return Err(AppError::invalid_status_transition(
-            "Đơn hàng đã được xác nhận hoặc đã hủy trước đó, không thể hủy.",
+            "Đơn hàng đã được xác nhận, đã thanh toán hoặc đã hủy trước đó, không thể hủy.",
         ));
     }
 

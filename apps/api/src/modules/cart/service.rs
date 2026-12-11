@@ -232,6 +232,12 @@ pub async fn merge_cart(
     user_id: Uuid,
     req: MergeCartRequest,
 ) -> Result<MergeCartResponse, AppError> {
+    if req.items.len() > 100 {
+        return Err(AppError::invalid_input(
+            "Giỏ hàng tạm chỉ được chứa tối đa 100 sản phẩm.",
+        ));
+    }
+
     let cart_id = ensure_user_cart_id(pool, user_id).await?;
     let mut warnings = Vec::new();
     let mut tx = pool.begin().await?;

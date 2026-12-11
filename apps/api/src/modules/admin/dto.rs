@@ -191,6 +191,10 @@ pub struct UpsertProductVariantInput {
     pub original_price: i64,
     pub sale_price: i64,
     pub stock_quantity: i32,
+    /// Stock value the client loaded before editing. When provided, the update
+    /// fails with `STOCK_CHANGED` if another transaction changed the stock in
+    /// the meantime (optimistic concurrency control).
+    pub expected_stock_quantity: Option<i32>,
     pub is_active: Option<bool>,
 }
 

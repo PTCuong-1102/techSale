@@ -9,7 +9,7 @@ use super::dto::{
 use crate::{
     common::{
         LOW_STOCK_THRESHOLD, OrderStatus, PaginatedResponse, PaymentMethod, PaymentStatus,
-        can_transition,
+        can_transition, escape_like,
     },
     config::AppState,
     error::{AppError, ErrorDetail},
@@ -36,39 +36,39 @@ pub async fn dashboard_summary(
         _ => "NOW() - INTERVAL '30 days'",
     };
 
-    let revenue_query = format!(
+    let query = format!(
         r#"
-        SELECT COALESCE(SUM(total_amount), 0)::bigint
-        FROM orders
-        WHERE (payment_status = 'PAID' OR order_status = 'DELIVERED')
-          AND order_status NOT IN ('CANCELLED', 'RETURNED')
-          AND created_at >= {interval_sql}
+        SELECT
+            (SELECT COALESCE(SUM(total_amount), 0)::bigint
+               FROM orders
+              WHERE (payment_status = 'PAID' OR order_status = 'DELIVERED')
+                AND order_status NOT IN ('CANCELLED', 'RETURNED')
+                AND created_at >= {interval_sql}) AS total_revenue,
+            (SELECT COUNT(*) FROM orders WHERE order_status = 'PENDING') AS pending_orders_count,
+            (SELECT COUNT(*) FROM products WHERE is_active = TRUE) AS active_products_count,
+            (SELECT COUNT(*)
+               FROM product_variants pv
+               INNER JOIN products p ON p.id = pv.product_id
+              WHERE pv.is_active = TRUE AND p.is_active = TRUE
+                AND pv.stock_quantity <= $1) AS low_stock_variants_count
         "#
     );
-    let total_revenue: (i64,) = sqlx::query_as(&revenue_query).fetch_one(pool).await?;
 
-    let pending_orders_count: (i64,) =
-        sqlx::query_as("SELECT COUNT(*) FROM orders WHERE order_status = 'PENDING'")
-            .fetch_one(pool)
-            .await?;
-
-    let active_products_count: (i64,) =
-        sqlx::query_as("SELECT COUNT(*) FROM products WHERE is_active = TRUE")
-            .fetch_one(pool)
-            .await?;
-
-    let low_stock_variants_count: (i64,) = sqlx::query_as(
-        "SELECT COUNT(*) FROM product_variants pv INNER JOIN products p ON p.id = pv.product_id WHERE pv.is_active = TRUE AND p.is_active = TRUE AND pv.stock_quantity <= $1",
-    )
-    .bind(LOW_STOCK_THRESHOLD)
-    .fetch_one(pool)
-    .await?;
+    let (total_revenue, pending_orders_count, active_products_count, low_stock_variants_count): (
+        i64,
+        i64,
+        i64,
+        i64,
+    ) = sqlx::query_as(&query)
+        .bind(LOW_STOCK_THRESHOLD)
+        .fetch_one(pool)
+        .await?;
 
     Ok(DashboardSummaryDto {
-        total_revenue: total_revenue.0,
-        pending_orders_count: pending_orders_count.0,
-        active_products_count: active_products_count.0,
-        low_stock_variants_count: low_stock_variants_count.0,
+        total_revenue,
+        pending_orders_count,
+        active_products_count,
+        low_stock_variants_count,
     })
 }
 
@@ -190,6 +190,34 @@ pub async fn update_category(
     } else {
         req.parent_id.or(cur.parent_id)
     };
+
+    // Reject cycles (A -> B -> A). Without this, the recursive category CTE
+    // used by the storefront would loop forever.
+    if let Some(new_parent) = parent_id {
+        let creates_cycle: bool = sqlx::query_scalar(
+            r#"
+            WITH RECURSIVE ancestors AS (
+                SELECT id, parent_id, 0 AS depth FROM categories WHERE id = $1
+                UNION ALL
+                SELECT c.id, c.parent_id, a.depth + 1
+                FROM categories c
+                JOIN ancestors a ON c.id = a.parent_id
+                WHERE a.depth < 64
+            )
+            SELECT EXISTS (SELECT 1 FROM ancestors WHERE id = $2)
+            "#,
+        )
+        .bind(new_parent)
+        .bind(id)
+        .fetch_one(pool)
+        .await?;
+
+        if creates_cycle {
+            return Err(AppError::invalid_input(
+                "Không thể chọn danh mục con của chính nó làm danh mục cha.",
+            ));
+        }
+    }
 
     let row = sqlx::query_as::<_, AdminCategoryDto>(
         r#"
@@ -358,10 +386,10 @@ pub async fn list_products(
             p.id, p.name, p.slug, p.thumbnail_url,
             c.id AS category_id, c.name AS category_name,
             b.id AS brand_id, b.name AS brand_name,
-            COALESCE(MIN(pv.sale_price), 0)::bigint AS min_sale_price,
-            COALESCE(MAX(pv.sale_price), 0)::bigint AS max_sale_price,
+            COALESCE(MIN(pv.sale_price) FILTER (WHERE pv.is_active), 0)::bigint AS min_sale_price,
+            COALESCE(MAX(pv.sale_price) FILTER (WHERE pv.is_active), 0)::bigint AS max_sale_price,
             COALESCE(SUM(CASE WHEN pv.is_active THEN pv.stock_quantity ELSE 0 END), 0)::bigint AS total_stock,
-            COUNT(pv.id)::bigint AS variants_count,
+            COUNT(pv.id) FILTER (WHERE pv.is_active)::bigint AS variants_count,
             p.is_featured, p.is_active, p.created_at
         FROM products p
         INNER JOIN categories c ON c.id = p.category_id
@@ -385,7 +413,7 @@ pub async fn list_products(
             qb.push_bind(active);
         }
         if let Some(q) = query.q.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-            let pat = format!("%{q}%");
+            let pat = format!("%{}%", escape_like(q));
             qb.push(" AND (p.name ILIKE ");
             qb.push_bind(pat.clone());
             qb.push(" OR EXISTS (SELECT 1 FROM product_variants pvq WHERE pvq.product_id = p.id AND pvq.sku ILIKE ");
@@ -477,6 +505,19 @@ pub async fn get_product(pool: &PgPool, id: Uuid) -> Result<AdminProductDetailDt
 }
 
 fn validate_product_payload(req: &UpsertProductRequest) -> Result<(), AppError> {
+    const MAX_VARIANTS: usize = 50;
+    const MAX_IMAGES: usize = 20;
+    const MAX_SPECS: usize = 50;
+
+    if req.variants.len() > MAX_VARIANTS
+        || req.images.len() > MAX_IMAGES
+        || req.specifications.len() > MAX_SPECS
+    {
+        return Err(AppError::invalid_input(format!(
+            "Mỗi sản phẩm chỉ được có tối đa {MAX_VARIANTS} biến thể, {MAX_IMAGES} ảnh và {MAX_SPECS} thông số."
+        )));
+    }
+
     let mut details = Vec::new();
     let mut combos = HashSet::new();
     let mut skus = HashSet::new();
@@ -696,7 +737,7 @@ pub async fn update_product(
     }
 
     let mut sku_to_variant_id: HashMap<String, Uuid> = HashMap::new();
-    for v in &req.variants {
+    for (idx, v) in req.variants.iter().enumerate() {
         let color = v.color.as_deref().map(str::trim).filter(|s| !s.is_empty());
         let config = v
             .configuration
@@ -705,13 +746,17 @@ pub async fn update_product(
             .filter(|s| !s.is_empty());
 
         let vid = if let Some(existing_id) = v.id {
-            sqlx::query_scalar::<_, Uuid>(
+            // Optimistic stock check: the form sends the stock value it loaded.
+            // If a customer bought the variant in the meantime the value no
+            // longer matches and we refuse to overwrite it (lost update).
+            let updated = sqlx::query_scalar::<_, Uuid>(
                 r#"
                 UPDATE product_variants
                 SET sku = $1, color = $2, configuration = $3,
                     original_price = $4, sale_price = $5, stock_quantity = $6,
                     is_active = $7, updated_at = NOW()
                 WHERE id = $8 AND product_id = $9
+                  AND ($10::int IS NULL OR stock_quantity = $10)
                 RETURNING id
                 "#,
             )
@@ -724,8 +769,41 @@ pub async fn update_product(
             .bind(v.is_active.unwrap_or(true))
             .bind(existing_id)
             .bind(product_id)
-            .fetch_one(&mut *tx)
-            .await?
+            .bind(v.expected_stock_quantity)
+            .fetch_optional(&mut *tx)
+            .await?;
+
+            match updated {
+                Some(id) => id,
+                None => {
+                    let existing: Option<(String, i32)> = sqlx::query_as(
+                        "SELECT sku, stock_quantity FROM product_variants WHERE id = $1 AND product_id = $2",
+                    )
+                    .bind(existing_id)
+                    .bind(product_id)
+                    .fetch_optional(&mut *tx)
+                    .await?;
+
+                    return match existing {
+                        Some((sku, current_stock)) => Err(AppError::Conflict {
+                            code: "STOCK_CHANGED",
+                            message: format!(
+                                "Tồn kho của biến thể {sku} đã thay đổi trong lúc bạn đang chỉnh sửa (hiện còn {current_stock}). Vui lòng tải lại trang và thử lại."
+                            ),
+                            details: vec![ErrorDetail {
+                                field: format!("variants[{idx}].stock_quantity"),
+                                reason: format!(
+                                    "expected {}, actual {current_stock}",
+                                    v.expected_stock_quantity.unwrap_or_default()
+                                ),
+                            }],
+                        }),
+                        None => Err(AppError::NotFound(
+                            "Không tìm thấy biến thể sản phẩm.".to_string(),
+                        )),
+                    };
+                }
+            }
         } else {
             sqlx::query_scalar::<_, Uuid>(
                 r#"
@@ -844,7 +922,7 @@ pub async fn list_orders(
             qb.push_bind(p_status);
         }
         if let Some(q) = query.q.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-            let pat = format!("%{q}%");
+            let pat = format!("%{}%", escape_like(q));
             qb.push(" AND (o.order_code ILIKE ");
             qb.push_bind(pat.clone());
             qb.push(" OR o.shipping_address_snapshot->>'phone' ILIKE ");
