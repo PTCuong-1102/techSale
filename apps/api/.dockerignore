@@ -1,0 +1,10 @@
+target/
+uploads/
+.env
+.env.*
+*.log
+.git/
+.dockerignore
+Dockerfile
+README.md
+tests/
