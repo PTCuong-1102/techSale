@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -155,10 +157,10 @@ export default function AdminBrandsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Quản lý Thương hiệu
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-muted-foreground">
             Danh sách các hãng sản xuất thiết bị công nghệ phân phối tại
             techSale.
           </p>
@@ -173,7 +175,7 @@ export default function AdminBrandsPage() {
       </div>
 
       {brandsQuery.isLoading ? (
-        <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+        <div className="space-y-3 rounded-xl border border-border bg-card p-4">
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-11 w-full" />
           ))}
@@ -187,23 +189,23 @@ export default function AdminBrandsPage() {
           icon={<Award className="h-12 w-12" strokeWidth={1.5} />}
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-xl border border-border bg-card">
           <Table>
-            <TableHeader className="bg-slate-50">
-              <TableRow className="hover:bg-slate-50">
-                <TableHead className="px-4 text-xs text-slate-600">
+            <TableHeader className="bg-muted/50">
+              <TableRow className="hover:bg-muted/50">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Thương hiệu
                 </TableHead>
-                <TableHead className="px-4 text-xs text-slate-600">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Slug
                 </TableHead>
-                <TableHead className="px-4 text-xs text-slate-600">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Mô tả
                 </TableHead>
-                <TableHead className="px-4 text-xs text-slate-600">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Ngày tạo
                 </TableHead>
-                <TableHead className="px-4 text-right text-xs text-slate-600">
+                <TableHead className="px-4 text-right text-xs text-muted-foreground">
                   Thao tác
                 </TableHead>
               </TableRow>
@@ -214,34 +216,36 @@ export default function AdminBrandsPage() {
                   <TableCell className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       {brand.logo_url ? (
-                        <img
+                        <Image
                           src={brand.logo_url}
                           alt={brand.name}
-                          className="h-9 w-9 rounded-lg border border-slate-200 bg-slate-50 object-contain p-1"
+                          width={36}
+                          height={36}
+                          className="h-9 w-9 rounded-lg border border-border bg-muted/50 object-contain p-1 dark:bg-slate-900/70"
                         />
                       ) : (
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-xs font-bold text-slate-600">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-secondary text-xs font-bold text-secondary-foreground">
                           {brand.name.slice(0, 2).toUpperCase()}
                         </div>
                       )}
-                      <span className="text-sm font-semibold text-slate-900">
+                      <span className="text-sm font-semibold text-foreground">
                         {brand.name}
                       </span>
                     </div>
                   </TableCell>
-                  <TableCell className="px-4 py-3 font-mono text-xs text-slate-600">
+                  <TableCell className="px-4 py-3 font-mono text-xs text-muted-foreground">
                     {brand.slug}
                   </TableCell>
-                  <TableCell className="max-w-md px-4 py-3 text-sm text-slate-600 whitespace-normal">
+                  <TableCell className="max-w-md px-4 py-3 text-sm text-muted-foreground whitespace-normal">
                     <p className="line-clamp-2">
                       {brand.description || (
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-muted-foreground/70">
                           Chưa có mô tả
                         </span>
                       )}
                     </p>
                   </TableCell>
-                  <TableCell className="px-4 py-3 text-xs text-slate-500 tabular-nums">
+                  <TableCell className="px-4 py-3 text-xs text-muted-foreground tabular-nums">
                     {formatDateShort(brand.created_at)}
                   </TableCell>
                   <TableCell className="px-4 py-3 text-right">
@@ -249,7 +253,7 @@ export default function AdminBrandsPage() {
                       variant="outline"
                       size="xs"
                       onClick={() => openEditDialog(brand)}
-                      className="border-slate-200"
+                      className="border-border"
                     >
                       <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} />
                       <span>Sửa</span>
@@ -282,7 +286,7 @@ export default function AdminBrandsPage() {
           >
             <div className="space-y-1.5">
               <Label htmlFor="brand-name">
-                Tên thương hiệu <span className="text-red-600">*</span>
+                Tên thương hiệu <span className="text-red-600 dark:text-red-400">*</span>
               </Label>
               <Input
                 id="brand-name"
@@ -298,7 +302,7 @@ export default function AdminBrandsPage() {
                 })}
               />
               {form.formState.errors.name && (
-                <p className="text-xs text-red-600">
+                <p className="text-xs text-red-600 dark:text-red-400">
                   {form.formState.errors.name.message}
                 </p>
               )}
@@ -306,7 +310,7 @@ export default function AdminBrandsPage() {
 
             <div className="space-y-1.5">
               <Label htmlFor="brand-slug">
-                Đường dẫn (Slug) <span className="text-red-600">*</span>
+                Đường dẫn (Slug) <span className="text-red-600 dark:text-red-400">*</span>
               </Label>
               <Input
                 id="brand-slug"
@@ -317,7 +321,7 @@ export default function AdminBrandsPage() {
                 })}
               />
               {form.formState.errors.slug && (
-                <p className="text-xs text-red-600">
+                <p className="text-xs text-red-600 dark:text-red-400">
                   {form.formState.errors.slug.message}
                 </p>
               )}

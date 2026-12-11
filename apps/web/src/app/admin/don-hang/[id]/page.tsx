@@ -63,15 +63,18 @@ type PaymentTransactionDto = ApiSchemas["PaymentTransactionDto"];
 const TX_STATUS_BADGE: Record<string, { label: string; className: string }> = {
   PENDING: {
     label: "Đang chờ",
-    className: "border-amber-200 bg-amber-50 text-amber-700",
+    className:
+      "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-300",
   },
   SUCCESS: {
     label: "Thành công",
-    className: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    className:
+      "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300",
   },
   FAILED: {
     label: "Thất bại",
-    className: "border-rose-200 bg-rose-50 text-rose-700",
+    className:
+      "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300",
   },
 };
 
@@ -214,13 +217,13 @@ export default function AdminOrderDetailPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-mono text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="font-mono text-2xl font-bold tracking-tight text-foreground">
               {order.order_code}
             </h1>
             <OrderStatusBadge status={order.order_status} />
             <PaymentStatusBadge status={order.payment_status} />
           </div>
-          <p className="mt-1 text-xs text-slate-500 tabular-nums">
+          <p className="mt-1 text-xs text-muted-foreground tabular-nums">
             Đặt lúc {formatDateTime(order.created_at)} • Cập nhật lần cuối{" "}
             {formatDateTime(order.updated_at)}
           </p>
@@ -242,27 +245,27 @@ export default function AdminOrderDetailPage() {
         {/* Left (~65%): Order Items + Payment Transactions & Webhook */}
         <div className="space-y-6 lg:col-span-8">
           {/* Order Items Card */}
-          <Card className="border border-slate-200 bg-white ring-0">
-            <CardHeader className="flex flex-row items-center gap-2 border-b border-slate-100 pb-4">
-              <Package className="h-5 w-5 text-blue-600" strokeWidth={1.5} />
-              <CardTitle className="text-base font-semibold text-slate-900">
+          <Card className="border border-border bg-card ring-0">
+            <CardHeader className="flex flex-row items-center gap-2 border-b border-border pb-4">
+              <Package className="h-5 w-5 text-blue-600 dark:text-blue-400" strokeWidth={1.5} />
+              <CardTitle className="text-base font-semibold text-foreground">
                 Sản phẩm trong đơn ({order.items.length})
               </CardTitle>
             </CardHeader>
             <CardContent className="p-0">
               <Table>
-                <TableHeader className="bg-slate-50">
-                  <TableRow className="hover:bg-slate-50">
-                    <TableHead className="px-4 text-xs text-slate-600">
+                <TableHeader className="bg-muted/50">
+                  <TableRow className="hover:bg-muted/50">
+                    <TableHead className="px-4 text-xs text-muted-foreground">
                       Sản phẩm / SKU
                     </TableHead>
-                    <TableHead className="px-4 text-right text-xs text-slate-600">
+                    <TableHead className="px-4 text-right text-xs text-muted-foreground">
                       Đơn giá
                     </TableHead>
-                    <TableHead className="px-4 text-right text-xs text-slate-600">
+                    <TableHead className="px-4 text-right text-xs text-muted-foreground">
                       SL
                     </TableHead>
-                    <TableHead className="px-4 text-right text-xs text-slate-600">
+                    <TableHead className="px-4 text-right text-xs text-muted-foreground">
                       Thành tiền
                     </TableHead>
                   </TableRow>
@@ -271,11 +274,11 @@ export default function AdminOrderDetailPage() {
                   {order.items.map((item) => (
                     <TableRow key={item.id}>
                       <TableCell className="px-4 py-3 whitespace-normal">
-                        <p className="text-sm font-semibold text-slate-900">
+                        <p className="text-sm font-semibold text-foreground">
                           {item.product_name_snapshot}
                         </p>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                          <span className="font-mono text-xs font-medium text-slate-700">
+                        <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                          <span className="font-mono text-xs font-medium text-foreground/80">
                             {item.sku_snapshot}
                           </span>
                           {item.variant_name_snapshot && (
@@ -286,13 +289,13 @@ export default function AdminOrderDetailPage() {
                           )}
                         </div>
                       </TableCell>
-                      <TableCell className="px-4 py-3 text-right text-sm text-slate-700 tabular-nums">
+                      <TableCell className="px-4 py-3 text-right text-sm text-foreground/80 tabular-nums">
                         {formatVnd(item.unit_price)}
                       </TableCell>
-                      <TableCell className="px-4 py-3 text-right text-sm font-medium text-slate-900 tabular-nums">
+                      <TableCell className="px-4 py-3 text-right text-sm font-medium text-foreground tabular-nums">
                         x{item.quantity}
                       </TableCell>
-                      <TableCell className="px-4 py-3 text-right text-sm font-semibold text-slate-900 tabular-nums">
+                      <TableCell className="px-4 py-3 text-right text-sm font-semibold text-foreground tabular-nums">
                         {formatVnd(item.line_total)}
                       </TableCell>
                     </TableRow>
@@ -301,26 +304,26 @@ export default function AdminOrderDetailPage() {
               </Table>
 
               {/* Totals Summary */}
-              <div className="space-y-2 border-t border-slate-200 bg-slate-50/70 px-5 py-4 text-sm">
-                <div className="flex items-center justify-between text-slate-600">
+              <div className="space-y-2 border-t border-border bg-muted/40 px-5 py-4 text-sm">
+                <div className="flex items-center justify-between text-muted-foreground">
                   <span>Tạm tính</span>
-                  <span className="font-medium text-slate-900 tabular-nums">
+                  <span className="font-medium text-foreground tabular-nums">
                     {formatVnd(order.subtotal)}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-slate-600">
+                <div className="flex items-center justify-between text-muted-foreground">
                   <span>Phí vận chuyển</span>
-                  <span className="font-medium text-slate-900 tabular-nums">
+                  <span className="font-medium text-foreground tabular-nums">
                     {order.shipping_fee === 0
                       ? "Miễn phí"
                       : formatVnd(order.shipping_fee)}
                   </span>
                 </div>
-                <div className="flex items-center justify-between border-t border-slate-200 pt-2">
-                  <span className="font-semibold text-slate-900">
+                <div className="flex items-center justify-between border-t border-border pt-2">
+                  <span className="font-semibold text-foreground">
                     Tổng thanh toán
                   </span>
-                  <span className="text-lg font-bold text-red-600 tabular-nums">
+                  <span className="text-lg font-bold text-red-600 tabular-nums dark:text-red-400">
                     {formatVnd(order.total_amount)}
                   </span>
                 </div>
@@ -329,41 +332,41 @@ export default function AdminOrderDetailPage() {
           </Card>
 
           {/* Payment Transactions & Webhook Logs */}
-          <Card className="border border-slate-200 bg-white ring-0">
-            <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <Card className="border border-border bg-card ring-0">
+            <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border pb-4">
               <div className="flex items-center gap-2">
-                <Code2 className="h-5 w-5 text-blue-600" strokeWidth={1.5} />
-                <CardTitle className="text-base font-semibold text-slate-900">
+                <Code2 className="h-5 w-5 text-blue-600 dark:text-blue-400" strokeWidth={1.5} />
+                <CardTitle className="text-base font-semibold text-foreground">
                   Lịch sử Giao dịch & Webhook ({order.transactions.length})
                 </CardTitle>
               </div>
-              <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-xs font-medium text-slate-700">
+              <span className="rounded border border-border bg-muted/60 px-2 py-0.5 font-mono text-xs font-medium text-foreground/80">
                 {order.payment_method}
               </span>
             </CardHeader>
             <CardContent className="p-0">
               {order.transactions.length === 0 ? (
-                <div className="px-5 py-8 text-center text-sm text-slate-500">
+                <div className="px-5 py-8 text-center text-sm text-muted-foreground">
                   Chưa có giao dịch cổng thanh toán nào (đơn COD hoặc chưa phát
                   sinh giao dịch).
                 </div>
               ) : (
                 <Table>
-                  <TableHeader className="bg-slate-50">
-                    <TableRow className="hover:bg-slate-50">
-                      <TableHead className="px-4 text-xs text-slate-600">
+                  <TableHeader className="bg-muted/50">
+                    <TableRow className="hover:bg-muted/50">
+                      <TableHead className="px-4 text-xs text-muted-foreground">
                         Cổng / Mã GD
                       </TableHead>
-                      <TableHead className="px-4 text-xs text-slate-600">
+                      <TableHead className="px-4 text-xs text-muted-foreground">
                         Trạng thái
                       </TableHead>
-                      <TableHead className="px-4 text-right text-xs text-slate-600">
+                      <TableHead className="px-4 text-right text-xs text-muted-foreground">
                         Số tiền
                       </TableHead>
-                      <TableHead className="px-4 text-xs text-slate-600">
+                      <TableHead className="px-4 text-xs text-muted-foreground">
                         Thời gian
                       </TableHead>
-                      <TableHead className="px-4 text-right text-xs text-slate-600">
+                      <TableHead className="px-4 text-right text-xs text-muted-foreground">
                         Webhook
                       </TableHead>
                     </TableRow>
@@ -373,23 +376,23 @@ export default function AdminOrderDetailPage() {
                       const badge = TX_STATUS_BADGE[tx.status] ?? {
                         label: tx.status,
                         className:
-                          "border-slate-200 bg-slate-100 text-slate-700",
+                          "border-border bg-secondary text-secondary-foreground",
                       };
                       return (
                         <TableRow key={tx.id}>
                           <TableCell className="px-4 py-3 whitespace-normal">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-sm font-semibold text-slate-900">
+                              <span className="text-sm font-semibold text-foreground">
                                 {tx.provider}
                               </span>
                               {tx.needs_review && (
-                                <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700">
+                                <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300">
                                   <AlertTriangle className="h-3 w-3" />
                                   needs_review
                                 </span>
                               )}
                             </div>
-                            <p className="mt-0.5 font-mono text-xs text-slate-500">
+                            <p className="mt-0.5 font-mono text-xs text-muted-foreground">
                               {tx.provider_tx_id || "—"}
                             </p>
                           </TableCell>
@@ -400,10 +403,10 @@ export default function AdminOrderDetailPage() {
                               {badge.label}
                             </span>
                           </TableCell>
-                          <TableCell className="px-4 py-3 text-right font-semibold text-slate-900 tabular-nums">
+                          <TableCell className="px-4 py-3 text-right font-semibold text-foreground tabular-nums">
                             {formatVnd(tx.amount)}
                           </TableCell>
-                          <TableCell className="px-4 py-3 text-xs text-slate-600 tabular-nums">
+                          <TableCell className="px-4 py-3 text-xs text-muted-foreground tabular-nums">
                             {formatDateTime(tx.created_at)}
                           </TableCell>
                           <TableCell className="px-4 py-3 text-right">
@@ -411,7 +414,7 @@ export default function AdminOrderDetailPage() {
                               variant="outline"
                               size="xs"
                               onClick={() => setWebhookTx(tx)}
-                              className="border-slate-200"
+                              className="border-border"
                             >
                               <Code2 className="h-3.5 w-3.5" />
                               <span>Xem JSON Webhook</span>
@@ -430,22 +433,22 @@ export default function AdminOrderDetailPage() {
         {/* Right (~35%): State Machine + Customer & Shipping Info */}
         <div className="space-y-6 lg:col-span-4">
           {/* State Machine Actions */}
-          <Card className="border border-slate-200 bg-white ring-0">
-            <CardHeader className="border-b border-slate-100 pb-4">
-              <CardTitle className="text-base font-semibold text-slate-900">
+          <Card className="border border-border bg-card ring-0">
+            <CardHeader className="border-b border-border pb-4">
+              <CardTitle className="text-base font-semibold text-foreground">
                 Xử lý Đơn hàng
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 pt-5">
-              <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5">
-                <span className="text-xs font-medium text-slate-600">
+              <div className="flex items-center justify-between rounded-lg border border-border bg-muted/50 px-3.5 py-2.5">
+                <span className="text-xs font-medium text-muted-foreground">
                   Trạng thái hiện tại
                 </span>
                 <OrderStatusBadge status={order.order_status} />
               </div>
 
               {order.cancel_reason && (
-                <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800">
+                <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
                   <p className="font-semibold">Lý do hủy / hoàn hàng:</p>
                   <p className="mt-1">{order.cancel_reason}</p>
                 </div>
@@ -525,7 +528,7 @@ export default function AdminOrderDetailPage() {
                   </Button>
 
                   {order.payment_method === "COD" && (
-                    <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+                    <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-200">
                       Lưu ý: Hệ thống sẽ tự động đánh dấu{" "}
                       <strong>Đã thanh toán (PAID)</strong> cho đơn COD khi
                       hoàn thành giao hàng.
@@ -534,7 +537,7 @@ export default function AdminOrderDetailPage() {
 
                   <Button
                     variant="outline"
-                    className="w-full border-slate-300 text-slate-700 hover:bg-slate-100"
+                    className="w-full border-border text-foreground/80 hover:bg-muted"
                     disabled={updateStatusMutation.isPending}
                     onClick={() => openReasonDialog("RETURNED")}
                   >
@@ -545,7 +548,7 @@ export default function AdminOrderDetailPage() {
               )}
 
               {isTerminal && (
-                <div className="rounded-lg border border-slate-200 bg-slate-100 px-4 py-3 text-center text-sm font-medium text-slate-600">
+                <div className="rounded-lg border border-border bg-secondary px-4 py-3 text-center text-sm font-medium text-muted-foreground">
                   Đơn hàng đã kết thúc
                 </div>
               )}
@@ -553,42 +556,42 @@ export default function AdminOrderDetailPage() {
           </Card>
 
           {/* Customer & Shipping Address Snapshot */}
-          <Card className="border border-slate-200 bg-white ring-0">
-            <CardHeader className="border-b border-slate-100 pb-4">
-              <CardTitle className="text-base font-semibold text-slate-900">
+          <Card className="border border-border bg-card ring-0">
+            <CardHeader className="border-b border-border pb-4">
+              <CardTitle className="text-base font-semibold text-foreground">
                 Thông tin Khách hàng & Giao hàng
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 pt-5 text-sm">
               <div className="flex items-start gap-3">
                 <User
-                  className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground"
                   strokeWidth={1.5}
                 />
                 <div className="min-w-0">
-                  <p className="font-semibold text-slate-900">
+                  <p className="font-semibold text-foreground">
                     {order.customer_full_name}
                   </p>
-                  <p className="truncate text-xs text-slate-500">
+                  <p className="truncate text-xs text-muted-foreground">
                     {order.customer_email}
                   </p>
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 pt-4">
+              <div className="border-t border-border pt-4">
                 <div className="flex items-start gap-3">
                   <MapPin
-                    className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground"
                     strokeWidth={1.5}
                   />
                   <div className="space-y-1">
-                    <p className="font-semibold text-slate-900">
+                    <p className="font-semibold text-foreground">
                       {addr.recipient_name} •{" "}
                       <span className="font-mono text-xs tabular-nums">
                         {addr.phone}
                       </span>
                     </p>
-                    <p className="text-slate-600 leading-relaxed">
+                    <p className="leading-relaxed text-muted-foreground">
                       {addr.street_address}, {addr.ward}, {addr.district},{" "}
                       {addr.province}
                     </p>
@@ -597,8 +600,8 @@ export default function AdminOrderDetailPage() {
               </div>
 
               {order.note && (
-                <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs text-slate-700">
-                  <span className="font-semibold text-slate-900">
+                <div className="rounded-lg border border-border bg-muted/50 px-3 py-2.5 text-xs text-foreground/80">
+                  <span className="font-semibold text-foreground">
                     Ghi chú của khách:{" "}
                   </span>
                   {order.note}
@@ -666,7 +669,7 @@ export default function AdminOrderDetailPage() {
 
           <div className="space-y-2">
             <Label htmlFor="order-cancel-reason">
-              Lý do <span className="text-red-600">*</span>
+              Lý do <span className="text-red-600 dark:text-red-400">*</span>
             </Label>
             <Textarea
               id="order-cancel-reason"
@@ -727,7 +730,7 @@ export default function AdminOrderDetailPage() {
             </DialogDescription>
           </DialogHeader>
 
-          <pre className="max-h-[60vh] overflow-auto rounded-lg border border-slate-200 bg-slate-950 p-4 font-mono text-xs leading-relaxed text-slate-100">
+          <pre className="max-h-[60vh] overflow-auto rounded-lg border border-border bg-slate-950 p-4 font-mono text-xs leading-relaxed text-slate-100">
             {webhookTx?.raw_webhook_payload != null
               ? JSON.stringify(webhookTx.raw_webhook_payload, null, 2)
               : "Chưa có dữ liệu raw_webhook_payload cho giao dịch này."}

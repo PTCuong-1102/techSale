@@ -32,10 +32,10 @@ export default function AdminEditProductPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             {product ? `Chỉnh sửa: ${product.name}` : "Chỉnh sửa sản phẩm"}
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-muted-foreground">
             Cập nhật thông tin sản phẩm, ảnh đại diện, thông số và số lượng tồn
             kho từng SKU.
           </p>

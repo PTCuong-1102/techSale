@@ -23,7 +23,7 @@ export function Price({
     <div className={cn("flex flex-wrap items-baseline gap-2", className)}>
       <span
         className={cn(
-          "whitespace-nowrap font-semibold text-red-600 tabular-nums",
+          "whitespace-nowrap font-semibold text-red-600 tabular-nums dark:text-red-400",
           size === "sm" && "text-sm",
           size === "md" && "text-base md:text-lg",
           size === "lg" && "text-2xl md:text-3xl"
@@ -35,7 +35,7 @@ export function Price({
         <>
           <span
             className={cn(
-              "text-slate-400 line-through tabular-nums",
+              "text-muted-foreground line-through tabular-nums",
               size === "lg" ? "text-sm md:text-base" : "text-xs"
             )}
           >

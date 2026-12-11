@@ -57,22 +57,22 @@ function PaymentResultInner() {
   const paymentStatus = statusData?.payment_status;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
-      <Card className="w-full max-w-lg border-slate-200 bg-white">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
+      <Card className="w-full max-w-lg border-border bg-card">
         <CardContent className="p-8 text-center">
           {paymentStatus === "PAID" ? (
             <>
-              <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600" strokeWidth={1.5} />
-              <h1 className="mt-4 text-2xl font-semibold text-slate-900">
+              <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600 dark:text-emerald-400" strokeWidth={1.5} />
+              <h1 className="mt-4 text-2xl font-semibold text-foreground">
                 Thanh toán thành công
               </h1>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Đơn hàng{" "}
-                <span className="font-mono font-semibold text-slate-900">
+                <span className="font-mono font-semibold text-foreground">
                   {orderCode}
                 </span>{" "}
                 đã được xác nhận thanh toán{" "}
-                <span className="font-semibold text-red-600 tabular-nums">
+                <span className="font-semibold text-red-600 tabular-nums dark:text-red-400">
                   {statusData ? formatVnd(statusData.total_amount) : ""}
                 </span>
                 .
@@ -80,22 +80,22 @@ function PaymentResultInner() {
             </>
           ) : paymentStatus === "FAILED" ? (
             <>
-              <XCircle className="mx-auto h-14 w-14 text-rose-600" />
-              <h1 className="mt-4 text-2xl font-bold text-slate-900">
+              <XCircle className="mx-auto h-14 w-14 text-rose-600 dark:text-rose-400" />
+              <h1 className="mt-4 text-2xl font-bold text-foreground">
                 Thanh toán chưa hoàn tất
               </h1>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Giao dịch cho đơn hàng{" "}
                 <span className="font-mono font-semibold">{orderCode}</span> đã bị hủy hoặc thất bại.
               </p>
             </>
           ) : timedOut ? (
             <>
-              <Clock className="mx-auto h-14 w-14 text-amber-600" />
-              <h1 className="mt-4 text-2xl font-bold text-slate-900">
+              <Clock className="mx-auto h-14 w-14 text-amber-600 dark:text-amber-400" />
+              <h1 className="mt-4 text-2xl font-bold text-foreground">
                 Đơn hàng đang chờ xác nhận thanh toán
               </h1>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Hệ thống đang tiếp tục đối soát giao dịch cho đơn{" "}
                 <span className="font-mono font-semibold">{orderCode}</span>. Bạn
                 có thể kiểm tra lại trạng thái trong mục Đơn hàng của tôi.
@@ -103,11 +103,11 @@ function PaymentResultInner() {
             </>
           ) : (
             <>
-              <Loader2 className="mx-auto h-12 w-12 animate-spin text-blue-600" />
-              <h1 className="mt-4 text-xl font-bold text-slate-900">
+              <Loader2 className="mx-auto h-12 w-12 animate-spin text-blue-600 dark:text-blue-400" />
+              <h1 className="mt-4 text-xl font-bold text-foreground">
                 Đang xác nhận giao dịch thanh toán...
               </h1>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Vui lòng đợi trong giây lát, hệ thống đang kiểm tra Webhook cho đơn{" "}
                 <span className="font-mono font-semibold">{orderCode}</span>.
               </p>

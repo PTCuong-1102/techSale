@@ -132,17 +132,17 @@ function AdminOrdersContent() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">
           Quản lý Đơn hàng
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-muted-foreground">
           Theo dõi, xác nhận, bàn giao vận chuyển và đối soát thanh toán đơn
           hàng.
         </p>
       </div>
 
       {/* Status Tabs + Search + Payment Filter */}
-      <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4">
+      <div className="space-y-4 rounded-xl border border-border bg-card p-4">
         <div className="overflow-x-auto pb-1">
           <Tabs
             value={statusTab}
@@ -150,7 +150,7 @@ function AdminOrdersContent() {
               if (val) handleTabChange(val as StatusTab);
             }}
           >
-            <TabsList className="h-auto flex-wrap justify-start gap-1 bg-slate-100 p-1">
+            <TabsList className="h-auto flex-wrap justify-start gap-1 bg-muted p-1">
               {ORDER_TABS.map((tab) => (
                 <TabsTrigger
                   key={tab.value}
@@ -167,7 +167,7 @@ function AdminOrdersContent() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
           <div className="relative sm:col-span-8">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground"
               strokeWidth={1.5}
             />
             <Input
@@ -209,7 +209,7 @@ function AdminOrdersContent() {
 
       {/* Orders Table */}
       {ordersQuery.isLoading ? (
-        <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+        <div className="space-y-3 rounded-xl border border-border bg-card p-4">
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-12 w-full" />
           ))}
@@ -232,29 +232,29 @@ function AdminOrdersContent() {
           icon={<ShoppingBag className="h-12 w-12" strokeWidth={1.5} />}
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-xl border border-border bg-card">
           <Table>
-            <TableHeader className="bg-slate-50">
-              <TableRow className="hover:bg-slate-50">
-                <TableHead className="px-4 text-xs text-slate-600">
+            <TableHeader className="bg-muted/50">
+              <TableRow className="hover:bg-muted/50">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Mã đơn
                 </TableHead>
-                <TableHead className="px-4 text-xs text-slate-600">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Ngày đặt
                 </TableHead>
-                <TableHead className="px-4 text-xs text-slate-600">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Khách hàng
                 </TableHead>
-                <TableHead className="px-4 text-xs text-slate-600">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Phương thức & Thanh toán
                 </TableHead>
-                <TableHead className="px-4 text-xs text-slate-600">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Trạng thái đơn
                 </TableHead>
-                <TableHead className="px-4 text-right text-xs text-slate-600">
+                <TableHead className="px-4 text-right text-xs text-muted-foreground">
                   Tổng tiền
                 </TableHead>
-                <TableHead className="px-4 text-right text-xs text-slate-600">
+                <TableHead className="px-4 text-right text-xs text-muted-foreground">
                   Thao tác
                 </TableHead>
               </TableRow>
@@ -262,28 +262,28 @@ function AdminOrdersContent() {
             <TableBody>
               {orders.map((order) => (
                 <TableRow key={order.id}>
-                  <TableCell className="px-4 py-3 font-mono text-xs font-semibold text-slate-900">
+                  <TableCell className="px-4 py-3 font-mono text-xs font-semibold text-foreground">
                     <Link
                       href={`/admin/don-hang/${order.id}`}
-                      className="hover:text-blue-600 hover:underline"
+                      className="hover:text-blue-600 hover:underline dark:hover:text-blue-400"
                     >
                       {order.order_code}
                     </Link>
                   </TableCell>
-                  <TableCell className="px-4 py-3 text-xs text-slate-600 tabular-nums">
+                  <TableCell className="px-4 py-3 text-xs text-muted-foreground tabular-nums">
                     {formatDateTime(order.created_at)}
                   </TableCell>
                   <TableCell className="px-4 py-3">
-                    <p className="text-sm font-medium text-slate-900">
+                    <p className="text-sm font-medium text-foreground">
                       {order.customer_name}
                     </p>
-                    <p className="text-xs text-slate-500 tabular-nums">
+                    <p className="text-xs text-muted-foreground tabular-nums">
                       {order.customer_phone}
                     </p>
                   </TableCell>
                   <TableCell className="px-4 py-3">
                     <div className="flex items-center gap-1.5">
-                      <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-xs font-medium text-slate-700">
+                      <span className="rounded border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/80">
                         {order.payment_method}
                       </span>
                       <PaymentStatusBadge status={order.payment_status} />
@@ -292,7 +292,7 @@ function AdminOrdersContent() {
                   <TableCell className="px-4 py-3">
                     <OrderStatusBadge status={order.order_status} />
                   </TableCell>
-                  <TableCell className="px-4 py-3 text-right font-semibold text-slate-900 tabular-nums">
+                  <TableCell className="px-4 py-3 text-right font-semibold text-foreground tabular-nums">
                     {formatVnd(order.total_amount)}
                   </TableCell>
                   <TableCell className="px-4 py-3 text-right">
@@ -301,7 +301,7 @@ function AdminOrdersContent() {
                       size="xs"
                       nativeButton={false}
                       render={<Link href={`/admin/don-hang/${order.id}`} />}
-                      className="border-slate-200"
+                      className="border-border"
                     >
                       <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
                       <span>Chi tiết</span>
@@ -313,7 +313,7 @@ function AdminOrdersContent() {
           </Table>
 
           {pagination && pagination.total_pages > 1 && (
-            <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
+            <div className="flex items-center justify-between border-t border-border bg-muted/40 px-4 py-3 text-xs text-muted-foreground">
               <span className="tabular-nums">
                 Trang {pagination.page} / {pagination.total_pages} (
                 {pagination.total} đơn hàng)

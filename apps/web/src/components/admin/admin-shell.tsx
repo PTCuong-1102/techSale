@@ -35,6 +35,8 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 interface NavItem {
   label: string;
@@ -142,9 +144,9 @@ function SidebarContent({
   onNavigate?: () => void;
 }) {
   return (
-    <div className="flex h-full flex-col bg-white">
+    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       {/* Brand Header */}
-      <div className="flex h-14 items-center gap-2.5 border-b border-slate-200 px-5">
+      <div className="flex h-14 items-center gap-2.5 border-b border-sidebar-border px-5">
         <Link
           href="/admin"
           onClick={onNavigate}
@@ -154,10 +156,10 @@ function SidebarContent({
             tS
           </div>
           <div className="flex flex-col leading-none">
-            <span className="text-sm font-semibold tracking-tight text-slate-900">
+            <span className="text-sm font-semibold tracking-tight text-foreground">
               techSale
             </span>
-            <span className="mt-0.5 text-xs font-medium text-blue-600">
+            <span className="mt-0.5 text-xs font-medium text-blue-600 dark:text-blue-400">
               Admin
             </span>
           </div>
@@ -177,22 +179,22 @@ function SidebarContent({
               className={cn(
                 "flex h-9 items-center justify-between rounded-lg px-3 text-sm font-medium transition-colors duration-150",
                 active
-                  ? "border border-blue-100 bg-blue-50 text-blue-600"
-                  : "border border-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  ? "border border-blue-200/80 bg-accent text-accent-foreground dark:border-blue-800/60"
+                  : "border border-transparent text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
               <span className="flex items-center gap-3">
                 <Icon
                   className={cn(
                     "h-5 w-5 shrink-0",
-                    active ? "text-blue-600" : "text-slate-500"
+                    active ? "text-accent-foreground" : "text-muted-foreground"
                   )}
                   strokeWidth={1.5}
                 />
                 <span>{item.label}</span>
               </span>
               {item.badgeKey === "pending_orders" && pendingOrdersCount > 0 && (
-                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-amber-200 bg-amber-50 px-1.5 text-xs font-semibold text-amber-700 tabular-nums">
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-amber-200 bg-amber-50 px-1.5 text-xs font-semibold text-amber-700 tabular-nums dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-300">
                   {pendingOrdersCount > 99 ? "99+" : pendingOrdersCount}
                 </span>
               )}
@@ -202,14 +204,14 @@ function SidebarContent({
       </nav>
 
       {/* Footer: Back to Storefront */}
-      <div className="border-t border-slate-200 p-3">
+      <div className="border-t border-sidebar-border p-3">
         <Button
           variant="outline"
-          className="w-full justify-start gap-2.5 border-slate-200 text-slate-700 hover:bg-slate-100"
+          className="w-full justify-start gap-2.5 border-border text-foreground/80 hover:bg-muted"
           nativeButton={false}
           render={<Link href="/" onClick={onNavigate} />}
         >
-          <Store className="h-4 w-4 text-slate-500" strokeWidth={1.5} />
+          <Store className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
           <span>Về cửa hàng</span>
         </Button>
       </div>
@@ -245,7 +247,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       return data?.data;
     },
     enabled: isAuthenticated && isAdmin,
-    staleTime: 30_000,
+    staleTime: SITE_CONFIG.queryStaleTimeMs,
   });
 
   const pendingOrdersCount = summaryQuery.data?.pending_orders_count ?? 0;
@@ -274,8 +276,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   if (isLoading || !isAuthenticated || !isAdmin) {
     return (
-      <div className="flex min-h-screen bg-slate-50">
-        <aside className="hidden w-[240px] shrink-0 border-r border-slate-200 bg-white p-4 lg:block">
+      <div className="flex min-h-screen bg-background">
+        <aside className="hidden w-[240px] shrink-0 border-r border-border bg-sidebar p-4 lg:block">
           <Skeleton className="mb-6 h-8 w-36" />
           <div className="space-y-2">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -284,7 +286,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </div>
         </aside>
         <div className="flex flex-1 flex-col">
-          <header className="h-14 border-b border-slate-200 bg-white px-6" />
+          <header className="h-14 border-b border-border bg-card px-6" />
           <main className="flex-1 p-6">
             <Skeleton className="h-40 w-full rounded-xl" />
           </main>
@@ -294,9 +296,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen bg-background text-foreground">
       {/* Desktop Fixed Sidebar (240px) */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[240px] border-r border-slate-200 bg-white lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[240px] border-r border-sidebar-border bg-sidebar lg:block">
         <SidebarContent
           pathname={pathname}
           pendingOrdersCount={pendingOrdersCount}
@@ -306,7 +308,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       {/* Main Content Wrapper */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-[240px]">
         {/* Topbar (56px) */}
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 sm:px-6">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             {/* Mobile Sheet Trigger */}
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -315,7 +317,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   <Button
                     variant="outline"
                     size="icon-sm"
-                    className="border-slate-200 lg:hidden"
+                    className="border-border lg:hidden"
                     aria-label="Mở menu quản trị"
                   />
                 }
@@ -347,13 +349,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                       {idx > 0 && <BreadcrumbSeparator />}
                       <BreadcrumbItem>
                         {isLast || !crumb.href ? (
-                          <BreadcrumbPage className="font-semibold text-slate-900">
+                          <BreadcrumbPage className="font-semibold text-foreground">
                             {crumb.label}
                           </BreadcrumbPage>
                         ) : (
                           <BreadcrumbLink
                             render={<Link href={crumb.href} />}
-                            className="text-slate-500 hover:text-slate-900"
+                            className="text-muted-foreground hover:text-foreground"
                           >
                             {crumb.label}
                           </BreadcrumbLink>
@@ -366,22 +368,23 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             </Breadcrumb>
           </div>
 
-          {/* Admin Profile + Logout */}
+          {/* Theme Toggle + Admin Profile + Logout */}
           <div className="flex shrink-0 items-center gap-3">
+            <ThemeToggle />
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-xs font-bold text-blue-600">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-xs font-bold text-blue-600 dark:border-blue-800/60 dark:bg-blue-950/60 dark:text-blue-300">
                 {initials}
               </span>
               <div className="hidden flex-col leading-tight sm:flex">
                 <div className="flex items-center gap-1.5">
-                  <span className="max-w-[160px] truncate text-sm font-semibold text-slate-900">
+                  <span className="max-w-[160px] truncate text-sm font-semibold text-foreground">
                     {user?.full_name}
                   </span>
-                  <span className="rounded-full border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-blue-700">
+                  <span className="rounded-full border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-blue-700 dark:border-blue-800/60 dark:bg-blue-950/60 dark:text-blue-300">
                     ADMIN
                   </span>
                 </div>
-                <span className="max-w-[180px] truncate text-xs text-slate-500">
+                <span className="max-w-[180px] truncate text-xs text-muted-foreground">
                   {user?.email}
                 </span>
               </div>
@@ -392,7 +395,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               size="sm"
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="border-slate-200 text-slate-700 hover:bg-slate-100"
+              className="border-border text-foreground/80 hover:bg-muted"
             >
               <LogOut className="h-4 w-4" strokeWidth={1.5} />
               <span className="hidden sm:inline">

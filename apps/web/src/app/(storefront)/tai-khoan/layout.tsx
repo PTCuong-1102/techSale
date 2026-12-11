@@ -33,7 +33,7 @@ export default function AccountLayout({
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-4">
         <aside className="lg:col-span-1">
-          <nav className="flex flex-row gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-white p-2 lg:flex-col">
+          <nav className="flex flex-row gap-1 overflow-x-auto rounded-xl border border-border bg-card p-2 lg:flex-col">
             {NAV_ITEMS.map((item) => {
               const active = pathname.startsWith(item.href);
               const Icon = item.icon;
@@ -44,8 +44,8 @@ export default function AccountLayout({
                   className={cn(
                     "flex shrink-0 items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors",
                     active
-                      ? "bg-blue-50 font-semibold text-blue-700"
-                      : "text-slate-700 hover:bg-slate-50"
+                      ? "bg-accent font-semibold text-accent-foreground"
+                      : "text-foreground/80 hover:bg-muted"
                   )}
                 >
                   <Icon className="h-4 w-4" strokeWidth={1.5} />
@@ -56,7 +56,7 @@ export default function AccountLayout({
             <button
               type="button"
               onClick={handleLogout}
-              className="flex shrink-0 items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium text-rose-600 transition-colors hover:bg-rose-50 lg:mt-2 lg:border-t lg:border-slate-100 lg:pt-3"
+              className="flex shrink-0 items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium text-rose-600 transition-colors hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40 lg:mt-2 lg:border-t lg:border-border lg:pt-3"
             >
               <LogOut className="h-4 w-4" strokeWidth={1.5} />
               <span>Đăng xuất</span>

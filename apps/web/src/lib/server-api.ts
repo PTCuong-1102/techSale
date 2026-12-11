@@ -1,9 +1,7 @@
 import { cookies } from "next/headers";
 import createClient from "openapi-fetch";
+import { API_INTERNAL_URL } from "@/lib/env";
 import type { paths } from "@/types/api";
-
-export const API_INTERNAL_URL =
-  process.env.API_INTERNAL_URL || "http://localhost:8080";
 
 export async function getServerApi() {
   const cookieStore = await cookies();

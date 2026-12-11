@@ -19,7 +19,7 @@ export function QuantityStepper({
   onChange,
 }: QuantityStepperProps) {
   return (
-    <div className="inline-flex items-center rounded-lg border border-slate-200 bg-white">
+    <div className="inline-flex items-center rounded-lg border border-border bg-card">
       <Button
         type="button"
         variant="ghost"
@@ -27,11 +27,11 @@ export function QuantityStepper({
         disabled={disabled || value <= min}
         onClick={() => onChange(Math.max(min, value - 1))}
         aria-label="Giảm số lượng"
-        className="rounded-r-none border-r border-slate-200"
+        className="rounded-r-none border-r border-border"
       >
         <Minus className="h-3.5 w-3.5" strokeWidth={1.5} />
       </Button>
-      <span className="min-w-10 px-3 text-center text-sm font-medium text-slate-900 tabular-nums">
+      <span className="min-w-10 px-3 text-center text-sm font-medium text-foreground tabular-nums">
         {value}
       </span>
       <Button
@@ -41,7 +41,7 @@ export function QuantityStepper({
         disabled={disabled || value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
         aria-label="Tăng số lượng"
-        className="rounded-l-none border-l border-slate-200"
+        className="rounded-l-none border-l border-border"
       >
         <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
       </Button>

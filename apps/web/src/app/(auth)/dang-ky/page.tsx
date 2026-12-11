@@ -81,9 +81,15 @@ function RegisterFormInner() {
       const mergeRes = await api.POST("/api/v1/cart/merge", {
         body: { items: guestItems },
       });
-      clearGuestCart();
-      for (const w of mergeRes.data?.warnings ?? []) {
-        toast.warning(w);
+      if (mergeRes.error || !mergeRes.data) {
+        toast.warning(
+          "Chưa thể đồng bộ giỏ hàng tạm. Giỏ hàng của bạn vẫn được giữ lại."
+        );
+      } else {
+        clearGuestCart();
+        for (const w of mergeRes.data.warnings ?? []) {
+          toast.warning(w);
+        }
       }
     }
 
@@ -95,9 +101,9 @@ function RegisterFormInner() {
   };
 
   return (
-    <Card className="border-slate-200 bg-white shadow-xs">
+    <Card className="border-border bg-card shadow-xs">
       <CardHeader className="space-y-1">
-        <CardTitle className="text-xl font-semibold text-slate-900">
+        <CardTitle className="text-xl font-semibold text-foreground">
           Tạo tài khoản mới
         </CardTitle>
         <CardDescription>
@@ -107,7 +113,7 @@ function RegisterFormInner() {
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {serverError && (
-            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300">
               {serverError}
             </div>
           )}
@@ -152,7 +158,7 @@ function RegisterFormInner() {
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -184,7 +190,7 @@ function RegisterFormInner() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="h-10 w-full bg-blue-600 font-semibold hover:bg-blue-700"
+            className="h-10 w-full bg-blue-600 font-semibold text-white hover:bg-blue-700"
           >
             {isSubmitting ? (
               <>
@@ -197,7 +203,7 @@ function RegisterFormInner() {
           </Button>
         </form>
 
-        <div className="mt-5 border-t border-slate-100 pt-4 text-center text-sm text-slate-600">
+        <div className="mt-5 border-t border-border pt-4 text-center text-sm text-muted-foreground">
           Đã có tài khoản?{" "}
           <Link
             href={
@@ -205,7 +211,7 @@ function RegisterFormInner() {
                 ? `/dang-nhap?callbackUrl=${encodeURIComponent(callbackUrl)}`
                 : "/dang-nhap"
             }
-            className="font-semibold text-blue-600 hover:underline"
+            className="font-semibold text-blue-600 hover:underline dark:text-blue-400"
           >
             Đăng nhập
           </Link>

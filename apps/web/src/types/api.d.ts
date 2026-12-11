@@ -1652,6 +1652,13 @@ export interface components {
         UpsertProductVariantInput: {
             color?: string | null;
             configuration?: string | null;
+            /**
+             * Format: int32
+             * @description Stock value the client loaded before editing. When provided, the update
+             *     fails with `STOCK_CHANGED` if another transaction changed the stock in
+             *     the meantime (optimistic concurrency control).
+             */
+            expected_stock_quantity?: number | null;
             /** Format: uuid */
             id?: string | null;
             is_active?: boolean | null;

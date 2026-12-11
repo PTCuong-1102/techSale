@@ -53,9 +53,9 @@ export default function CustomerOrdersPage() {
   const pagination = data?.pagination;
 
   return (
-    <Card className="border-slate-200 bg-white">
+    <Card className="border-border bg-card">
       <CardHeader>
-        <CardTitle className="text-xl font-bold text-slate-900">
+        <CardTitle className="text-xl font-bold text-foreground">
           Đơn hàng của tôi
         </CardTitle>
       </CardHeader>
@@ -67,7 +67,7 @@ export default function CustomerOrdersPage() {
             setPage(1);
           }}
         >
-          <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 bg-slate-100 p-1">
+          <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 bg-muted p-1">
             {TABS.map((t) => (
               <TabsTrigger key={t.value} value={t.value} className="text-xs sm:text-sm">
                 {t.label}
@@ -87,21 +87,21 @@ export default function CustomerOrdersPage() {
             description="Các đơn hàng bạn đã đặt sẽ xuất hiện tại đây để bạn theo dõi tiến trình."
             ctaLabel="Mua sắm ngay"
             ctaHref="/"
-            icon={<Package className="h-12 w-12 text-slate-300" strokeWidth={1.5} />}
+            icon={<Package className="h-12 w-12 text-muted-foreground/50" strokeWidth={1.5} />}
           />
         ) : (
           <div className="space-y-3">
             {orders.map((order) => (
               <div
                 key={order.id}
-                className="rounded-xl border border-slate-200 p-4 transition-colors hover:border-slate-300"
+                className="rounded-xl border border-border p-4 transition-colors hover:border-foreground/25"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
                   <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="font-mono font-bold text-slate-900">
+                    <span className="font-mono font-bold text-foreground">
                       {order.order_code}
                     </span>
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-muted-foreground">
                       • {formatDateTime(order.created_at)}
                     </span>
                   </div>
@@ -115,7 +115,7 @@ export default function CustomerOrdersPage() {
                   {order.preview_items.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between text-slate-700"
+                      className="flex items-center justify-between text-foreground/85"
                     >
                       <span className="truncate pr-4">
                         {item.product_name_snapshot}{" "}
@@ -130,16 +130,16 @@ export default function CustomerOrdersPage() {
                     </div>
                   ))}
                   {order.items_count > order.preview_items.length && (
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-muted-foreground">
                       Và các sản phẩm khác (tổng {order.items_count} sản phẩm)
                     </p>
                   )}
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
                   <div className="text-sm">
-                    <span className="text-slate-600">Tổng tiền: </span>
-                    <span className="text-base font-bold text-red-600 tabular-nums">
+                    <span className="text-muted-foreground">Tổng tiền: </span>
+                    <span className="text-base font-bold text-red-600 tabular-nums dark:text-red-400">
                       {formatVnd(order.total_amount)}
                     </span>
                   </div>
@@ -167,7 +167,7 @@ export default function CustomerOrdersPage() {
             >
               Trang trước
             </Button>
-            <span className="text-xs text-slate-600 tabular-nums">
+            <span className="text-xs text-muted-foreground tabular-nums">
               Trang {pagination.page} / {pagination.total_pages}
             </span>
             <Button

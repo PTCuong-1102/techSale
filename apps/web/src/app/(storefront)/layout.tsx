@@ -14,10 +14,10 @@ export default async function StorefrontLayout({
   const categories = data?.data ?? [];
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-background">
       <StorefrontHeader categories={categories} />
       <main className="flex-1">{children}</main>
-      <StorefrontFooter />
+      <StorefrontFooter categories={categories} />
     </div>
   );
 }

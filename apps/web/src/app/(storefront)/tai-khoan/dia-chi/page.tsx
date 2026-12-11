@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { MapPin, Pencil, Plus, Star, Trash2 } from "lucide-react";
@@ -55,7 +55,7 @@ export default function AddressesPage() {
     register,
     handleSubmit,
     reset,
-    watch,
+    control,
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<AddrFormValues>({
@@ -70,6 +70,8 @@ export default function AddressesPage() {
       is_default: false,
     },
   });
+
+  const isDefaultValue = useWatch({ control, name: "is_default" });
 
   const openCreate = () => {
     setEditing(null);
@@ -154,15 +156,15 @@ export default function AddressesPage() {
   });
 
   return (
-    <Card className="border-slate-200 bg-white">
+    <Card className="border-border bg-card">
       <CardHeader className="flex flex-row items-center justify-between gap-4">
-        <CardTitle className="text-xl font-bold text-slate-900">
+        <CardTitle className="text-xl font-bold text-foreground">
           Sổ địa chỉ giao hàng
         </CardTitle>
         <Button
           size="sm"
           onClick={openCreate}
-          className="bg-blue-600 hover:bg-blue-700"
+          className="bg-blue-600 text-white hover:bg-blue-700"
         >
           <Plus className="h-4 w-4" />
           <span>Thêm địa chỉ mới</span>
@@ -177,28 +179,28 @@ export default function AddressesPage() {
             description="Thêm địa chỉ để đặt hàng nhanh hơn khi thanh toán."
             ctaLabel="Thêm địa chỉ đầu tiên"
             onCtaClick={openCreate}
-            icon={<MapPin className="h-12 w-12 text-slate-300" strokeWidth={1.5} />}
+            icon={<MapPin className="h-12 w-12 text-muted-foreground/50" strokeWidth={1.5} />}
           />
         ) : (
           <div className="space-y-3">
             {addresses.map((addr) => (
               <div
                 key={addr.id}
-                className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 p-4 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-4 rounded-xl border border-border p-4 sm:flex-row sm:items-center"
               >
                 <div className="text-sm">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-semibold text-foreground">
                       {addr.recipient_name}
                     </span>
-                    <span className="text-slate-500">• {addr.phone}</span>
+                    <span className="text-muted-foreground">• {addr.phone}</span>
                     {addr.is_default && (
-                      <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">
+                      <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 dark:border-blue-800/60 dark:bg-blue-950/60 dark:text-blue-300">
                         Mặc định
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-slate-600">
+                  <p className="mt-1 text-muted-foreground">
                     {addr.street_address}, {addr.ward}, {addr.district},{" "}
                     {addr.province}
                   </p>
@@ -227,7 +229,7 @@ export default function AddressesPage() {
                     variant="ghost"
                     size="icon-sm"
                     onClick={() => deleteMutation.mutate(addr.id)}
-                    className="text-slate-400 hover:text-rose-600"
+                    className="text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400"
                     aria-label="Xóa địa chỉ"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -308,9 +310,9 @@ export default function AddressesPage() {
               )}
             </div>
 
-            <label className="flex items-center gap-2 pt-1 text-sm text-slate-700">
+            <label className="flex items-center gap-2 pt-1 text-sm text-foreground/80">
               <Checkbox
-                checked={watch("is_default")}
+                checked={isDefaultValue}
                 onCheckedChange={(v) => setValue("is_default", Boolean(v))}
               />
               <span>Đặt làm địa chỉ mặc định</span>

@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -189,10 +191,10 @@ export default function AdminProductsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Quản lý Sản phẩm
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-muted-foreground">
             Quản lý danh mục sản phẩm, biến thể SKU, giá bán và tồn kho.
           </p>
         </div>
@@ -207,10 +209,10 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Filters Bar */}
-      <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-12">
         <div className="relative lg:col-span-5">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             strokeWidth={1.5}
           />
           <Input
@@ -311,7 +313,7 @@ export default function AdminProductsPage() {
 
       {/* Product Table */}
       {productsQuery.isLoading ? (
-        <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+        <div className="space-y-3 rounded-xl border border-border bg-card p-4">
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-14 w-full" />
           ))}
@@ -354,29 +356,29 @@ export default function AdminProductsPage() {
           icon={<Package className="h-12 w-12" strokeWidth={1.5} />}
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-xl border border-border bg-card">
           <Table>
-            <TableHeader className="bg-slate-50">
-              <TableRow className="hover:bg-slate-50">
-                <TableHead className="px-4 text-xs text-slate-600">
+            <TableHeader className="bg-muted/50">
+              <TableRow className="hover:bg-muted/50">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Sản phẩm
                 </TableHead>
-                <TableHead className="px-4 text-xs text-slate-600">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Danh mục / Hãng
                 </TableHead>
-                <TableHead className="px-4 text-right text-xs text-slate-600">
+                <TableHead className="px-4 text-right text-xs text-muted-foreground">
                   Khoảng giá bán
                 </TableHead>
-                <TableHead className="px-4 text-right text-xs text-slate-600">
+                <TableHead className="px-4 text-right text-xs text-muted-foreground">
                   Tổng tồn kho
                 </TableHead>
-                <TableHead className="px-4 text-center text-xs text-slate-600">
+                <TableHead className="px-4 text-center text-xs text-muted-foreground">
                   Nổi bật
                 </TableHead>
-                <TableHead className="px-4 text-center text-xs text-slate-600">
+                <TableHead className="px-4 text-center text-xs text-muted-foreground">
                   Hiển thị
                 </TableHead>
-                <TableHead className="px-4 text-right text-xs text-slate-600">
+                <TableHead className="px-4 text-right text-xs text-muted-foreground">
                   Thao tác
                 </TableHead>
               </TableRow>
@@ -388,21 +390,23 @@ export default function AdminProductsPage() {
                   <TableRow key={p.id}>
                     <TableCell className="px-4 py-3 whitespace-normal">
                       <div className="flex items-center gap-3">
-                        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-1">
-                          <img
+                        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-border bg-muted/50 p-1 dark:bg-slate-900/70">
+                          <Image
                             src={p.thumbnail_url}
                             alt={p.name}
+                            width={48}
+                            height={48}
                             className="h-full w-full object-contain"
                           />
                         </div>
                         <div className="min-w-0">
                           <Link
                             href={`/admin/san-pham/${p.id}`}
-                            className="line-clamp-1 text-sm font-semibold text-slate-900 hover:text-blue-600"
+                            className="line-clamp-1 text-sm font-semibold text-foreground hover:text-blue-600 dark:hover:text-blue-400"
                           >
                             {p.name}
                           </Link>
-                          <div className="mt-0.5 flex items-center gap-2 text-xs text-slate-500">
+                          <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
                             <span className="font-mono">{p.slug}</span>
                             <span>•</span>
                             <span className="tabular-nums">
@@ -413,13 +417,13 @@ export default function AdminProductsPage() {
                       </div>
                     </TableCell>
                     <TableCell className="px-4 py-3">
-                      <p className="text-sm font-medium text-slate-900">
+                      <p className="text-sm font-medium text-foreground">
                         {p.category_name}
                       </p>
-                      <p className="text-xs text-slate-500">{p.brand_name}</p>
+                      <p className="text-xs text-muted-foreground">{p.brand_name}</p>
                     </TableCell>
                     <TableCell className="px-4 py-3 text-right">
-                      <span className="text-sm font-semibold text-red-600 tabular-nums">
+                      <span className="text-sm font-semibold text-red-600 tabular-nums dark:text-red-400">
                         {samePrice
                           ? formatVnd(p.min_sale_price)
                           : `${formatVnd(p.min_sale_price)} – ${formatVnd(p.max_sale_price)}`}
@@ -429,10 +433,10 @@ export default function AdminProductsPage() {
                       <span
                         className={
                           p.total_stock <= 0
-                            ? "inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 tabular-nums"
+                            ? "inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 tabular-nums dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300"
                             : p.total_stock <= 5
-                              ? "inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 tabular-nums"
-                              : "inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 tabular-nums"
+                              ? "inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 tabular-nums dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-300"
+                              : "inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 tabular-nums dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
                         }
                       >
                         {p.total_stock}
@@ -476,7 +480,7 @@ export default function AdminProductsPage() {
                         size="xs"
                         nativeButton={false}
                         render={<Link href={`/admin/san-pham/${p.id}`} />}
-                        className="border-slate-200"
+                        className="border-border"
                       >
                         <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Sửa</span>
@@ -490,7 +494,7 @@ export default function AdminProductsPage() {
 
           {/* Pagination */}
           {pagination && pagination.total_pages > 1 && (
-            <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
+            <div className="flex items-center justify-between border-t border-border bg-muted/40 px-4 py-3 text-xs text-muted-foreground">
               <span className="tabular-nums">
                 Trang {pagination.page} / {pagination.total_pages} (
                 {pagination.total} sản phẩm)

@@ -70,9 +70,9 @@ export default function ProfilePage() {
   }
 
   return (
-    <Card className="border-slate-200 bg-white">
+    <Card className="border-border bg-card">
       <CardHeader>
-        <CardTitle className="text-xl font-bold text-slate-900">
+        <CardTitle className="text-xl font-bold text-foreground">
           Hồ sơ cá nhân
         </CardTitle>
         <CardDescription>
@@ -87,7 +87,7 @@ export default function ProfilePage() {
               id="email"
               value={user?.email ?? ""}
               disabled
-              className="bg-slate-50 text-slate-500"
+              className="bg-muted text-muted-foreground"
             />
           </div>
 

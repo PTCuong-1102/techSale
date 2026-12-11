@@ -10,10 +10,10 @@ export default function AdminNewProductPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Thêm sản phẩm mới
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-muted-foreground">
             Điền thông tin sản phẩm, thư viện ảnh, thông số kỹ thuật và ma trận
             biến thể SKU.
           </p>

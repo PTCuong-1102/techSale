@@ -196,14 +196,14 @@ export function CatalogBrowser({
     <div className="space-y-6">
       {/* Brands */}
       <div>
-        <h3 className="mb-3 text-sm font-semibold text-slate-900">Thương hiệu</h3>
+        <h3 className="mb-3 text-sm font-semibold text-foreground">Thương hiệu</h3>
         <div className="space-y-2.5">
           {brands.map((b) => {
             const checked = selectedBrands.includes(b.slug);
             return (
               <label
                 key={b.id}
-                className="flex cursor-pointer items-center gap-2.5 text-sm text-slate-700 hover:text-slate-900"
+                className="flex cursor-pointer items-center gap-2.5 text-sm text-foreground/80 hover:text-foreground"
               >
                 <Checkbox
                   checked={checked}
@@ -217,8 +217,8 @@ export function CatalogBrowser({
       </div>
 
       {/* Price presets & manual */}
-      <div className="border-t border-slate-200 pt-5">
-        <h3 className="mb-3 text-sm font-semibold text-slate-900">Khoảng giá</h3>
+      <div className="border-t border-border pt-5">
+        <h3 className="mb-3 text-sm font-semibold text-foreground">Khoảng giá</h3>
         <div className="grid grid-cols-1 gap-1.5">
           {PRICE_PRESETS.map((preset) => {
             const isSelected =
@@ -234,8 +234,8 @@ export function CatalogBrowser({
                 }
                 className={`rounded-lg border px-3 py-1.5 text-left text-xs font-medium transition-colors ${
                   isSelected
-                    ? "border-blue-600 bg-blue-50 font-semibold text-blue-700"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                    ? "border-blue-600 bg-blue-50 font-semibold text-blue-700 dark:border-blue-500 dark:bg-blue-950/50 dark:text-blue-300"
+                    : "border-border bg-card text-foreground/80 hover:border-foreground/30"
                 }`}
               >
                 {preset.label}
@@ -268,9 +268,9 @@ export function CatalogBrowser({
       </div>
 
       {/* In Stock switch */}
-      <div className="border-t border-slate-200 pt-5">
+      <div className="border-t border-border pt-5">
         <div className="flex items-center justify-between gap-2">
-          <Label htmlFor="in-stock-filter" className="text-sm font-medium text-slate-700">
+          <Label htmlFor="in-stock-filter" className="text-sm font-medium text-foreground/80">
             Chỉ hiện hàng còn kho
           </Label>
           <Switch
@@ -288,26 +288,26 @@ export function CatalogBrowser({
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       {/* Breadcrumb & Header */}
-      <nav className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+      <nav className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
         {breadcrumbs.map((bc, i) => (
           <span key={bc.label} className="inline-flex items-center gap-1.5">
             {i > 0 && <span>/</span>}
             {bc.href ? (
-              <Link href={bc.href} className="hover:text-blue-600">
+              <Link href={bc.href} className="hover:text-blue-600 dark:hover:text-blue-400">
                 {bc.label}
               </Link>
             ) : (
-              <span className="font-medium text-slate-800">{bc.label}</span>
+              <span className="font-medium text-foreground">{bc.label}</span>
             )}
           </span>
         ))}
       </nav>
 
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
           {title}
         </h1>
-        <span className="text-sm text-slate-500 tabular-nums">
+        <span className="text-sm text-muted-foreground tabular-nums">
           {pagination.total} sản phẩm
         </span>
       </div>
@@ -315,7 +315,7 @@ export function CatalogBrowser({
       <div className="flex flex-col gap-6 lg:flex-row">
         {/* Desktop Sidebar */}
         <aside className="hidden w-[260px] shrink-0 lg:block">
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <div className="rounded-xl border border-border bg-card p-5">
             {filterPanel}
           </div>
         </aside>
@@ -323,7 +323,7 @@ export function CatalogBrowser({
         {/* Main Grid Area */}
         <div className="min-w-0 flex-1">
           {/* Toolbar */}
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3.5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-3.5">
             <div className="flex flex-wrap items-center gap-2">
               <Sheet open={mobileFilterOpen} onOpenChange={setMobileFilterOpen}>
                 <SheetTrigger
@@ -335,7 +335,7 @@ export function CatalogBrowser({
                   <span>Bộ lọc</span>
                 </SheetTrigger>
                 <SheetContent side="left" className="w-80 overflow-y-auto">
-                  <SheetHeader className="border-b border-slate-200 pb-3">
+                  <SheetHeader className="border-b border-border pb-3">
                     <SheetTitle>Bộ lọc sản phẩm</SheetTitle>
                   </SheetHeader>
                   <div className="p-4">{filterPanel}</div>
@@ -349,7 +349,7 @@ export function CatalogBrowser({
                     key={slug}
                     type="button"
                     onClick={() => toggleBrand(slug)}
-                    className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-blue-100"
+                    className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-blue-100 dark:border-blue-800/60 dark:bg-blue-950/50 dark:text-blue-300 dark:hover:bg-blue-950/70"
                   >
                     <span>{label}</span>
                     <X className="h-3 w-3" />
@@ -361,7 +361,7 @@ export function CatalogBrowser({
                 <button
                   type="button"
                   onClick={() => applyPriceRange(null, null)}
-                  className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-blue-100 tabular-nums"
+                  className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 tabular-nums hover:bg-blue-100 dark:border-blue-800/60 dark:bg-blue-950/50 dark:text-blue-300 dark:hover:bg-blue-950/70"
                 >
                   <span>
                     {filters.min_price ? formatVnd(filters.min_price) : "0 ₫"} –{" "}
@@ -375,7 +375,7 @@ export function CatalogBrowser({
                 <button
                   type="button"
                   onClick={() => setFilters({ in_stock: null, page: 1 })}
-                  className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700"
+                  className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
                 >
                   <span>Còn hàng</span>
                   <X className="h-3 w-3" />
@@ -386,7 +386,7 @@ export function CatalogBrowser({
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="text-xs font-medium text-slate-500 underline-offset-2 hover:text-slate-900 hover:underline"
+                  className="text-xs font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
                 >
                   Xóa tất cả bộ lọc
                 </button>
@@ -394,7 +394,7 @@ export function CatalogBrowser({
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-500">Sắp xếp:</span>
+              <span className="text-xs text-muted-foreground">Sắp xếp:</span>
               <Select
                 value={filters.sort}
                 onValueChange={(val) =>
@@ -419,7 +419,7 @@ export function CatalogBrowser({
               {Array.from({ length: 6 }).map((_, i) => (
                 <div
                   key={i}
-                  className="overflow-hidden rounded-xl border border-slate-200 bg-white p-4"
+                  className="overflow-hidden rounded-xl border border-border bg-card p-4"
                 >
                   <Skeleton className="aspect-square w-full rounded-lg" />
                   <Skeleton className="mt-4 h-3 w-16" />
@@ -454,7 +454,7 @@ export function CatalogBrowser({
                   >
                     Trang trước
                   </Button>
-                  <span className="px-3 text-sm text-slate-600 tabular-nums">
+                  <span className="px-3 text-sm text-muted-foreground tabular-nums">
                     Trang {pagination.page} / {pagination.total_pages}
                   </span>
                   <Button

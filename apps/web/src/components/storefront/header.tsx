@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -37,6 +39,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { CartDrawer } from "@/components/storefront/cart-drawer";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { toast } from "sonner";
 
 type CategoryDto = ApiSchemas["CategoryDto"];
@@ -121,7 +124,7 @@ export function StorefrontHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Left: Mobile Menu + Brand + Category Dropdown */}
           <div className="flex items-center gap-2 sm:gap-4">
@@ -139,18 +142,18 @@ export function StorefrontHeader({
                 <Menu className="h-5 w-5" strokeWidth={1.5} />
               </SheetTrigger>
               <SheetContent side="left" className="w-80 p-0">
-                <SheetHeader className="border-b border-slate-200 p-4">
-                  <SheetTitle className="text-left font-bold text-slate-900">
+                <SheetHeader className="border-b border-border p-4">
+                  <SheetTitle className="text-left font-bold text-foreground">
                     Danh mục techSale
                   </SheetTitle>
                 </SheetHeader>
-                <div className="flex flex-col divide-y divide-slate-100 overflow-y-auto p-4">
+                <div className="flex flex-col divide-y divide-border overflow-y-auto p-4">
                   {categories.map((cat) => (
                     <div key={cat.id} className="py-3 first:pt-0">
                       <Link
                         href={`/danh-muc/${cat.slug}`}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="block font-semibold text-slate-900 hover:text-blue-600"
+                        className="block font-semibold text-foreground hover:text-blue-600 dark:hover:text-blue-400"
                       >
                         {cat.name}
                       </Link>
@@ -161,7 +164,7 @@ export function StorefrontHeader({
                               key={sub.id}
                               href={`/danh-muc/${sub.slug}`}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 hover:border-blue-300 hover:text-blue-600"
+                              className="rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-foreground/80 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400"
                             >
                               {sub.name}
                             </Link>
@@ -176,13 +179,13 @@ export function StorefrontHeader({
 
             <Link
               href="/"
-              className="flex items-center gap-2 text-lg font-semibold tracking-tight text-slate-900"
+              className="flex items-center gap-2 text-lg font-semibold tracking-tight text-foreground"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-semibold text-white">
                 tS
               </span>
               <span>
-                tech<span className="text-blue-600">Sale</span>
+                tech<span className="text-blue-600 dark:text-blue-400">Sale</span>
               </span>
             </Link>
 
@@ -192,20 +195,20 @@ export function StorefrontHeader({
                   <Button
                     variant="outline"
                     size="sm"
-                    className="hidden lg:inline-flex border-slate-200 text-slate-700"
+                    className="hidden border-border text-foreground/80 lg:inline-flex"
                   />
                 }
               >
                 <Menu className="h-4 w-4" strokeWidth={1.5} />
                 <span>Danh mục</span>
-                <ChevronDown className="h-3.5 w-3.5 text-slate-400" strokeWidth={1.5} />
+                <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" strokeWidth={1.5} />
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-64 p-2" align="start">
                 {categories.map((cat) => (
                   <div key={cat.id} className="mb-1 last:mb-0">
                     <DropdownMenuItem
                       render={<Link href={`/danh-muc/${cat.slug}`} />}
-                      className="font-semibold text-slate-900"
+                      className="font-semibold text-foreground"
                     >
                       {cat.name}
                     </DropdownMenuItem>
@@ -213,7 +216,7 @@ export function StorefrontHeader({
                       <DropdownMenuItem
                         key={sub.id}
                         render={<Link href={`/danh-muc/${sub.slug}`} />}
-                        className="pl-5 text-xs text-slate-600"
+                        className="pl-5 text-xs text-muted-foreground"
                       >
                         {sub.name}
                       </DropdownMenuItem>
@@ -231,7 +234,7 @@ export function StorefrontHeader({
           >
             <form onSubmit={handleSearchSubmit} className="relative">
               <Search
-                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground"
                 strokeWidth={1.5}
               />
               <Input
@@ -250,44 +253,46 @@ export function StorefrontHeader({
                   if (searchText.trim().length >= 2) setShowSuggestions(true);
                 }}
                 placeholder="Tìm laptop, iPhone, mã SKU hoặc thương hiệu..."
-                className="h-10 border-slate-200 bg-slate-50 pr-4 pl-9 text-sm focus-visible:bg-white"
+                className="h-10 border-border bg-muted/60 pr-4 pl-9 text-sm focus-visible:bg-card"
                 aria-label="Tìm kiếm sản phẩm"
               />
             </form>
 
             {showSuggestions && searchText.trim().length >= 2 && (
-              <div className="absolute top-full right-0 left-0 z-50 mt-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md">
+              <div className="absolute top-full right-0 left-0 z-50 mt-1.5 overflow-hidden rounded-xl border border-border bg-popover shadow-md">
                 {isSearching ? (
-                  <div className="p-4 text-center text-xs text-slate-500">
+                  <div className="p-4 text-center text-xs text-muted-foreground">
                     Đang tìm kiếm...
                   </div>
                 ) : suggestions.length === 0 ? (
-                  <div className="p-4 text-center text-xs text-slate-500">
+                  <div className="p-4 text-center text-xs text-muted-foreground">
                     Không tìm thấy sản phẩm phù hợp.
                   </div>
                 ) : (
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-border">
                     {suggestions.map((item) => (
                       <Link
                         key={item.id}
                         href={`/san-pham/${item.slug}`}
                         onClick={() => setShowSuggestions(false)}
-                        className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-slate-50"
+                        className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-muted/60"
                       >
-                        <img
+                        <Image
                           src={item.thumbnail_url}
                           alt={item.name}
-                          className="h-10 w-10 rounded-md border border-slate-100 bg-slate-50 object-contain p-1"
+                          width={40}
+                          height={40}
+                          className="h-10 w-10 rounded-md border border-border bg-muted/50 object-contain p-1 dark:bg-slate-900/70"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium text-slate-900">
+                          <p className="truncate text-sm font-medium text-foreground">
                             {item.name}
                           </p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-muted-foreground">
                             {item.brand_name}
                           </p>
                         </div>
-                        <span className="text-sm font-semibold text-red-600 tabular-nums">
+                        <span className="text-sm font-semibold text-red-600 tabular-nums dark:text-red-400">
                           {formatVnd(item.min_sale_price)}
                         </span>
                       </Link>
@@ -302,7 +307,7 @@ export function StorefrontHeader({
                       `/tim-kiem?q=${encodeURIComponent(searchText.trim())}`
                     );
                   }}
-                  className="block w-full border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-center text-xs font-semibold text-blue-600 hover:bg-blue-50"
+                  className="block w-full border-t border-border bg-muted/50 px-4 py-2.5 text-center text-xs font-semibold text-blue-600 hover:bg-accent dark:text-blue-400"
                 >
                   Xem tất cả kết quả cho &ldquo;{searchText.trim()}&rdquo;
                 </button>
@@ -310,13 +315,14 @@ export function StorefrontHeader({
             )}
           </div>
 
-          {/* Right: Cart & Auth */}
+          {/* Right: Theme, Cart & Auth */}
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <Button
               variant="outline"
               size="sm"
               onClick={() => setCartOpen(true)}
-              className="relative h-9 border-slate-200 px-3 text-slate-700"
+              className="relative h-9 border-border px-3 text-foreground/80"
               aria-label="Mở giỏ hàng"
             >
               <ShoppingCart className="h-5 w-5" strokeWidth={1.5} />
@@ -331,7 +337,7 @@ export function StorefrontHeader({
             {!isAuthenticated ? (
               <Button
                 size="sm"
-                className="h-9 bg-blue-600 hover:bg-blue-700"
+                className="h-9 bg-blue-600 text-white hover:bg-blue-700"
                 render={<Link href="/dang-nhap" />}
               >
                 <User className="h-4 w-4" strokeWidth={1.5} />
@@ -344,26 +350,26 @@ export function StorefrontHeader({
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-9 gap-2 border-slate-200 px-2.5"
+                      className="h-9 gap-2 border-border px-2.5"
                     />
                   }
                 >
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">
                     {initials}
                   </span>
-                  <span className="hidden max-w-28 truncate text-sm font-medium text-slate-800 sm:inline">
+                  <span className="hidden max-w-28 truncate text-sm font-medium text-foreground/85 sm:inline">
                     {user?.full_name}
                   </span>
-                  <ChevronDown className="h-3.5 w-3.5 text-slate-400" strokeWidth={1.5} />
+                  <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" strokeWidth={1.5} />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56">
                   <DropdownMenuGroup>
                     <DropdownMenuLabel className="font-normal">
                       <div className="flex flex-col space-y-0.5">
-                        <p className="text-sm font-semibold text-slate-900">
+                        <p className="text-sm font-semibold text-foreground">
                           {user?.full_name}
                         </p>
-                        <p className="truncate text-xs text-slate-500">
+                        <p className="truncate text-xs text-muted-foreground">
                           {user?.email}
                         </p>
                       </div>
@@ -387,7 +393,7 @@ export function StorefrontHeader({
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
                         render={<Link href="/admin" />}
-                        className="font-semibold text-blue-600"
+                        className="font-semibold text-blue-600 dark:text-blue-400"
                       >
                         <LayoutDashboard className="h-4 w-4" strokeWidth={1.5} />
                         <span>Vào trang Quản trị</span>
@@ -409,17 +415,17 @@ export function StorefrontHeader({
         </div>
 
         {/* Mobile Search Bar */}
-        <div className="border-t border-slate-100 bg-white px-4 py-2 md:hidden">
+        <div className="border-t border-border bg-card px-4 py-2 md:hidden">
           <form onSubmit={handleSearchSubmit} className="relative">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground"
               strokeWidth={1.5}
             />
             <Input
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
               placeholder="Tìm sản phẩm công nghệ..."
-              className="h-9 border-slate-200 bg-slate-50 pl-9 text-sm"
+              className="h-9 border-border bg-muted/60 pl-9 text-sm"
             />
           </form>
         </div>

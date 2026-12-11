@@ -63,13 +63,13 @@ function MockGatewayInner() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
-      <Card className="w-full max-w-md border-slate-200 bg-white">
-        <CardHeader className="border-b border-slate-100 text-center">
-          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
+      <Card className="w-full max-w-md border-border bg-card">
+        <CardHeader className="border-b border-border text-center">
+          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
             <QrCode className="h-6 w-6" strokeWidth={1.5} />
           </div>
-          <CardTitle className="text-lg font-bold text-slate-900">
+          <CardTitle className="text-lg font-bold text-foreground">
             Cổng Thanh toán VietQR Mô phỏng
           </CardTitle>
           <CardDescription>
@@ -77,16 +77,16 @@ function MockGatewayInner() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5 pt-5">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
+          <div className="rounded-xl border border-border bg-muted/50 p-4 text-sm">
             <div className="flex justify-between">
-              <span className="text-slate-600">Mã đơn hàng:</span>
-              <span className="font-mono font-semibold text-slate-900">
+              <span className="text-muted-foreground">Mã đơn hàng:</span>
+              <span className="font-mono font-semibold text-foreground">
                 {orderCode || "—"}
               </span>
             </div>
             <div className="mt-2 flex justify-between">
-              <span className="text-slate-600">Số tiền thanh toán:</span>
-              <span className="text-lg font-bold text-red-600 tabular-nums">
+              <span className="text-muted-foreground">Số tiền thanh toán:</span>
+              <span className="text-lg font-bold text-red-600 tabular-nums dark:text-red-400">
                 {statusQuery.data
                   ? formatVnd(statusQuery.data.total_amount)
                   : "Đang tải..."}
@@ -95,9 +95,9 @@ function MockGatewayInner() {
           </div>
 
           {/* Placeholder QR visual */}
-          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white py-8">
-            <QrCode className="h-28 w-28 text-slate-800" strokeWidth={1.25} />
-            <p className="mt-2 text-xs text-slate-500">
+          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card py-8">
+            <QrCode className="h-28 w-28 text-foreground/85" strokeWidth={1.25} />
+            <p className="mt-2 text-xs text-muted-foreground">
               Quét mã QR hoặc bấm nút bên dưới để mô phỏng kết quả
             </p>
           </div>
@@ -106,7 +106,7 @@ function MockGatewayInner() {
             <Button
               disabled={Boolean(submitting) || !orderCode}
               onClick={() => handleAction("success")}
-              className="h-10 bg-emerald-600 font-semibold hover:bg-emerald-700"
+              className="h-10 bg-emerald-600 font-semibold text-white hover:bg-emerald-700"
             >
               {submitting === "success" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -120,7 +120,7 @@ function MockGatewayInner() {
               variant="outline"
               disabled={Boolean(submitting) || !orderCode}
               onClick={() => handleAction("failed")}
-              className="h-10 border-rose-200 text-rose-700 hover:bg-rose-50"
+              className="h-10 border-rose-200 text-rose-700 hover:bg-rose-50 dark:border-rose-800/60 dark:text-rose-300 dark:hover:bg-rose-950/40"
             >
               {submitting === "failed" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

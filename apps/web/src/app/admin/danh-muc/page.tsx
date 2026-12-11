@@ -259,10 +259,10 @@ export default function AdminCategoriesPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Quản lý Danh mục
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-muted-foreground">
             Tổ chức cây danh mục sản phẩm và thứ tự hiển thị trên cửa hàng.
           </p>
         </div>
@@ -276,7 +276,7 @@ export default function AdminCategoriesPage() {
       </div>
 
       {categoriesQuery.isLoading ? (
-        <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+        <div className="space-y-3 rounded-xl border border-border bg-card p-4">
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-11 w-full" />
           ))}
@@ -290,29 +290,29 @@ export default function AdminCategoriesPage() {
           icon={<FolderTree className="h-12 w-12" strokeWidth={1.5} />}
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-xl border border-border bg-card">
           <Table>
-            <TableHeader className="bg-slate-50">
-              <TableRow className="hover:bg-slate-50">
-                <TableHead className="px-4 text-xs text-slate-600">
+            <TableHeader className="bg-muted/50">
+              <TableRow className="hover:bg-muted/50">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Tên danh mục
                 </TableHead>
-                <TableHead className="px-4 text-xs text-slate-600">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Slug
                 </TableHead>
-                <TableHead className="px-4 text-xs text-slate-600">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Danh mục cha
                 </TableHead>
-                <TableHead className="px-4 text-right text-xs text-slate-600">
+                <TableHead className="px-4 text-right text-xs text-muted-foreground">
                   Thứ tự
                 </TableHead>
-                <TableHead className="px-4 text-center text-xs text-slate-600">
+                <TableHead className="px-4 text-center text-xs text-muted-foreground">
                   Hiển thị
                 </TableHead>
-                <TableHead className="px-4 text-xs text-slate-600">
+                <TableHead className="px-4 text-xs text-muted-foreground">
                   Ngày tạo
                 </TableHead>
-                <TableHead className="px-4 text-right text-xs text-slate-600">
+                <TableHead className="px-4 text-right text-xs text-muted-foreground">
                   Thao tác
                 </TableHead>
               </TableRow>
@@ -328,34 +328,34 @@ export default function AdminCategoriesPage() {
                     <TableCell className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         {isChild && (
-                          <span className="ml-3 text-slate-400">↳</span>
+                          <span className="ml-3 text-muted-foreground">↳</span>
                         )}
                         <span
                           className={
                             isChild
-                              ? "text-sm font-medium text-slate-800"
-                              : "text-sm font-semibold text-slate-900"
+                              ? "text-sm font-medium text-foreground/85"
+                              : "text-sm font-semibold text-foreground"
                           }
                         >
                           {cat.name}
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell className="px-4 py-3 font-mono text-xs text-slate-600">
+                    <TableCell className="px-4 py-3 font-mono text-xs text-muted-foreground">
                       {cat.slug}
                     </TableCell>
-                    <TableCell className="px-4 py-3 text-sm text-slate-600">
+                    <TableCell className="px-4 py-3 text-sm text-muted-foreground">
                       {parentName ? (
-                        <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                        <span className="inline-flex items-center rounded-full border border-border bg-muted/60 px-2.5 py-0.5 text-xs font-medium text-foreground/80">
                           {parentName}
                         </span>
                       ) : (
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-muted-foreground/70">
                           Danh mục gốc
                         </span>
                       )}
                     </TableCell>
-                    <TableCell className="px-4 py-3 text-right text-sm text-slate-700 tabular-nums">
+                    <TableCell className="px-4 py-3 text-right text-sm text-foreground/80 tabular-nums">
                       {cat.display_order}
                     </TableCell>
                     <TableCell className="px-4 py-3 text-center">
@@ -373,7 +373,7 @@ export default function AdminCategoriesPage() {
                         />
                       </div>
                     </TableCell>
-                    <TableCell className="px-4 py-3 text-xs text-slate-500 tabular-nums">
+                    <TableCell className="px-4 py-3 text-xs text-muted-foreground tabular-nums">
                       {formatDateShort(cat.created_at)}
                     </TableCell>
                     <TableCell className="px-4 py-3 text-right">
@@ -381,7 +381,7 @@ export default function AdminCategoriesPage() {
                         variant="outline"
                         size="xs"
                         onClick={() => openEditDialog(cat)}
-                        className="border-slate-200"
+                        className="border-border"
                       >
                         <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Sửa</span>
@@ -415,7 +415,7 @@ export default function AdminCategoriesPage() {
           >
             <div className="space-y-1.5">
               <Label htmlFor="cat-name">
-                Tên danh mục <span className="text-red-600">*</span>
+                Tên danh mục <span className="text-red-600 dark:text-red-400">*</span>
               </Label>
               <Input
                 id="cat-name"
@@ -431,7 +431,7 @@ export default function AdminCategoriesPage() {
                 })}
               />
               {form.formState.errors.name && (
-                <p className="text-xs text-red-600">
+                <p className="text-xs text-red-600 dark:text-red-400">
                   {form.formState.errors.name.message}
                 </p>
               )}
@@ -439,7 +439,7 @@ export default function AdminCategoriesPage() {
 
             <div className="space-y-1.5">
               <Label htmlFor="cat-slug">
-                Đường dẫn (Slug) <span className="text-red-600">*</span>
+                Đường dẫn (Slug) <span className="text-red-600 dark:text-red-400">*</span>
               </Label>
               <Input
                 id="cat-slug"
@@ -450,7 +450,7 @@ export default function AdminCategoriesPage() {
                 })}
               />
               {form.formState.errors.slug && (
-                <p className="text-xs text-red-600">
+                <p className="text-xs text-red-600 dark:text-red-400">
                   {form.formState.errors.slug.message}
                 </p>
               )}
@@ -504,7 +504,7 @@ export default function AdminCategoriesPage() {
                   {...form.register("display_order", { valueAsNumber: true })}
                 />
                 {form.formState.errors.display_order && (
-                  <p className="text-xs text-red-600">
+                  <p className="text-xs text-red-600 dark:text-red-400">
                     {form.formState.errors.display_order.message}
                   </p>
                 )}
@@ -520,12 +520,12 @@ export default function AdminCategoriesPage() {
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
+            <div className="flex items-center justify-between rounded-lg border border-border bg-muted/50 px-3 py-2.5">
               <div>
-                <p className="text-sm font-medium text-slate-900">
+                <p className="text-sm font-medium text-foreground">
                   Hiển thị danh mục
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-muted-foreground">
                   Bật để hiển thị danh mục trên menu cửa hàng.
                 </p>
               </div>

@@ -7,25 +7,25 @@ export function SpecTable({
 }) {
   if (!specifications || specifications.length === 0) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
+      <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
         Chưa có thông số kỹ thuật chi tiết.
       </div>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <div className="overflow-hidden rounded-xl border border-border bg-card">
       <table className="w-full text-sm">
         <tbody>
           {specifications.map((spec, idx) => (
             <tr
               key={`${spec.label}-${idx}`}
-              className="border-b border-slate-100 last:border-b-0 odd:bg-slate-50/70 even:bg-white"
+              className="border-b border-border last:border-b-0 odd:bg-muted/40 even:bg-card"
             >
-              <td className="w-[38%] px-4 py-3 font-medium text-slate-600 align-top">
+              <td className="w-[38%] px-4 py-3 align-top font-medium text-muted-foreground">
                 {spec.label}
               </td>
-              <td className="w-[62%] px-4 py-3 text-slate-900">
+              <td className="w-[62%] px-4 py-3 text-foreground">
                 {spec.value}
               </td>
             </tr>

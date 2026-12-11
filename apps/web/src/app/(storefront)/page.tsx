@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Headphones,
@@ -12,16 +13,17 @@ import {
 } from "lucide-react";
 import { getServerApi } from "@/lib/server-api";
 import { formatVnd } from "@/lib/format";
+import { SITE_CONFIG } from "@/lib/site-config";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/shared/product-card";
 
 export const dynamic = "force-dynamic";
 
 const QUICK_CATEGORY_ICONS: Record<string, React.ReactNode> = {
-  laptop: <Laptop className="h-5 w-5 text-slate-600" strokeWidth={1.5} />,
-  "dien-thoai": <Smartphone className="h-5 w-5 text-slate-600" strokeWidth={1.5} />,
-  "may-tinh-bang": <Tablet className="h-5 w-5 text-slate-600" strokeWidth={1.5} />,
-  "phu-kien": <Headphones className="h-5 w-5 text-slate-600" strokeWidth={1.5} />,
+  laptop: <Laptop className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />,
+  "dien-thoai": <Smartphone className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />,
+  "may-tinh-bang": <Tablet className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />,
+  "phu-kien": <Headphones className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />,
 };
 
 export default async function HomePage() {
@@ -45,19 +47,19 @@ export default async function HomePage() {
     <div className="mx-auto max-w-7xl space-y-12 px-4 py-6 sm:px-6 md:py-8 lg:space-y-14 lg:px-8">
       {/* 1. Hero Section (2/3 Banner + 1/3 2 Spotlight Cards) */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-2">
+        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8 lg:col-span-2">
           <div className="max-w-xl">
-            <h1 className="text-3xl font-semibold tracking-tight text-slate-900 md:text-4xl">
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
               Chuẩn hiệu năng, minh bạch từng cấu hình SKU
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 md:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
               Khám phá MacBook M3/M4, Laptop AI Core Ultra, iPhone 16 Pro Max và
               phụ kiện chính hãng với thông số kỹ thuật chuẩn xác và giao hàng toàn quốc.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button
                 size="lg"
-                className="bg-blue-600 px-5 hover:bg-blue-700"
+                className="bg-blue-600 px-5 text-white hover:bg-blue-700"
                 render={<Link href="/danh-muc/laptop" />}
               >
                 <span>Khám phá Laptop</span>
@@ -66,7 +68,7 @@ export default async function HomePage() {
               <Button
                 variant="outline"
                 size="lg"
-                className="border-slate-200"
+                className="border-border"
                 render={<Link href="/danh-muc/dien-thoai" />}
               >
                 Xem Điện thoại mới
@@ -74,18 +76,20 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-3 gap-4 border-t border-slate-100 pt-5 text-xs sm:text-sm">
+          <div className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-5 text-xs sm:text-sm">
             <div>
-              <p className="font-semibold text-slate-900 tabular-nums">100%</p>
-              <p className="text-slate-500">Hàng chính hãng VN/A</p>
+              <p className="font-semibold text-foreground tabular-nums">100%</p>
+              <p className="text-muted-foreground">Hàng chính hãng VN/A</p>
             </div>
             <div>
-              <p className="font-semibold text-slate-900 tabular-nums">0đ Ship</p>
-              <p className="text-slate-500">Đơn từ 2.000.000 ₫</p>
+              <p className="font-semibold text-foreground tabular-nums">0đ Ship</p>
+              <p className="text-muted-foreground">
+                Đơn từ {formatVnd(SITE_CONFIG.freeShippingThreshold)}
+              </p>
             </div>
             <div>
-              <p className="font-semibold text-slate-900 tabular-nums">COD & QR</p>
-              <p className="text-slate-500">Thanh toán linh hoạt</p>
+              <p className="font-semibold text-foreground tabular-nums">COD & QR</p>
+              <p className="text-muted-foreground">Thanh toán linh hoạt</p>
             </div>
           </div>
         </div>
@@ -96,23 +100,25 @@ export default async function HomePage() {
             <Link
               key={item.id}
               href={`/san-pham/${item.slug}`}
-              className="group flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-[border-color,box-shadow] duration-150 ease-out hover:border-slate-300 hover:shadow-xs"
+              className="group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-[border-color,box-shadow] duration-150 ease-out hover:border-foreground/25 hover:shadow-xs"
             >
-              <div className="h-24 w-24 shrink-0 rounded-lg bg-slate-50 p-2">
-                <img
+              <div className="h-24 w-24 shrink-0 rounded-lg bg-muted/50 p-2 dark:bg-slate-900/70">
+                <Image
                   src={item.thumbnail_url}
                   alt={item.name}
+                  width={96}
+                  height={96}
                   className="h-full w-full object-contain"
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-xs font-medium text-slate-500">
+                <span className="text-xs font-medium text-muted-foreground">
                   Tiêu điểm · {item.brand.name}
                 </span>
-                <h2 className="mt-1 line-clamp-2 text-sm font-semibold text-slate-900">
+                <h2 className="mt-1 line-clamp-2 text-sm font-semibold text-foreground">
                   {item.name}
                 </h2>
-                <p className="mt-2 text-base font-semibold text-red-600 tabular-nums">
+                <p className="mt-2 text-base font-semibold text-red-600 tabular-nums dark:text-red-400">
                   {formatVnd(item.min_sale_price)}
                 </p>
               </div>
@@ -124,7 +130,7 @@ export default async function HomePage() {
       {/* 2. Quick Categories */}
       <section>
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">
             Danh mục sản phẩm
           </h2>
         </div>
@@ -133,18 +139,18 @@ export default async function HomePage() {
             <Link
               key={cat.id}
               href={`/danh-muc/${cat.slug}`}
-              className="group flex items-center gap-3.5 rounded-xl border border-slate-200 bg-white p-4 transition-colors duration-150 ease-out hover:border-slate-300 hover:bg-slate-50"
+              className="group flex items-center gap-3.5 rounded-xl border border-border bg-card p-4 transition-colors duration-150 ease-out hover:border-foreground/25 hover:bg-muted/60"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60">
                 {QUICK_CATEGORY_ICONS[cat.slug] ?? (
-                  <Laptop className="h-5 w-5 text-slate-600" strokeWidth={1.5} />
+                  <Laptop className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />
                 )}
               </div>
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-slate-900 group-hover:text-blue-600 md:text-base">
+                <p className="truncate text-sm font-semibold text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 md:text-base">
                   {cat.name}
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-muted-foreground">
                   {cat.children.length > 0
                     ? `${cat.children.length} nhóm sản phẩm`
                     : "Xem tất cả"}
@@ -158,12 +164,12 @@ export default async function HomePage() {
       {/* 3. Featured Products */}
       <section>
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">
             Sản phẩm nổi bật
           </h2>
           <Link
             href="/tim-kiem?featured=true"
-            className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700"
+            className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
           >
             <span>Xem tất cả</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
@@ -179,12 +185,12 @@ export default async function HomePage() {
       {/* 4. Newest Products */}
       <section>
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">
             Sản phẩm mới ra mắt
           </h2>
           <Link
             href="/tim-kiem"
-            className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700"
+            className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
           >
             <span>Xem tất cả</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
@@ -198,47 +204,48 @@ export default async function HomePage() {
       </section>
 
       {/* 5. Trust Bar */}
-      <section className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid grid-cols-1 gap-4 rounded-2xl border border-border bg-card p-6 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex items-start gap-3">
-          <Award className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" strokeWidth={1.5} />
+          <Award className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" strokeWidth={1.5} />
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-semibold text-foreground">
               Hàng chính hãng 100%
             </h3>
-            <p className="mt-0.5 text-xs text-slate-600">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               Nguyên seal, đầy đủ hóa đơn VAT và bảo hành hãng
             </p>
           </div>
         </div>
         <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" strokeWidth={1.5} />
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" strokeWidth={1.5} />
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-semibold text-foreground">
               Bảo hành minh bạch
             </h3>
-            <p className="mt-0.5 text-xs text-slate-600">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               Hỗ trợ 1 đổi 1 trong 30 ngày nếu có lỗi phần cứng
             </p>
           </div>
         </div>
         <div className="flex items-start gap-3">
-          <Truck className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" strokeWidth={1.5} />
+          <Truck className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" strokeWidth={1.5} />
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-semibold text-foreground">
               Giao hàng toàn quốc
             </h3>
-            <p className="mt-0.5 text-xs text-slate-600">
-              Miễn phí vận chuyển cho đơn từ 2.000.000 ₫
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Miễn phí vận chuyển cho đơn từ{" "}
+              {formatVnd(SITE_CONFIG.freeShippingThreshold)}
             </p>
           </div>
         </div>
         <div className="flex items-start gap-3">
-          <Wallet className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" strokeWidth={1.5} />
+          <Wallet className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" strokeWidth={1.5} />
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-semibold text-foreground">
               Thanh toán linh hoạt
             </h3>
-            <p className="mt-0.5 text-xs text-slate-600">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               Hỗ trợ nhận hàng trả tiền (COD) hoặc chuyển khoản QR
             </p>
           </div>

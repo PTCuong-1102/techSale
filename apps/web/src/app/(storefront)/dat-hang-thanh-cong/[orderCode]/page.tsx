@@ -20,33 +20,33 @@ export default async function OrderSuccessPage({
   const order = data?.data;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
-      <Card className="w-full max-w-lg border-slate-200 bg-white">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
+      <Card className="w-full max-w-lg border-border bg-card">
         <CardContent className="p-8 text-center">
-          <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600" strokeWidth={1.5} />
-          <h1 className="mt-4 text-2xl font-semibold text-slate-900">
+          <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600 dark:text-emerald-400" strokeWidth={1.5} />
+          <h1 className="mt-4 text-2xl font-semibold text-foreground">
             Đặt hàng thành công
           </h1>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-muted-foreground">
             Cảm ơn bạn đã tin tưởng mua sắm tại techSale. Mã đơn hàng của bạn là:
           </p>
-          <p className="mt-2 inline-block rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 font-mono text-lg font-semibold text-slate-900">
+          <p className="mt-2 inline-block rounded-lg border border-border bg-muted/50 px-4 py-2 font-mono text-lg font-semibold text-foreground">
             {orderCode}
           </p>
 
           {order && (
-            <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
+            <div className="mt-5 rounded-xl border border-border bg-muted/50 p-4 text-sm">
               <div className="flex justify-between">
-                <span className="text-slate-600">Phương thức:</span>
-                <span className="font-medium text-slate-900">
+                <span className="text-muted-foreground">Phương thức:</span>
+                <span className="font-medium text-foreground">
                   {order.payment_method === "COD"
                     ? "Thanh toán khi nhận hàng (COD)"
                     : "Thanh toán Online"}
                 </span>
               </div>
               <div className="mt-2 flex justify-between">
-                <span className="text-slate-600">Số tiền cần thanh toán:</span>
-                <span className="whitespace-nowrap font-semibold text-red-600 tabular-nums">
+                <span className="text-muted-foreground">Số tiền cần thanh toán:</span>
+                <span className="whitespace-nowrap font-semibold text-red-600 tabular-nums dark:text-red-400">
                   {formatVnd(order.total_amount)}
                 </span>
               </div>
@@ -56,7 +56,7 @@ export default async function OrderSuccessPage({
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {order?.order_id && (
               <Button
-                className="bg-blue-600 hover:bg-blue-700"
+                className="bg-blue-600 text-white hover:bg-blue-700"
                 render={<Link href={`/tai-khoan/don-hang/${order.order_id}`} />}
               >
                 Xem chi tiết đơn hàng

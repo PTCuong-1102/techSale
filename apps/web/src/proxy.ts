@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-
-const API_INTERNAL_URL =
-  process.env.API_INTERNAL_URL || "http://localhost:8080";
+import { API_INTERNAL_URL } from "@/lib/env";
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

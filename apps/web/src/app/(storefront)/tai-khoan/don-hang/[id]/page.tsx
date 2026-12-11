@@ -20,6 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/shared/empty-state";
 import {
   OrderStatusBadge,
   PaymentStatusBadge,
@@ -41,7 +42,7 @@ export default function CustomerOrderDetailPage() {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
 
-  const { data: order, isLoading } = useQuery({
+  const { data: order, isLoading, isError } = useQuery({
     queryKey: ["orders", "me", orderId],
     enabled: Boolean(orderId),
     queryFn: async () => {
@@ -69,8 +70,19 @@ export default function CustomerOrderDetailPage() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (isLoading || !order) {
+  if (isLoading) {
     return <Skeleton className="h-96 w-full rounded-xl" />;
+  }
+
+  if (isError || !order) {
+    return (
+      <EmptyState
+        title="Không thể tải đơn hàng"
+        description="Đơn hàng không tồn tại, không thuộc tài khoản của bạn hoặc đã xảy ra lỗi khi tải dữ liệu."
+        ctaLabel="Về danh sách đơn hàng"
+        ctaHref="/tai-khoan/don-hang"
+      />
+    );
   }
 
   const isTerminatedBad =
@@ -82,7 +94,7 @@ export default function CustomerOrderDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/tai-khoan/don-hang"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-blue-600"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Quay lại danh sách đơn hàng</span>
@@ -99,14 +111,14 @@ export default function CustomerOrderDetailPage() {
         )}
       </div>
 
-      <Card className="border-slate-200 bg-white">
-        <CardHeader className="border-b border-slate-100">
+      <Card className="border-border bg-card">
+        <CardHeader className="border-b border-border">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <CardTitle className="font-mono text-lg font-bold text-slate-900">
+              <CardTitle className="font-mono text-lg font-bold text-foreground">
                 Đơn hàng #{order.order_code}
               </CardTitle>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 Đặt lúc {formatDateTime(order.created_at)}
               </p>
             </div>
@@ -120,8 +132,8 @@ export default function CustomerOrderDetailPage() {
         <CardContent className="space-y-6 pt-6">
           {/* Order Stepper */}
           {isTerminatedBad ? (
-            <div className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
-              <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+            <div className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
+              <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
               <div>
                 <p className="font-semibold">
                   {order.order_status === "CANCELLED"
@@ -129,7 +141,7 @@ export default function CustomerOrderDetailPage() {
                     : "Đơn hàng đã hoàn trả"}
                 </p>
                 {order.cancel_reason && (
-                  <p className="mt-0.5 text-xs text-rose-700">
+                  <p className="mt-0.5 text-xs text-rose-700 dark:text-rose-300">
                     Lý do: {order.cancel_reason}
                   </p>
                 )}
@@ -144,15 +156,15 @@ export default function CustomerOrderDetailPage() {
                     key={step.key}
                     className={`flex items-center gap-2.5 rounded-xl border p-3 ${
                       done
-                        ? "border-blue-200 bg-blue-50/70 text-blue-700"
-                        : "border-slate-200 bg-slate-50 text-slate-400"
+                        ? "border-blue-200 bg-blue-50/70 text-blue-700 dark:border-blue-800/60 dark:bg-blue-950/50 dark:text-blue-300"
+                        : "border-border bg-muted/50 text-muted-foreground"
                     }`}
                   >
                     <span
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                         done
                           ? "bg-blue-600 text-white"
-                          : "bg-slate-200 text-slate-500"
+                          : "bg-secondary text-muted-foreground"
                       }`}
                     >
                       {done ? <Check className="h-3.5 w-3.5" /> : idx + 1}
@@ -168,38 +180,38 @@ export default function CustomerOrderDetailPage() {
 
           {/* Address & Payment */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-slate-200 p-4 text-sm">
-              <p className="text-xs font-medium text-slate-500">
+            <div className="rounded-xl border border-border p-4 text-sm">
+              <p className="text-xs font-medium text-muted-foreground">
                 Địa chỉ nhận hàng
               </p>
-              <p className="mt-2 font-semibold text-slate-900">
+              <p className="mt-2 font-semibold text-foreground">
                 {order.shipping_address_snapshot.recipient_name} •{" "}
                 {order.shipping_address_snapshot.phone}
               </p>
-              <p className="mt-1 text-slate-600">
+              <p className="mt-1 text-muted-foreground">
                 {order.shipping_address_snapshot.street_address},{" "}
                 {order.shipping_address_snapshot.ward},{" "}
                 {order.shipping_address_snapshot.district},{" "}
                 {order.shipping_address_snapshot.province}
               </p>
               {order.note && (
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-muted-foreground">
                   Ghi chú: {order.note}
                 </p>
               )}
             </div>
 
-            <div className="rounded-xl border border-slate-200 p-4 text-sm">
-              <p className="text-xs font-medium text-slate-500">
+            <div className="rounded-xl border border-border p-4 text-sm">
+              <p className="text-xs font-medium text-muted-foreground">
                 Thanh toán
               </p>
-              <p className="mt-2 font-medium text-slate-900">
+              <p className="mt-2 font-medium text-foreground">
                 Phương thức:{" "}
                 {order.payment_method === "COD"
                   ? "Thanh toán khi nhận hàng (COD)"
                   : "Thanh toán Online (VietQR)"}
               </p>
-              <div className="mt-2 space-y-1 text-slate-600">
+              <div className="mt-2 space-y-1 text-muted-foreground">
                 <div className="flex justify-between">
                   <span>Tạm tính:</span>
                   <span className="tabular-nums">{formatVnd(order.subtotal)}</span>
@@ -212,9 +224,9 @@ export default function CustomerOrderDetailPage() {
                       : formatVnd(order.shipping_fee)}
                   </span>
                 </div>
-                <div className="flex justify-between border-t border-slate-100 pt-1.5 font-bold text-slate-900">
+                <div className="flex justify-between border-t border-border pt-1.5 font-bold text-foreground">
                   <span>Tổng cộng:</span>
-                  <span className="text-base text-red-600 tabular-nums">
+                  <span className="text-base text-red-600 tabular-nums dark:text-red-400">
                     {formatVnd(order.total_amount)}
                   </span>
                 </div>
@@ -223,9 +235,9 @@ export default function CustomerOrderDetailPage() {
           </div>
 
           {/* Items table */}
-          <div className="overflow-hidden rounded-xl border border-slate-200">
+          <div className="overflow-hidden rounded-xl border border-border">
             <table className="w-full text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs font-semibold text-slate-600">
+              <thead className="border-b border-border bg-muted/50 text-left text-xs font-semibold text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">Sản phẩm</th>
                   <th className="px-4 py-3">Mã SKU</th>
@@ -234,20 +246,20 @@ export default function CustomerOrderDetailPage() {
                   <th className="px-4 py-3 text-right">Thành tiền</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border">
                 {order.items.map((item) => (
                   <tr key={item.id}>
                     <td className="px-4 py-3">
-                      <p className="font-medium text-slate-900">
+                      <p className="font-medium text-foreground">
                         {item.product_name_snapshot}
                       </p>
                       {item.variant_name_snapshot && (
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-muted-foreground">
                           {item.variant_name_snapshot}
                         </p>
                       )}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs text-slate-600">
+                    <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
                       {item.sku_snapshot}
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums">
@@ -256,7 +268,7 @@ export default function CustomerOrderDetailPage() {
                     <td className="px-4 py-3 text-right tabular-nums">
                       {item.quantity}
                     </td>
-                    <td className="px-4 py-3 text-right font-semibold text-slate-900 tabular-nums">
+                    <td className="px-4 py-3 text-right font-semibold text-foreground tabular-nums">
                       {formatVnd(item.line_total)}
                     </td>
                   </tr>
