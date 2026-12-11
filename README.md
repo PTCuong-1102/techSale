@@ -2,8 +2,8 @@
 
 # techSale — Electronics E-Commerce Platform
 
-**Nền tảng Thương mại Điện tử bán lẻ Thiết bị Điện tử & Công nghệ Chính hãng**  
-Kiến trúc **Decoupled Monorepo** kết hợp **Next.js 16 (App Router)** và **Rust (Axum + SQLx + PostgreSQL 16)** với chuẩn **End-to-End Type-Safety** qua OpenAPI 3.1.
+**A retail platform for genuine electronics and technology devices**<br>
+A **decoupled monorepo** combining **Next.js 16 (App Router)** and **Rust (Axum + SQLx + PostgreSQL 16)**, with end-to-end type safety via **OpenAPI 3.1**.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -12,56 +12,61 @@ Kiến trúc **Decoupled Monorepo** kết hợp **Next.js 16 (App Router)** và 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1_(utoipa)-6BA539?style=flat-square&logo=openapiinitiative&logoColor=white)
 
+**Language:** **English** · [Tiếng Việt](README.vi.md)
+
 </div>
 
 ---
 
-## Mục lục
+## Table of Contents
 
-- [1. Tổng quan & Tính năng Cốt lõi](#1-tổng-quan--tính-năng-cốt-lõi)
-- [2. Kiến trúc Hệ thống](#2-kiến-trúc-hệ-thống)
-- [3. Công nghệ Sử dụng (Tech Stack)](#3-công-nghệ-sử-dụng-tech-stack)
-- [4. Giao diện & Hệ thống Thiết kế (Stitch Showcase)](#4-giao-diện--hệ-thống-thiết-kế-stitch-showcase)
-- [5. Cấu trúc Thư mục Monorepo](#5-cấu-trúc-thư-mục-monorepo)
-- [6. Hướng dẫn Khởi chạy Local](#6-hướng-dẫn-khởi-chạy-local)
-- [7. Kiểm thử & Chất lượng Mã nguồn](#7-kiểm-thử--chất-lượng-mã-nguồn)
-- [8. Biến Môi trường & Tích hợp Production](#8-biến-môi-trường--tích-hợp-production)
-- [9. Tài liệu Đặc tả Dự án](#9-tài-liệu-đặc-tả-dự-án)
-
----
-
-## 1. Tổng quan & Tính năng Cốt lõi
-
-**techSale** giải quyết bài toán đặc thù của ngành bán lẻ thiết bị điện tử (Laptop, Điện thoại, Máy tính bảng, Phụ kiện) với mô hình dữ liệu **Product – Variant (SKU)** và cơ chế kiểm soát tồn kho nghiêm ngặt:
-
-### Storefront & Trải nghiệm Khách hàng
-- **Trang chủ & Khám phá sản phẩm:** Hero spotlight, danh mục nhanh 2 cấp (recursive CTE), thanh tìm kiếm toàn cục có gợi ý nhanh (debounce `300ms`, tìm theo tên, thương hiệu hoặc mã SKU).
-- **Lọc & Phân trang đồng bộ URL:** Lọc đa tiêu chí theo thương hiệu, khoảng giá preset/tự nhập, tình trạng còn hàng, sắp xếp giá/mới nhất — đồng bộ 2 chiều qua `nuqs`.
-- **Trang Chi tiết Sản phẩm (PDP):** Bộ chọn biến thể 2 trục (`Cấu hình` × `Màu sắc`) tự động khóa tổ hợp không khả dụng, cập nhật tức thì giá bán, % giảm giá, mã SKU, tồn kho và ảnh theo màu; bảng thông số kỹ thuật chuẩn Key-Value.
-- **Giỏ hàng thông minh & Hợp nhất (Cart Merge):** Lưu giỏ hàng tạm cho Guest trong `LocalStorage` (Zustand) và tự động hợp nhất vào DB khi đăng nhập, kèm cảnh báo điều chỉnh nếu vượt tồn kho hoặc ngừng kinh doanh (Cart Hygiene).
-- **Thanh toán & Theo dõi Đơn hàng:** Hỗ trợ **COD** và **Thanh toán Online (PayOS / Mock VietQR)**, sổ địa chỉ giao hàng nhiều địa chỉ, theo dõi tiến trình đơn hàng (Order Stepper) và tự hủy đơn khi đang `PENDING`.
-
-### Hệ thống Quản trị (`/admin`)
-- **Dashboard Tổng quan:** 4 chỉ số KPI (lọc theo Hôm nay / 7 ngày / 30 ngày), biểu đồ doanh thu theo ngày (`Recharts`), danh sách biến thể sắp hết hàng (`stock <= 5`) và đơn hàng mới cần xử lý.
-- **Quản lý Danh mục, Thương hiệu & Sản phẩm:** Form 4 phần tách biệt kèm Upload ảnh trực tiếp (Presigned URL cho Cloudflare R2 hoặc Local Disk), trình nhập thông số kỹ thuật động và **SKU Matrix** kiểm tra lỗi tại chỗ.
-- **Xử lý Đơn hàng theo State Machine:** Chỉ hiển thị các nút chuyển trạng thái hợp lệ (`PENDING -> CONFIRMED -> SHIPPING -> DELIVERED / RETURNED`), tự động ghi nhận `PAID` khi giao thành công đơn COD và tra cứu log JSON Webhook (`raw_webhook_payload`).
-
-### An toàn Dữ liệu & Bảo mật
-- **Chống bán âm kho (Concurrency Control):** Trừ tồn kho bằng câu lệnh nguyên tử `UPDATE product_variants ... WHERE is_active = TRUE AND stock_quantity >= $1 RETURNING sale_price` bên trong ACID Transaction; không bao giờ tin giá tiền từ Client.
-- **Bảo mật Webhook & Cronjob:** Xác thực chữ ký HMAC-SHA256, chống xử lý trùng qua `UNIQUE (provider_tx_id)` (Idempotency), tự động hoàn kho đơn thanh toán Online quá hạn 15 phút (kiểm tra nguyên tử `payment_status = 'UNPAID'`).
-- **Xác thực & Phân quyền:** Mật khẩu băm `Argon2id`, JWT lưu trong `HttpOnly` + `SameSite=Lax` Cookie, kiểm tra lại `is_active` và `role` ở DB qua `CurrentUser` / `AdminUser` extractor và Next.js `proxy.ts`.
+- [1. Overview & Core Features](#1-overview--core-features)
+- [2. System Architecture](#2-system-architecture)
+- [3. Tech Stack](#3-tech-stack)
+- [4. Design System & Stitch Showcase](#4-design-system--stitch-showcase)
+- [5. Monorepo Structure](#5-monorepo-structure)
+- [6. Local Development](#6-local-development)
+- [7. Testing & Code Quality](#7-testing--code-quality)
+- [8. Environment & Production Integration](#8-environment--production-integration)
+- [9. Project Specifications](#9-project-specifications)
 
 ---
 
-## 2. Kiến trúc Hệ thống
+## 1. Overview & Core Features
+
+**techSale** addresses the specific needs of electronics retail (laptops, phones, tablets, accessories) with a **Product–Variant (SKU)** data model and strict inventory control.
+
+### Storefront & Customer Experience
+
+- **Home & product discovery:** spotlight hero, two-level quick categories (recursive CTE), global search with instant suggestions (`300ms` debounce; search by name, brand or SKU).
+- **URL-synced filtering and pagination:** filter by brand, preset/custom price range, stock availability and price/recency sorting — two-way synchronisation with `nuqs`.
+- **Product detail page (PDP):** two-axis variant selector (`Configuration` × `Color`) that disables unavailable combinations and updates price, discount, SKU, stock and colour-specific images instantly; key–value specification table.
+- **Smart cart & cart merge:** guest cart persisted in `LocalStorage` with Zustand, automatically merged into the database on login, with adjustment warnings when a variant is out of stock or no longer sold (cart hygiene).
+- **Checkout & order tracking:** **COD** and **online payment (PayOS / Mock VietQR)**, multi-address book, order progress stepper and automatic cancellation of timed-out `PENDING` orders.
+
+### Admin (`/admin`)
+
+- **Overview dashboard:** four KPIs (today / 7 days / 30 days), daily revenue chart (`Recharts`), low-stock variants (`stock <= 5`) and new orders awaiting processing.
+- **Category, brand and product management:** a four-section form with direct image upload (presigned URLs for Cloudflare R2 or local disk), dynamic specification entry and a **SKU Matrix** with inline validation.
+- **State-machine order processing:** only valid transitions are shown (`PENDING -> CONFIRMED -> SHIPPING -> DELIVERED / RETURNED`), COD orders are marked `PAID` on delivery, and raw webhook payloads are kept as JSON logs.
+
+### Data Integrity & Security
+
+- **No negative stock (concurrency control):** stock is decremented with a single atomic statement `UPDATE product_variants ... WHERE is_active = TRUE AND stock_quantity >= $1 RETURNING sale_price` inside an ACID transaction; prices from the client are never trusted.
+- **Webhook & cron safety:** HMAC-SHA256 signature verification, idempotency via `UNIQUE (provider_tx_id)`, automatic restock of online orders unpaid after 15 minutes (atomic `payment_status = 'UNPAID'` check).
+- **Authentication & authorisation:** `Argon2id` password hashing, JWT in `HttpOnly` + `SameSite=Lax` cookies, `is_active` and `role` rechecked against the database through `CurrentUser` / `AdminUser` extractors and the Next.js `proxy.ts`.
+
+---
+
+## 2. System Architecture
 
 ```mermaid
 flowchart TB
     Browser["Browser / Mobile (Next.js 16 App Router)"]
     NextProxy["Next.js Rewrites (/api/v1/* & /uploads/*) + Proxy Guard"]
     Axum["Rust API Server (Axum 0.8 + Tokio + utoipa)"]
-    Cron["Expiration Worker (120s interval)<br/>Hủy & hoàn kho đơn ONLINE quá hạn 15p"]
-    PG[("PostgreSQL 16<br/>12 bảng • JSONB • GIN pg_trgm • ACID")]
+    Cron["Expiration Worker (120s interval)<br/>Cancel & restock ONLINE orders after 15m"]
+    PG[("PostgreSQL 16<br/>12 tables • JSONB • GIN pg_trgm • ACID")]
     Payment["PaymentProvider Trait<br/>(PayOS VietQR / Mock HMAC Gateway)"]
     Storage["StorageProvider Trait<br/>(Cloudflare R2 / Local Disk + Magic Bytes Check)"]
     Mailer["Mailer Trait<br/>(Resend API / Console LogMailer)"]
@@ -77,82 +82,84 @@ flowchart TB
 
 ---
 
-## 3. Công nghệ Sử dụng (Tech Stack)
+## 3. Tech Stack
 
-| Tầng hệ thống | Công nghệ & Thư viện | Vai trò chính |
+| Layer | Technologies | Role |
 | :--- | :--- | :--- |
-| **Frontend** | Next.js 16 (App Router), React 19, TypeScript | SSR/ISR cho SEO (`generateMetadata`), CSR cho Admin & Portal |
-| **UI & Styling** | Tailwind CSS v4, `shadcn/ui` (`@base-ui/react`), Lucide Icons | Thiết kế **Precision Tech Minimalism**, font `Be Vietnam Pro` & `JetBrains Mono` |
-| **State & Form** | TanStack Query v5, Zustand, `nuqs`, React Hook Form, Zod | Cache API, Guest Cart persist, đồng bộ filter URL, validate SKU Matrix |
-| **API Type-Safety** | `utoipa` (Backend) $\rightarrow$ `openapi-typescript` + `openapi-fetch` | Sinh tự động `src/types/api.d.ts` từ `/api-docs/openapi.json` |
-| **Backend** | Rust, Axum 0.8, Tokio, SQLx (PostgreSQL), `validator` | REST API hiệu năng cao, compile thành single binary nhẹ |
-| **Auth & Security** | `argon2`, `jsonwebtoken`, `hmac`, `sha2`, `axum-extra` | Argon2id password hash, JWT HttpOnly Cookie, HMAC-SHA256 Webhook |
-| **Database** | PostgreSQL 16 (`pg_trgm`, `JSONB`, Native `ENUM`) | ACID Transaction, Partial Indexes, Full-text/Trigram search |
+| **Frontend** | Next.js 16 (App Router), React 19, TypeScript | SSR/ISR for SEO (`generateMetadata`), CSR for Admin and Portal |
+| **UI & styling** | Tailwind CSS v4, `shadcn/ui` (`@base-ui/react`), Lucide Icons | **Precision Tech Minimalism**, `Be Vietnam Pro` and `JetBrains Mono` |
+| **State & forms** | TanStack Query v5, Zustand, `nuqs`, React Hook Form, Zod | API cache, guest cart persistence, URL filter sync, SKU matrix validation |
+| **API type safety** | `utoipa` (backend) → `openapi-typescript` + `openapi-fetch` | `src/types/api.d.ts` generated from `/api-docs/openapi.json` |
+| **Backend** | Rust, Axum 0.8, Tokio, SQLx (PostgreSQL), `validator` | High-performance REST API compiled to a single lightweight binary |
+| **Auth & security** | `argon2`, `jsonwebtoken`, `hmac`, `sha2`, `axum-extra` | Argon2id hashing, HttpOnly JWT cookies, HMAC-SHA256 webhooks |
+| **Database** | PostgreSQL 16 (`pg_trgm`, `JSONB`, native `ENUM`) | ACID transactions, partial indexes, full-text/trigram search |
 
 ---
 
-## 4. Giao diện & Hệ thống Thiết kế (Stitch Showcase)
+## 4. Design System & Stitch Showcase
 
-Hệ thống giao diện tuân thủ chuẩn **Precision Tech Minimalism** (Light Mode chủ đạo, Tech Cobalt `#2563EB`, Deal Red `#DC2626`, `tabular-nums` cho mọi số liệu tiền tệ/tồn kho). Toàn bộ 12 màn hình tham chiếu Desktop & Mobile được thiết kế bằng **Google Stitch MCP** và lưu tại [`design/stitch/`](design/stitch/README.md).
+The interface follows **Precision Tech Minimalism** (light mode by default, Tech Cobalt `#2563EB`, Deal Red `#DC2626`, `tabular-nums` for all monetary and stock figures). All 12 desktop and mobile reference screens were designed with **Google Stitch MCP** and are stored in [`design/stitch/`](design/stitch/README.md).
 
-| Trang chủ Storefront (Desktop) | Chi tiết Sản phẩm (PDP) | Admin Dashboard |
+| Storefront Home (Desktop) | Product Detail (PDP) | Admin Dashboard |
 | :---: | :---: | :---: |
-| ![Trang chủ techSale](design/stitch/01-home.png) | ![Chi tiết sản phẩm techSale](design/stitch/03-pdp.png) | ![Admin Dashboard techSale](design/stitch/08-admin-dashboard.png) |
+| ![techSale home](design/stitch/01-home.png) | ![techSale product detail](design/stitch/03-pdp.png) | ![techSale admin dashboard](design/stitch/08-admin-dashboard.png) |
 
 ---
 
-## 5. Cấu trúc Thư mục Monorepo
+## 5. Monorepo Structure
 
 ```text
 techSale/
 ├── apps/
-│   ├── api/                           # Rust Backend (Axum + SQLx + utoipa)
+│   ├── api/                           # Rust backend (Axum + SQLx + utoipa)
 │   │   ├── migrations/                # SQLx PostgreSQL 16 migrations
 │   │   ├── src/
-│   │   │   ├── bin/seed.rs            # Script khởi tạo dữ liệu mẫu & ảnh SVG
-│   │   │   ├── config.rs              # Config env, AppState & fail-fast guards
-│   │   │   ├── error.rs               # Chuẩn hóa AppError -> JSON Envelope
-│   │   │   ├── jobs/expiration.rs     # Cronjob hoàn kho đơn quá hạn 15 phút
-│   │   │   ├── middleware/            # JWT Auth extractors & Rate Limiter
+│   │   │   ├── bin/seed.rs            # Seed script: sample data & SVG images
+│   │   │   ├── config.rs              # Env config, AppState, fail-fast guards
+│   │   │   ├── error.rs               # AppError -> JSON envelope normalisation
+│   │   │   ├── jobs/expiration.rs     # Restocks orders unpaid after 15 minutes
+│   │   │   ├── middleware/            # JWT auth extractors & rate limiter
 │   │   │   ├── modules/               # auth, catalog, cart, orders, payments, admin
-│   │   │   └── providers/             # PayOS/Mock, R2/Local Storage, Resend/LogMailer
-│   │   ├── tests/api_tests.rs         # Unit & Integration tests (concurrency, idempotency)
+│   │   │   └── providers/             # PayOS/Mock, R2/Local storage, Resend/LogMailer
+│   │   ├── tests/api_tests.rs         # Unit & integration tests (concurrency, idempotency)
 │   │   └── Dockerfile                 # Multi-stage cargo-chef production build
 │   └── web/                           # Next.js 16 App Router (TypeScript)
-│       ├── public/images/products/    # Ảnh minh họa SVG cho 20 sản phẩm mẫu
+│       ├── public/images/products/    # SVG illustrations for 20 sample products
 │       └── src/
 │           ├── app/
-│           │   ├── (storefront)/      # Trang chủ, Danh mục, Tìm kiếm, PDP, Giỏ hàng, Tài khoản
-│           │   ├── (auth)/            # Đăng nhập, Đăng ký (+ Merge Guest Cart)
-│           │   ├── thanh-toan/        # Checkout, Cổng thanh toán mô phỏng, Kết quả
-│           │   └── admin/             # Dashboard, Danh mục, Thương hiệu, Sản phẩm, Đơn hàng
+│           │   ├── (storefront)/      # Home, Category, Search, PDP, Cart, Account
+│           │   ├── (auth)/            # Login, Register (+ guest cart merge)
+│           │   ├── thanh-toan/        # Checkout, mock payment gateway, result
+│           │   └── admin/             # Dashboard, Categories, Brands, Products, Orders
 │           ├── components/            # ui/ (shadcn), shared/, storefront/, admin/
 │           ├── hooks/                 # use-auth.ts, use-cart.ts
 │           ├── lib/                   # api-client.ts, server-api.ts, format.ts, slugify.ts
 │           ├── stores/                # guest-cart.store.ts (Zustand persist)
-│           ├── types/api.d.ts         # Auto-generated từ OpenAPI 3.1
-│           └── proxy.ts               # Bảo vệ route /admin, /tai-khoan, /thanh-toan
-├── design/                            # DESIGN.md, UI Spec & 12 màn hình Stitch
-├── doc/                               # PRD, DB Schema, API Spec, Application Flows, Tech Stack
-├── docker-compose.yml                 # PostgreSQL 16 + Mailpit cho Local Dev
+│           ├── types/api.d.ts         # Auto-generated from OpenAPI 3.1
+│           └── proxy.ts               # Route guard for /admin, /tai-khoan, /thanh-toan
+├── design/                            # DESIGN.md, UI spec & 12 Stitch screens
+├── doc/                               # PRD, DB schema, API spec, flows, tech stack
+├── docker-compose.yml                 # PostgreSQL 16 + Mailpit for local development
 └── README.md
 ```
 
 ---
 
-## 6. Hướng dẫn Khởi chạy Local
+## 6. Local Development
 
-### Yêu cầu tiên quyết
+### Prerequisites
+
 - **Rust** (`cargo`, `rustc` 1.85+ / edition 2024)
-- **Node.js** 20+ & **pnpm** 10+
-- **Docker** (hoặc **Podman**) để chạy PostgreSQL 16
+- **Node.js** 20+ and **pnpm** 10+
+- **Docker** (or **Podman**) to run PostgreSQL 16
 
-### Bước 1: Khởi động PostgreSQL 16
+### Step 1: Start PostgreSQL 16
+
 ```bash
-# Cách 1: Docker Compose
+# Option 1: Docker Compose
 docker compose up -d postgres
 
-# Cách 2: Podman
+# Option 2: Podman
 podman run -d --name techsale-pg \
   -e POSTGRES_USER=techsale \
   -e POSTGRES_PASSWORD=techsale \
@@ -160,60 +167,66 @@ podman run -d --name techsale-pg \
   -p 5432:5432 \
   docker.io/library/postgres:16-alpine
 
-# Tạo database riêng cho Integration Tests
+# Separate database for integration tests
 podman exec techsale-pg createdb -U techsale techsale_test
 ```
 
-### Bước 2: Chạy Backend (`apps/api`)
+### Step 2: Run the backend (`apps/api`)
+
 ```bash
 cd apps/api
 cp .env.example .env
 
-# Nạp dữ liệu mẫu (tài khoản Admin/Khách, danh mục, thương hiệu, 20 sản phẩm & 64 ảnh SVG)
+# Load sample data (admin/customer accounts, categories, brands, 20 products and 64 SVG images)
 cargo run --bin seed
 
-# Khởi chạy API Server tại http://localhost:8080
+# Start the API server at http://localhost:8080
 cargo run
 ```
-- **Health Check:** `http://localhost:8080/health`
-- **Swagger UI:** `http://localhost:8080/swagger-ui`
-- **OpenAPI Spec:** `http://localhost:8080/api-docs/openapi.json`
 
-### Bước 3: Chạy Frontend (`apps/web`)
+- **Health check:** `http://localhost:8080/health`
+- **Swagger UI:** `http://localhost:8080/swagger-ui`
+- **OpenAPI spec:** `http://localhost:8080/api-docs/openapi.json`
+
+### Step 3: Run the frontend (`apps/web`)
+
 ```bash
 cd apps/web
 cp .env.example .env.local
 pnpm install
 
-# (Tùy chọn) Đồng bộ lại TypeScript types khi thay đổi API Rust
+# (Optional) Regenerate TypeScript types after changing the Rust API
 pnpm gen:api
 
-# Khởi chạy Storefront & Admin tại http://localhost:3000
+# Start the storefront and admin at http://localhost:3000
 pnpm dev
 ```
 
-### Tài khoản Demo (tạo sẵn bởi `seed`)
+### Demo accounts (created by `seed`)
 
-| Vai trò | Email | Mật khẩu | Ghi chú |
+| Role | Email | Password | Notes |
 | :--- | :--- | :--- | :--- |
-| **Quản trị viên (`ADMIN`)** | `admin@techsale.vn` | `Admin@123` | Truy cập đầy đủ `/admin/*` |
-| **Khách hàng (`USER`)** | `khach@techsale.vn` | `Khach@123` | Kèm 1 địa chỉ mặc định & đơn hàng mẫu |
+| **Administrator (`ADMIN`)** | `admin@techsale.vn` | `Admin@123` | Full access to `/admin/*` |
+| **Customer (`USER`)** | `khach@techsale.vn` | `Khach@123` | Includes a default address and a sample order |
 
 ---
 
-## 7. Kiểm thử & Chất lượng Mã nguồn
+## 7. Testing & Code Quality
 
 ### Backend (Rust)
-> Chạy `--test-threads=1` để các bài integration test chia sẻ database `techsale_test` tuần tự mà không xung đột `TRUNCATE`.
+
+> Use `--test-threads=1` so integration tests share the `techsale_test` database sequentially without `TRUNCATE` conflicts.
 
 ```bash
 cd apps/api
 cargo clippy --all-targets -- -D warnings
 cargo test -- --test-threads=1
 ```
-Bộ test bao phủ: State Machine đơn hàng, xác thực HMAC Mock/PayOS, luồng Auth Cookie, Checkout COD, **kiểm thử tranh chấp tồn kho đồng thời (`stock = 1`, 2 request song song $\rightarrow$ 1 `201`, 1 `409`)**, hủy đơn đồng thời chỉ hoàn kho 1 lần, Webhook Idempotency, và Cronjob hoàn kho đơn quá hạn.
+
+Coverage includes the order state machine, Mock/PayOS HMAC verification, cookie auth flow, COD checkout, **concurrent stock contention (`stock = 1`, two parallel requests → one `201`, one `409`)**, double cancellation restocking only once, webhook idempotency and the expired-order restock job.
 
 ### Frontend (Next.js)
+
 ```bash
 cd apps/web
 pnpm lint
@@ -223,53 +236,57 @@ pnpm build
 
 ---
 
-## 8. Biến Môi trường & Tích hợp Production
+## 8. Environment & Production Integration
 
-### Chế độ Dev vs Production (`apps/api/.env`)
+### Development vs production (`apps/api/.env`)
 
-| Nhóm cấu hình | Mặc định Local Dev | Chuyển sang Production |
+| Config group | Local dev default | Production |
 | :--- | :--- | :--- |
-| **Môi trường** | `APP_ENV=development`, `COOKIE_SECURE=false` | `APP_ENV=production`, `COOKIE_SECURE=true`, `JWT_SECRET` ($\ge 32$ ký tự ngẫu nhiên) |
-| **Thanh toán** | `PAYMENT_PROVIDER=mock` (`/thanh-toan/mo-phong` ký HMAC thật) | `PAYMENT_PROVIDER=payos` + điền `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY` |
-| **Lưu trữ ảnh** | Để trống `R2_*` (lưu tại `apps/api/uploads/`, kiểm tra magic bytes) | Điền `R2_ACCOUNT_ID`, `R2_ACCESS_KEY`, `R2_SECRET_KEY`, `R2_BUCKET`, `R2_PUBLIC_URL` |
-| **Email** | Để trống `RESEND_API_KEY` (ghi log console qua `LogMailer`) | Điền `RESEND_API_KEY` và `RESEND_FROM` |
-| **Reverse Proxy** | `TRUST_PROXY=false` | Đặt `TRUST_PROXY=true` nếu đứng sau Nginx/Cloudflare/Fly Proxy |
+| **Environment** | `APP_ENV=development`, `COOKIE_SECURE=false` | `APP_ENV=production`, `COOKIE_SECURE=true`, `JWT_SECRET` (at least 32 random characters) |
+| **Payments** | `PAYMENT_PROVIDER=mock` (`/thanh-toan/mo-phong` signs real HMAC) | `PAYMENT_PROVIDER=payos` plus `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY` |
+| **Image storage** | Leave `R2_*` empty (files in `apps/api/uploads/`, magic-byte validation) | Set `R2_ACCOUNT_ID`, `R2_ACCESS_KEY`, `R2_SECRET_KEY`, `R2_BUCKET`, `R2_PUBLIC_URL` |
+| **Email** | Leave `RESEND_API_KEY` empty (console output via `LogMailer`) | Set `RESEND_API_KEY` and `RESEND_FROM` |
+| **Reverse proxy** | `TRUST_PROXY=false` | Set `TRUST_PROXY=true` behind Nginx / Cloudflare / Fly Proxy |
 
-> **Lưu ý an toàn:** Khi `APP_ENV=production`, server Rust áp dụng cơ chế **fail-fast** — từ chối khởi động nếu dùng `JWT_SECRET` mặc định, tắt `COOKIE_SECURE`, dùng `PAYMENT_PROVIDER=mock` hoặc thiếu bộ key PayOS.
+> **Safety note:** with `APP_ENV=production`, the Rust server uses **fail-fast** — it refuses to start with the default `JWT_SECRET`, disabled `COOKIE_SECURE`, `PAYMENT_PROVIDER=mock` or missing PayOS keys.
 
-### Gợi ý Triển khai Production
-1. **PostgreSQL:** Khởi tạo trên **Neon** hoặc **Supabase**; migration trong `apps/api/migrations/` sẽ tự động chạy khi server khởi động.
-2. **Backend:** Build Docker image từ [`apps/api/Dockerfile`](apps/api/Dockerfile) (multi-stage `cargo-chef` + `debian:bookworm-slim`); CI tự push image lên GHCR, việc deploy tuỳ vào nền tảng bạn chọn.
-3. **Frontend:** Deploy `apps/web` lên **Vercel**, cấu hình `API_INTERNAL_URL` trỏ tới domain API Backend để Next.js Rewrites & Proxy hoạt động đồng nhất origin.
+### Suggested production setup
 
-### Pipeline CI (GitHub Actions → GHCR)
+1. **PostgreSQL:** provision **Neon** or **Supabase**; migrations in `apps/api/migrations/` run automatically on startup.
+2. **Backend:** build the image from [`apps/api/Dockerfile`](apps/api/Dockerfile) (multi-stage `cargo-chef` + `debian:bookworm-slim`). CI pushes it to GHCR; deployment is left to the platform of your choice.
+3. **Frontend:** deploy `apps/web` to **Vercel** and set `API_INTERNAL_URL` to the backend domain so Next.js rewrites and the proxy share a single origin.
 
-Repo dùng GitHub Actions để kiểm tra chất lượng và đóng gói API thành Docker image; **không tự động deploy**.
+### CI pipeline (GitHub Actions → GHCR)
 
-**CI** — `.github/workflows/ci.yml` (mọi PR + push `main`):
-- `api-quality`: Postgres 16 service + DB riêng `techsale_test`, `cargo clippy --all-targets -- -D warnings`, `cargo test -- --test-threads=1` (bắt buộc chạy tuần tự vì test dùng chung DB và `TRUNCATE`).
-- `web-quality`: pnpm 12.26.0 + Node 22, `pnpm install --frozen-lockfile`, `pnpm lint`, `tsc --noEmit`, `pnpm build`.
-- `api-image` (chỉ trên `main`, sau 2 job trên): build từ `apps/api/Dockerfile` với context `apps/api`, cache GHA, push `ghcr.io/ptcuong-1102/techsale/api:sha-<7 ký tự>`, `:main`, `:latest`.
+GitHub Actions runs quality checks and packages the API as a Docker image; it does **not** deploy automatically.
 
-Image public tại `ghcr.io/ptcuong-1102/techsale/api`. Kéo/chạy thủ công:
+**CI** — `.github/workflows/ci.yml` (every PR and push to `main`):
+
+- `api-quality`: Postgres 16 service plus a dedicated `techsale_test` database, `cargo clippy --all-targets -- -D warnings`, `cargo test -- --test-threads=1` (serial execution is required because tests share a database and call `TRUNCATE`).
+- `web-quality`: pnpm 12.26.0 with Node 22, `pnpm install --frozen-lockfile`, `pnpm lint`, `tsc --noEmit`, `pnpm build`.
+- `api-image` (on `main` only, after the two jobs above): builds from `apps/api/Dockerfile` with `apps/api` as context and GHA cache, then pushes `ghcr.io/ptcuong-1102/techsale/api:sha-<7 chars>`, `:main` and `:latest`.
+
+The image is public at `ghcr.io/ptcuong-1102/techsale/api`. Pull and run it manually:
 
 ```bash
 docker pull ghcr.io/ptcuong-1102/techsale/api:latest
 docker run --env-file apps/api/.env -p 8080:8080 ghcr.io/ptcuong-1102/techsale/api:latest
 ```
 
-Quy ước tag: `sha-<7>` (immutable, dùng để rollback), `main`, `latest`. API chạy với user non-root, thư mục upload `/app/uploads`, có `HEALTHCHECK /health`.
+Tag convention: `sha-<7>` (immutable, for rollback), `main`, `latest`. The API runs as a non-root user, uses `/app/uploads` for uploads and exposes `HEALTHCHECK /health`.
 
-Branch protection `main`: bắt buộc 2 check `API — clippy & tests` và `Web — lint, types & build` trước khi merge.
+Branch protection on `main` requires the `API — clippy & tests` and `Web — lint, types & build` checks before merging.
 
-------
+---
 
-## 9. Tài liệu Đặc tả Dự án
+## 9. Project Specifications
 
-- [Tài liệu Yêu cầu Sản phẩm (PRD)](doc/techsale_prd.md)
-- [Kiến trúc & Công nghệ (Tech Stack)](doc/techsale_tech_stack.md)
-- [Thiết kế Cơ sở Dữ liệu & ERD](doc/techsale_database_schema.md)
-- [Đặc tả REST API Endpoints](doc/techsale_api_spec.md)
-- [Luồng Nghiệp vụ Chi tiết (Application Flows)](doc/techsale_application_flows.md)
-- [Hệ thống Thiết kế (Design System)](design/DESIGN.md)
-- [Đặc tả Giao diện & Luồng Màn hình (UI Spec)](design/techsale_ui_spec_and_flows.md)
+The linked specification documents are currently written in Vietnamese.
+
+- [Product Requirements Document (PRD)](doc/techsale_prd.md)
+- [Architecture & Tech Stack](doc/techsale_tech_stack.md)
+- [Database Design & ERD](doc/techsale_database_schema.md)
+- [REST API Endpoints](doc/techsale_api_spec.md)
+- [Application Flows](doc/techsale_application_flows.md)
+- [Design System](design/DESIGN.md)
+- [UI Specification & Screen Flows](design/techsale_ui_spec_and_flows.md)
