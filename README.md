@@ -258,7 +258,7 @@ Repo dùng GitHub Actions làm engine CI/CD, artifacts Docker được đẩy l�
 **Thiết lập lần đầu (làm tay, chỉ 1 lần):**
 ```bash
 # 1. Fly.io: tạo app (region nên gần Neon DB) và secrets
-fly apps create techsale-api -r sin
+fly apps create techsale-api   # hoặc: flyctl apps create techsale-api
 fly secrets set -a techsale-api \
   DATABASE_URL='postgres://<neon-user>:<neon-pass>@<neon-host>/neondb?sslmode=require' \
   JWT_SECRET='<ngẫu nhiên >= 32 ký tự>' \

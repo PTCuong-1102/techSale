@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     steps:
+      - uses: actions/checkout@v4
+
       - name: Resolve image tag from CI run
         run: |
           sha="${{ github.event.workflow_run.head_sha || github.sha }}"
@@ -40,7 +42,7 @@ jobs:
             echo "::warning::FLY_API_TOKEN chưa được cấu hình → bỏ qua deploy."
             exit 0
           fi
-          flyctl deploy --app "$FLY_APP" --image "$IMAGE" --yes
+          flyctl deploy --app "$FLY_APP" --config apps/api/fly.toml --image "$IMAGE" --yes
 
       - name: Smoke check /health
         env:
