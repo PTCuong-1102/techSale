@@ -46,7 +46,7 @@ export default async function OrderSuccessPage({
               </div>
               <div className="mt-2 flex justify-between">
                 <span className="text-muted-foreground">Số tiền cần thanh toán:</span>
-                <span className="whitespace-nowrap font-semibold text-red-600 tabular-nums dark:text-red-400">
+                <span className="whitespace-nowrap font-semibold text-foreground tabular-nums">
                   {formatVnd(order.total_amount)}
                 </span>
               </div>
@@ -55,14 +55,14 @@ export default async function OrderSuccessPage({
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {order?.order_id && (
-              <Button
+              <Button nativeButton={false}
                 className="bg-blue-600 text-white hover:bg-blue-700"
                 render={<Link href={`/tai-khoan/don-hang/${order.order_id}`} />}
               >
                 Xem chi tiết đơn hàng
               </Button>
             )}
-            <Button variant="outline" render={<Link href="/" />}>
+            <Button nativeButton={false} variant="outline" render={<Link href="/" />}>
               Tiếp tục mua sắm
             </Button>
           </div>

@@ -17,8 +17,8 @@ export function StorefrontFooter({
     <footer className="mt-16 border-t border-border bg-card">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
-          <div className="flex items-center gap-2 text-lg font-bold text-foreground">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-blue-600 text-xs font-bold text-white">
+          <div className="flex items-center gap-2 text-lg font-medium text-foreground">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-blue-600 text-xs font-medium text-white">
               tS
             </span>
             <span>

@@ -3,14 +3,7 @@
 import Link from "next/link";
 import { useSyncExternalStore, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import {
-  AlertTriangle,
-  ArrowRight,
-  Clock,
-  DollarSign,
-  PackageCheck,
-  ShoppingBag,
-} from "lucide-react";
+import { ArrowRight, PackageCheck, ShoppingBag } from "lucide-react";
 import {
   Area,
   AreaChart,
@@ -229,12 +222,9 @@ export default function AdminDashboardPage() {
             {summaryQuery.isLoading ? (
               <Skeleton className="h-8 w-40" />
             ) : (
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-2xl font-semibold text-foreground tabular-nums">
-                  {formatVnd(summary?.total_revenue ?? 0)}
-                </p>
-                <DollarSign className="h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.5} />
-              </div>
+              <p className="text-2xl font-semibold text-foreground tabular-nums">
+                {formatVnd(summary?.total_revenue ?? 0)}
+              </p>
             )}
             <p className="mt-1.5 text-xs text-muted-foreground">
               Đơn đã thanh toán hoặc hoàn thành
@@ -249,7 +239,6 @@ export default function AdminDashboardPage() {
               <CardTitle className="text-xs font-medium text-muted-foreground">
                 Đơn hàng chờ xử lý
               </CardTitle>
-              <Clock className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
             </CardHeader>
             <CardContent>
               {summaryQuery.isLoading ? (
@@ -259,7 +248,7 @@ export default function AdminDashboardPage() {
                   {summary?.pending_orders_count ?? 0}
                 </p>
               )}
-              <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400">
+              <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-foreground/70">
                 <span>Xử lý ngay</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </p>
@@ -274,7 +263,6 @@ export default function AdminDashboardPage() {
               <CardTitle className="text-xs font-medium text-muted-foreground">
                 Sản phẩm đang kinh doanh
               </CardTitle>
-              <PackageCheck className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
             </CardHeader>
             <CardContent>
               {summaryQuery.isLoading ? (
@@ -298,7 +286,8 @@ export default function AdminDashboardPage() {
               Biến thể sắp hết hàng
             </CardTitle>
             {(summary?.low_stock_variants_count ?? 0) > 0 && (
-              <span className="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                <span className="h-1.5 w-1.5 rounded-full bg-rose-500" aria-hidden />
                 Cần nhập kho
               </span>
             )}
@@ -307,12 +296,9 @@ export default function AdminDashboardPage() {
             {summaryQuery.isLoading ? (
               <Skeleton className="h-8 w-20" />
             ) : (
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-2xl font-semibold text-foreground tabular-nums">
-                  {summary?.low_stock_variants_count ?? 0}
-                </p>
-                <AlertTriangle className="h-4 w-4 shrink-0 text-rose-500 dark:text-rose-400" strokeWidth={1.5} />
-              </div>
+              <p className="text-2xl font-semibold text-foreground tabular-nums">
+                {summary?.low_stock_variants_count ?? 0}
+              </p>
             )}
             <p className="mt-1.5 text-xs text-muted-foreground">
               Số lượng tồn kho còn ≤ {SITE_CONFIG.lowStockThreshold}
@@ -358,13 +344,13 @@ export default function AdminDashboardPage() {
           </CardHeader>
           <CardContent className="pt-4">
             {chartQuery.isLoading || !chartMounted ? (
-              <Skeleton className="h-[300px] w-full rounded-lg" />
+              <Skeleton className="h-80 w-full rounded-lg" />
             ) : chartData.length === 0 ? (
-              <div className="flex h-[300px] items-center justify-center text-sm text-muted-foreground">
+              <div className="flex h-80 items-center justify-center text-sm text-muted-foreground">
                 Chưa có dữ liệu doanh thu trong khoảng thời gian này.
               </div>
             ) : (
-              <div className="h-[300px] w-full">
+              <div className="h-80 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart
                     data={chartData}
@@ -436,7 +422,7 @@ export default function AdminDashboardPage() {
                 Các biến thể đang bán có tồn kho ≤ {SITE_CONFIG.lowStockThreshold}
               </p>
             </div>
-            <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 tabular-nums dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-300">
+            <span className="font-mono text-xs font-medium text-muted-foreground tabular-nums">
               {lowStock.length} SKU
             </span>
           </CardHeader>

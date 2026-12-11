@@ -143,7 +143,7 @@ export function StorefrontHeader({
               </SheetTrigger>
               <SheetContent side="left" className="w-80 p-0">
                 <SheetHeader className="border-b border-border p-4">
-                  <SheetTitle className="text-left font-bold text-foreground">
+                  <SheetTitle className="text-left font-medium text-foreground">
                     Danh mục techSale
                   </SheetTitle>
                 </SheetHeader>
@@ -292,7 +292,7 @@ export function StorefrontHeader({
                             {item.brand_name}
                           </p>
                         </div>
-                        <span className="text-sm font-semibold text-red-600 tabular-nums dark:text-red-400">
+                        <span className="text-sm font-semibold text-foreground tabular-nums">
                           {formatVnd(item.min_sale_price)}
                         </span>
                       </Link>
@@ -328,16 +328,17 @@ export function StorefrontHeader({
               <ShoppingCart className="h-5 w-5" strokeWidth={1.5} />
               <span className="hidden sm:inline">Giỏ hàng</span>
               {cart.total_items > 0 && (
-                <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1.5 text-xs font-semibold text-white tabular-nums">
+                <span className="ml-1 font-mono text-xs font-medium text-muted-foreground tabular-nums">
                   {cart.total_items}
                 </span>
               )}
             </Button>
 
             {!isAuthenticated ? (
-              <Button
+              <Button nativeButton={false}
                 size="sm"
-                className="h-9 bg-blue-600 text-white hover:bg-blue-700"
+                variant="ghost"
+                className="h-9 text-foreground/80 hover:bg-muted hover:text-foreground"
                 render={<Link href="/dang-nhap" />}
               >
                 <User className="h-4 w-4" strokeWidth={1.5} />

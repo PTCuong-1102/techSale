@@ -157,7 +157,7 @@ export default function AdminBrandsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="text-2xl font-medium tracking-tight text-foreground">
             Quản lý Thương hiệu
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -224,7 +224,7 @@ export default function AdminBrandsPage() {
                           className="h-9 w-9 rounded-lg border border-border bg-muted/50 object-contain p-1 dark:bg-slate-900/70"
                         />
                       ) : (
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-secondary text-xs font-bold text-secondary-foreground">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-secondary text-xs font-medium text-secondary-foreground">
                           {brand.name.slice(0, 2).toUpperCase()}
                         </div>
                       )}

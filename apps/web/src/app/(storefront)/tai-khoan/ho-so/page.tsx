@@ -72,7 +72,7 @@ export default function ProfilePage() {
   return (
     <Card className="border-border bg-card">
       <CardHeader>
-        <CardTitle className="text-xl font-bold text-foreground">
+        <CardTitle className="text-xl font-medium text-foreground">
           Hồ sơ cá nhân
         </CardTitle>
         <CardDescription>

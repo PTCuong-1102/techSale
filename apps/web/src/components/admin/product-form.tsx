@@ -1190,7 +1190,7 @@ export function ProductForm({
           )}
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[920px] border-collapse text-sm">
+            <table className="w-full min-w-[928px] border-collapse text-sm">
               <thead className="border-b border-border bg-muted/50 text-left text-xs font-medium text-muted-foreground">
                 <tr>
                   <th className="px-3 py-3">

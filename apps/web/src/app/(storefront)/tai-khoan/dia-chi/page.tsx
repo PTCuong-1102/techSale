@@ -158,7 +158,7 @@ export default function AddressesPage() {
   return (
     <Card className="border-border bg-card">
       <CardHeader className="flex flex-row items-center justify-between gap-4">
-        <CardTitle className="text-xl font-bold text-foreground">
+        <CardTitle className="text-xl font-medium text-foreground">
           Sổ địa chỉ giao hàng
         </CardTitle>
         <Button

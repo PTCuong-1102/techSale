@@ -167,9 +167,9 @@ export default function CheckoutPage() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="flex items-center gap-2 text-lg font-bold text-foreground"
+            className="flex items-center gap-2 text-lg font-medium text-foreground"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-medium text-white">
               tS
             </span>
             <span>
@@ -193,7 +193,7 @@ export default function CheckoutPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        <h1 className="mb-6 text-2xl font-bold tracking-tight text-foreground">
+        <h1 className="mb-6 text-2xl font-medium tracking-tight text-foreground">
           Thanh toán & Đặt hàng
         </h1>
 
@@ -207,7 +207,7 @@ export default function CheckoutPage() {
             <p className="text-base font-semibold text-foreground">
               Giỏ hàng của bạn đang trống
             </p>
-            <Button
+            <Button nativeButton={false}
               className="mt-4 bg-blue-600 text-white hover:bg-blue-700"
               render={<Link href="/" />}
             >
@@ -224,7 +224,7 @@ export default function CheckoutPage() {
                 className="flex w-full items-center justify-between text-sm font-semibold text-foreground"
               >
                 <span>Tóm tắt đơn hàng ({cart.total_items} sản phẩm)</span>
-                <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-red-600 tabular-nums dark:text-red-400">
+                <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-foreground tabular-nums">
                   {formatVnd(totalAmount)}
                   {mobileSummaryOpen ? (
                     <ChevronUp className="h-4 w-4 text-muted-foreground" />
@@ -544,9 +544,9 @@ export default function CheckoutPage() {
                       {shippingFee === 0 ? "Miễn phí" : formatVnd(shippingFee)}
                     </span>
                   </div>
-                  <div className="flex justify-between border-t border-border pt-3 text-base font-bold text-foreground">
+                  <div className="flex justify-between border-t border-border pt-3 text-base font-medium text-foreground">
                     <span>Tổng thanh toán</span>
-                    <span className="text-xl text-red-600 tabular-nums dark:text-red-400">
+                    <span className="text-xl text-foreground tabular-nums">
                       {formatVnd(totalAmount)}
                     </span>
                   </div>

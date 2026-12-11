@@ -13,9 +13,9 @@ export default function AuthLayout({
       </div>
       <Link
         href="/"
-        className="mb-6 flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground"
+        className="mb-6 flex items-center gap-2 text-2xl font-medium tracking-tight text-foreground"
       >
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-base font-bold text-white">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-base font-medium text-white">
           tS
         </span>
         <span>

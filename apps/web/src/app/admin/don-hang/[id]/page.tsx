@@ -217,7 +217,7 @@ export default function AdminOrderDetailPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-mono text-2xl font-bold tracking-tight text-foreground">
+            <h1 className="font-mono text-2xl font-medium tracking-tight text-foreground">
               {order.order_code}
             </h1>
             <OrderStatusBadge status={order.order_status} />
@@ -323,7 +323,7 @@ export default function AdminOrderDetailPage() {
                   <span className="font-semibold text-foreground">
                     Tổng thanh toán
                   </span>
-                  <span className="text-lg font-bold text-red-600 tabular-nums dark:text-red-400">
+                  <span className="text-lg font-medium text-foreground tabular-nums">
                     {formatVnd(order.total_amount)}
                   </span>
                 </div>

@@ -159,7 +159,7 @@ function SidebarContent({
             <span className="text-sm font-semibold tracking-tight text-foreground">
               techSale
             </span>
-            <span className="mt-0.5 text-xs font-medium text-blue-600 dark:text-blue-400">
+            <span className="mt-0.5 text-xs font-medium text-muted-foreground">
               Admin
             </span>
           </div>
@@ -179,7 +179,7 @@ function SidebarContent({
               className={cn(
                 "flex h-9 items-center justify-between rounded-lg px-3 text-sm font-medium transition-colors duration-150",
                 active
-                  ? "border border-blue-200/80 bg-accent text-accent-foreground dark:border-blue-800/60"
+                  ? "border border-border bg-muted text-foreground"
                   : "border border-transparent text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
@@ -194,7 +194,8 @@ function SidebarContent({
                 <span>{item.label}</span>
               </span>
               {item.badgeKey === "pending_orders" && pendingOrdersCount > 0 && (
-                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-amber-200 bg-amber-50 px-1.5 text-xs font-semibold text-amber-700 tabular-nums dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-300">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-muted-foreground tabular-nums">
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden />
                   {pendingOrdersCount > 99 ? "99+" : pendingOrdersCount}
                 </span>
               )}
@@ -372,7 +373,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <div className="flex shrink-0 items-center gap-3">
             <ThemeToggle />
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-xs font-bold text-blue-600 dark:border-blue-800/60 dark:bg-blue-950/60 dark:text-blue-300">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-muted text-xs font-medium text-foreground">
                 {initials}
               </span>
               <div className="hidden flex-col leading-tight sm:flex">
@@ -380,8 +381,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   <span className="max-w-[160px] truncate text-sm font-semibold text-foreground">
                     {user?.full_name}
                   </span>
-                  <span className="rounded-full border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-blue-700 dark:border-blue-800/60 dark:bg-blue-950/60 dark:text-blue-300">
-                    ADMIN
+                  <span className="font-mono text-[10px] font-medium text-muted-foreground">
+                    Admin
                   </span>
                 </div>
                 <span className="max-w-[180px] truncate text-xs text-muted-foreground">

@@ -108,7 +108,7 @@ export function CartDrawer({
                             })
                           }
                         />
-                        <span className="text-sm font-semibold text-red-600 tabular-nums dark:text-red-400">
+                        <span className="text-sm font-semibold text-foreground tabular-nums">
                           {formatVnd(item.line_total)}
                         </span>
                       </div>
@@ -133,7 +133,7 @@ export function CartDrawer({
                 <span className="text-sm font-medium text-muted-foreground">
                   Tạm tính
                 </span>
-                <span className="text-lg font-semibold text-red-600 tabular-nums dark:text-red-400">
+                <span className="text-lg font-semibold text-foreground tabular-nums">
                   {formatVnd(cart.subtotal)}
                 </span>
               </div>

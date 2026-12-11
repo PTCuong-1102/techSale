@@ -191,7 +191,7 @@ export default function AdminProductsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="text-2xl font-medium tracking-tight text-foreground">
             Quản lý Sản phẩm
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -423,7 +423,7 @@ export default function AdminProductsPage() {
                       <p className="text-xs text-muted-foreground">{p.brand_name}</p>
                     </TableCell>
                     <TableCell className="px-4 py-3 text-right">
-                      <span className="text-sm font-semibold text-red-600 tabular-nums dark:text-red-400">
+                      <span className="text-sm font-semibold text-foreground tabular-nums">
                         {samePrice
                           ? formatVnd(p.min_sale_price)
                           : `${formatVnd(p.min_sale_price)} – ${formatVnd(p.max_sale_price)}`}

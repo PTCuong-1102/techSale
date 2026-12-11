@@ -29,7 +29,7 @@ export default function CartPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <h1 className="mb-6 text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+      <h1 className="mb-6 text-2xl font-medium tracking-tight text-foreground md:text-3xl">
         Giỏ hàng của bạn
       </h1>
 
@@ -129,7 +129,7 @@ export default function CartPage() {
                       />
 
                       <div className="shrink-0 text-right">
-                        <p className="whitespace-nowrap text-base font-bold text-red-600 tabular-nums dark:text-red-400">
+                        <p className="whitespace-nowrap text-base font-medium text-foreground tabular-nums">
                           {formatVnd(item.line_total)}
                         </p>
                       </div>
@@ -179,9 +179,9 @@ export default function CartPage() {
                       để được miễn phí vận chuyển.
                     </p>
                   )}
-                <div className="flex justify-between border-t border-border pt-3 text-base font-bold text-foreground">
+                <div className="flex justify-between border-t border-border pt-3 text-base font-medium text-foreground">
                   <span>Tổng cộng</span>
-                  <span className="text-xl text-red-600 tabular-nums dark:text-red-400">
+                  <span className="text-xl text-foreground tabular-nums">
                     {formatVnd(total)}
                   </span>
                 </div>
@@ -192,7 +192,7 @@ export default function CartPage() {
                   Vui lòng xóa sản phẩm lỗi để tiếp tục
                 </Button>
               ) : (
-                <Button
+                <Button nativeButton={false}
                   className="mt-6 h-11 w-full bg-blue-600 font-semibold text-white hover:bg-blue-700"
                   render={<Link href={checkoutHref} />}
                 >

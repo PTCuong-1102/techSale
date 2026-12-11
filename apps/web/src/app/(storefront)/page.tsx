@@ -57,7 +57,7 @@ export default async function HomePage() {
               phụ kiện chính hãng với thông số kỹ thuật chuẩn xác và giao hàng toàn quốc.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button
+              <Button nativeButton={false}
                 size="lg"
                 className="bg-blue-600 px-5 text-white hover:bg-blue-700"
                 render={<Link href="/danh-muc/laptop" />}
@@ -65,7 +65,7 @@ export default async function HomePage() {
                 <span>Khám phá Laptop</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </Button>
-              <Button
+              <Button nativeButton={false}
                 variant="outline"
                 size="lg"
                 className="border-border"
@@ -82,13 +82,13 @@ export default async function HomePage() {
               <p className="text-muted-foreground">Hàng chính hãng VN/A</p>
             </div>
             <div>
-              <p className="font-semibold text-foreground tabular-nums">0đ Ship</p>
+              <p className="font-semibold text-foreground tabular-nums">Miễn phí ship</p>
               <p className="text-muted-foreground">
                 Đơn từ {formatVnd(SITE_CONFIG.freeShippingThreshold)}
               </p>
             </div>
             <div>
-              <p className="font-semibold text-foreground tabular-nums">COD & QR</p>
+              <p className="font-semibold text-foreground tabular-nums">COD hoặc QR</p>
               <p className="text-muted-foreground">Thanh toán linh hoạt</p>
             </div>
           </div>
@@ -118,7 +118,7 @@ export default async function HomePage() {
                 <h2 className="mt-1 line-clamp-2 text-sm font-semibold text-foreground">
                   {item.name}
                 </h2>
-                <p className="mt-2 text-base font-semibold text-red-600 tabular-nums dark:text-red-400">
+                <p className="mt-2 text-base font-semibold text-foreground tabular-nums">
                   {formatVnd(item.min_sale_price)}
                 </p>
               </div>
@@ -139,7 +139,7 @@ export default async function HomePage() {
             <Link
               key={cat.id}
               href={`/danh-muc/${cat.slug}`}
-              className="group flex items-center gap-3.5 rounded-xl border border-border bg-card p-4 transition-colors duration-150 ease-out hover:border-foreground/25 hover:bg-muted/60"
+              className="group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors duration-150 ease-out hover:border-foreground/25 hover:bg-muted/60"
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60">
                 {QUICK_CATEGORY_ICONS[cat.slug] ?? (

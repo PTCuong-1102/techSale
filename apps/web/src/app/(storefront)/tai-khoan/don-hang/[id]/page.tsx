@@ -115,7 +115,7 @@ export default function CustomerOrderDetailPage() {
         <CardHeader className="border-b border-border">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <CardTitle className="font-mono text-lg font-bold text-foreground">
+              <CardTitle className="font-mono text-lg font-medium text-foreground">
                 Đơn hàng #{order.order_code}
               </CardTitle>
               <p className="mt-0.5 text-xs text-muted-foreground">
@@ -161,7 +161,7 @@ export default function CustomerOrderDetailPage() {
                     }`}
                   >
                     <span
-                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-medium ${
                         done
                           ? "bg-blue-600 text-white"
                           : "bg-secondary text-muted-foreground"
@@ -224,9 +224,9 @@ export default function CustomerOrderDetailPage() {
                       : formatVnd(order.shipping_fee)}
                   </span>
                 </div>
-                <div className="flex justify-between border-t border-border pt-1.5 font-bold text-foreground">
+                <div className="flex justify-between border-t border-border pt-1.5 font-medium text-foreground">
                   <span>Tổng cộng:</span>
-                  <span className="text-base text-red-600 tabular-nums dark:text-red-400">
+                  <span className="text-base text-foreground tabular-nums">
                     {formatVnd(order.total_amount)}
                   </span>
                 </div>

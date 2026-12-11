@@ -55,7 +55,7 @@ export default function CustomerOrdersPage() {
   return (
     <Card className="border-border bg-card">
       <CardHeader>
-        <CardTitle className="text-xl font-bold text-foreground">
+        <CardTitle className="text-xl font-medium text-foreground">
           Đơn hàng của tôi
         </CardTitle>
       </CardHeader>
@@ -98,7 +98,7 @@ export default function CustomerOrdersPage() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
                   <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="font-mono font-bold text-foreground">
+                    <span className="font-mono font-medium text-foreground">
                       {order.order_code}
                     </span>
                     <span className="text-xs text-muted-foreground">
@@ -139,11 +139,11 @@ export default function CustomerOrdersPage() {
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
                   <div className="text-sm">
                     <span className="text-muted-foreground">Tổng tiền: </span>
-                    <span className="text-base font-bold text-red-600 tabular-nums dark:text-red-400">
+                    <span className="text-base font-medium text-foreground tabular-nums">
                       {formatVnd(order.total_amount)}
                     </span>
                   </div>
-                  <Button
+                  <Button nativeButton={false}
                     variant="outline"
                     size="sm"
                     render={<Link href={`/tai-khoan/don-hang/${order.id}`} />}

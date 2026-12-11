@@ -69,7 +69,7 @@ function MockGatewayInner() {
           <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
             <QrCode className="h-6 w-6" strokeWidth={1.5} />
           </div>
-          <CardTitle className="text-lg font-bold text-foreground">
+          <CardTitle className="text-lg font-medium text-foreground">
             Cổng Thanh toán VietQR Mô phỏng
           </CardTitle>
           <CardDescription>
@@ -86,7 +86,7 @@ function MockGatewayInner() {
             </div>
             <div className="mt-2 flex justify-between">
               <span className="text-muted-foreground">Số tiền thanh toán:</span>
-              <span className="text-lg font-bold text-red-600 tabular-nums dark:text-red-400">
+              <span className="text-lg font-medium text-foreground tabular-nums">
                 {statusQuery.data
                   ? formatVnd(statusQuery.data.total_amount)
                   : "Đang tải..."}

@@ -4,7 +4,7 @@ import Image from "next/image";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, ChevronDown, ChevronUp, Loader2, ShoppingCart, Zap } from "lucide-react";
 import type { ApiSchemas } from "@/lib/api-client";
 import { useAuth } from "@/hooks/use-auth";
@@ -38,6 +38,16 @@ const SAFE_PROTOCOLS = new Set(["http:", "https:", "mailto:"]);
  * bypassed with entity-encoded schemes such as `jav&#x61;script:`, so we parse
  * the markup, drop everything outside the allow-list and re-check every URL.
  */
+function initialDescriptionHtml(html: string): string {
+  return html
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function sanitizeProductHtml(html: string): string {
   if (!html) return "";
   if (typeof window === "undefined" || typeof DOMParser === "undefined") {
@@ -116,6 +126,16 @@ export function PdpClient({ product }: { product: ProductDetail }) {
     }
   );
   const [descExpanded, setDescExpanded] = useState(false);
+  const descRef = useRef<HTMLDivElement>(null);
+  const descriptionHtml =
+    product.description ||
+    `<p>${(product.short_description || "Đang cập nhật mô tả chi tiết.").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`;
+
+  useEffect(() => {
+    if (descRef.current) {
+      descRef.current.innerHTML = sanitizeProductHtml(descriptionHtml);
+    }
+  }, [descriptionHtml]);
 
   const selectedVariant = useMemo(
     () =>
@@ -453,14 +473,12 @@ export function PdpClient({ product }: { product: ProductDetail }) {
           </h2>
           <div className="rounded-xl border border-border bg-card p-6">
             <div
+              ref={descRef}
               className={`prose prose-slate dark:prose-invert max-w-none text-sm leading-relaxed text-foreground/85 ${
                 !descExpanded ? "max-h-96 overflow-hidden" : ""
               }`}
               dangerouslySetInnerHTML={{
-                __html: sanitizeProductHtml(
-                  product.description ||
-                    `<p>${(product.short_description || "Đang cập nhật mô tả chi tiết.").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`
-                ),
+                __html: initialDescriptionHtml(descriptionHtml),
               }}
             />
             {product.description && product.description.length > 260 && (
@@ -503,7 +521,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
         <div className="fixed right-0 bottom-0 left-0 z-30 flex items-center justify-between gap-3 border-t border-border bg-card px-4 py-3 shadow-sm md:hidden">
           <div>
             <p className="text-xs text-muted-foreground">Giá bán</p>
-            <p className="text-base font-semibold text-red-600 tabular-nums dark:text-red-400">
+            <p className="text-base font-semibold text-foreground tabular-nums">
               {formatVnd(selectedVariant.sale_price)}
             </p>
           </div>

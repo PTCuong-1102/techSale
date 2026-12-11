@@ -72,7 +72,7 @@ function PaymentResultInner() {
                   {orderCode}
                 </span>{" "}
                 đã được xác nhận thanh toán{" "}
-                <span className="font-semibold text-red-600 tabular-nums dark:text-red-400">
+                <span className="font-semibold text-foreground tabular-nums">
                   {statusData ? formatVnd(statusData.total_amount) : ""}
                 </span>
                 .
@@ -81,7 +81,7 @@ function PaymentResultInner() {
           ) : paymentStatus === "FAILED" ? (
             <>
               <XCircle className="mx-auto h-14 w-14 text-rose-600 dark:text-rose-400" />
-              <h1 className="mt-4 text-2xl font-bold text-foreground">
+              <h1 className="mt-4 text-2xl font-medium text-foreground">
                 Thanh toán chưa hoàn tất
               </h1>
               <p className="mt-2 text-sm text-muted-foreground">
@@ -92,7 +92,7 @@ function PaymentResultInner() {
           ) : timedOut ? (
             <>
               <Clock className="mx-auto h-14 w-14 text-amber-600 dark:text-amber-400" />
-              <h1 className="mt-4 text-2xl font-bold text-foreground">
+              <h1 className="mt-4 text-2xl font-medium text-foreground">
                 Đơn hàng đang chờ xác nhận thanh toán
               </h1>
               <p className="mt-2 text-sm text-muted-foreground">
@@ -104,7 +104,7 @@ function PaymentResultInner() {
           ) : (
             <>
               <Loader2 className="mx-auto h-12 w-12 animate-spin text-blue-600 dark:text-blue-400" />
-              <h1 className="mt-4 text-xl font-bold text-foreground">
+              <h1 className="mt-4 text-xl font-medium text-foreground">
                 Đang xác nhận giao dịch thanh toán...
               </h1>
               <p className="mt-2 text-sm text-muted-foreground">
@@ -116,17 +116,17 @@ function PaymentResultInner() {
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {statusData?.order_id && (
-              <Button
+              <Button nativeButton={false}
                 className="bg-blue-600 hover:bg-blue-700"
                 render={<Link href={`/tai-khoan/don-hang/${statusData.order_id}`} />}
               >
                 Xem chi tiết đơn hàng
               </Button>
             )}
-            <Button variant="outline" render={<Link href="/tai-khoan/don-hang" />}>
+            <Button nativeButton={false} variant="outline" render={<Link href="/tai-khoan/don-hang" />}>
               Lịch sử đơn hàng
             </Button>
-            <Button variant="ghost" render={<Link href="/" />}>
+            <Button nativeButton={false} variant="ghost" render={<Link href="/" />}>
               Tiếp tục mua sắm
             </Button>
           </div>

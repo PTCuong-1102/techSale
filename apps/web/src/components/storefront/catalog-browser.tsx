@@ -304,7 +304,7 @@ export function CatalogBrowser({
       </nav>
 
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+        <h1 className="text-2xl font-medium tracking-tight text-foreground md:text-3xl">
           {title}
         </h1>
         <span className="text-sm text-muted-foreground tabular-nums">

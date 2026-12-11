@@ -27,7 +27,7 @@ export function EmptyState({
       <h3 className="text-base font-semibold text-foreground">{title}</h3>
       <p className="mt-1 max-w-md text-sm text-muted-foreground">{description}</p>
       {ctaLabel && ctaHref && (
-        <Button className="mt-5" render={<Link href={ctaHref} />}>
+        <Button nativeButton={false} className="mt-5" render={<Link href={ctaHref} />}>
           {ctaLabel}
         </Button>
       )}
