@@ -274,7 +274,7 @@ fly secrets set -a techsale-api \
 - GitHub repo **Secret**: `FLY_API_TOKEN` (tạo bằng `fly tokens create deploy`). Nếu chưa có, workflow deploy sẽ in warning và bỏ qua — CI vẫn chạy bình thường.
 - GitHub repo **Variables** (tuỳ chọn): `FLY_APP` (mặc định `techsale-api`), `FLY_HEALTH_URL` (mặc định `https://$FLY_APP.fly.dev/health`).
 - GHCR image đang **public** theo visibility của repo, nên Fly pull không cần token riêng. Nếu chuyển repo/package sang private, phải cấp cho Fly credential `read:packages` của GitHub.
-- Nên bật branch protection cho `main`, bắt buộc 2 check `api-quality` và `web-quality` trước khi merge.
+- Nên bật branch protection cho `main`, bắt buộc 2 check `API — clippy & tests` và `Web — lint, types & build` trước khi merge.
 
 ---
 
