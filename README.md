@@ -239,44 +239,30 @@ pnpm build
 
 ### Gợi ý Triển khai Production
 1. **PostgreSQL:** Khởi tạo trên **Neon** hoặc **Supabase**; migration trong `apps/api/migrations/` sẽ tự động chạy khi server khởi động.
-2. **Backend:** Build Docker image từ [`apps/api/Dockerfile`](apps/api/Dockerfile) (multi-stage `cargo-chef` + `debian:bookworm-slim`) và deploy lên **Fly.io** hoặc **Railway**.
+2. **Backend:** Build Docker image từ [`apps/api/Dockerfile`](apps/api/Dockerfile) (multi-stage `cargo-chef` + `debian:bookworm-slim`); CI tự push image lên GHCR, việc deploy tuỳ vào nền tảng bạn chọn.
 3. **Frontend:** Deploy `apps/web` lên **Vercel**, cấu hình `API_INTERNAL_URL` trỏ tới domain API Backend để Next.js Rewrites & Proxy hoạt động đồng nhất origin.
 
-### Pipeline CI/CD (GitHub Actions → GHCR → Fly.io / Vercel)
+### Pipeline CI (GitHub Actions → GHCR)
 
-Repo dùng GitHub Actions làm engine CI/CD, artifacts Docker được đẩy lên **GHCR** rồi Fly.io deploy từ image đó.
+Repo dùng GitHub Actions để kiểm tra chất lượng và đóng gói API thành Docker image; **không tự động deploy**.
 
 **CI** — `.github/workflows/ci.yml` (mọi PR + push `main`):
 - `api-quality`: Postgres 16 service + DB riêng `techsale_test`, `cargo clippy --all-targets -- -D warnings`, `cargo test -- --test-threads=1` (bắt buộc chạy tuần tự vì test dùng chung DB và `TRUNCATE`).
 - `web-quality`: pnpm 12.26.0 + Node 22, `pnpm install --frozen-lockfile`, `pnpm lint`, `tsc --noEmit`, `pnpm build`.
 - `api-image` (chỉ trên `main`, sau 2 job trên): build từ `apps/api/Dockerfile` với context `apps/api`, cache GHA, push `ghcr.io/ptcuong-1102/techsale/api:sha-<7 ký tự>`, `:main`, `:latest`.
 
-**CD** — `.github/workflows/deploy-api.yml`: chạy sau CI `main` thành công (hoặc `workflow_dispatch`), dùng `flyctl deploy --app $FLY_APP --image <image>:sha-<sha>` rồi smoke `GET /health` (tối đa 20 lần, mỗi lần cách 5s). Rollback bằng cách Deploy lại image tag của commit trước.
+Image public tại `ghcr.io/ptcuong-1102/techsale/api`. Kéo/chạy thủ công:
 
-**Vercel:** import repo, auto preview trên PR và prod trên `main`; set env `API_INTERNAL_URL=https://<fly-app>.fly.dev` **trước khi build** (giá trị được bake vào `next.config.ts`, `proxy.ts`, `server-api.ts`) cùng các biến `NEXT_PUBLIC_*`.
-
-**Thiết lập lần đầu (làm tay, chỉ 1 lần):**
 ```bash
-# 1. Fly.io: tạo app (region nên gần Neon DB) và secrets
-fly apps create techsale-api   # hoặc: flyctl apps create techsale-api
-fly secrets set -a techsale-api \
-  DATABASE_URL='postgres://<neon-user>:<neon-pass>@<neon-host>/neondb?sslmode=require' \
-  JWT_SECRET='<ngẫu nhiên >= 32 ký tự>' \
-  APP_ENV=production COOKIE_SECURE=true TRUST_PROXY=true \
-  WEB_PUBLIC_URL='https://<domain-vercel>' \
-  API_PUBLIC_URL='https://techsale-api.fly.dev' \
-  CORS_ORIGIN='https://<domain-vercel>' \
-  PAYMENT_PROVIDER=payos PAYOS_CLIENT_ID='...' PAYOS_API_KEY='...' PAYOS_CHECKSUM_KEY='...' \
-  R2_ACCOUNT_ID='...' R2_ACCESS_KEY='...' R2_SECRET_KEY='...' R2_BUCKET='...' R2_PUBLIC_URL='...' \
-  RESEND_API_KEY='...' RESEND_FROM='techSale <no-reply@techsale.vn>'
+docker pull ghcr.io/ptcuong-1102/techsale/api:latest
+docker run --env-file apps/api/.env -p 8080:8080 ghcr.io/ptcuong-1102/techsale/api:latest
 ```
 
-- GitHub repo **Secret**: `FLY_API_TOKEN` (tạo bằng `fly tokens create deploy`). Nếu chưa có, workflow deploy sẽ in warning và bỏ qua — CI vẫn chạy bình thường.
-- GitHub repo **Variables** (tuỳ chọn): `FLY_APP` (mặc định `techsale-api`), `FLY_HEALTH_URL` (mặc định `https://$FLY_APP.fly.dev/health`).
-- GHCR image đang **public** theo visibility của repo, nên Fly pull không cần token riêng. Nếu chuyển repo/package sang private, phải cấp cho Fly credential `read:packages` của GitHub.
-- Nên bật branch protection cho `main`, bắt buộc 2 check `API — clippy & tests` và `Web — lint, types & build` trước khi merge.
+Quy ước tag: `sha-<7>` (immutable, dùng để rollback), `main`, `latest`. API chạy với user non-root, thư mục upload `/app/uploads`, có `HEALTHCHECK /health`.
 
----
+Branch protection `main`: bắt buộc 2 check `API — clippy & tests` và `Web — lint, types & build` trước khi merge.
+
+------
 
 ## 9. Tài liệu Đặc tả Dự án
 
