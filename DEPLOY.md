@@ -7,8 +7,8 @@ Mọi bước chạy từ máy local bằng CLI. Cần 1 lần đăng nhập tư
 - [x] Supabase project `techsale` (ref `vregwhxwqcefojhwetrp`, ap-southeast-1) — ACTIVE_HEALTHY
 - [x] Schema đã áp lên Supabase (12 tables, có pg_trgm) + seed: 20 products, 16 categories, 2 users
 - [x] Vercel project `tech-sale` đã link; env Production: NEXT_PUBLIC_SITE_URL/SITE_NAME/SUPPORT_*
-- [ ] Railway: **trial hết hạn** — cần chọn plan ở https://railway.com/account/billing
-- [ ] R2: cần Enable R2 trong Cloudflare dashboard (thêm payment method, free tier 10GB)
+- [x] Railway: **đã bỏ** (trial hết hạn, không miễn phí) → thay bằng **Render Free** (đang chờ đăng nhập CLI)
+- [x] Cloudflare R2: **đã bỏ** (chưa enable được) → thay bằng **Supabase Storage** bucket public `uploads` (S3-compatible qua `STORAGE_ENDPOINT`)
 - [ ] Vercel `API_INTERNAL_URL`: điền sau khi có domain Railway, rồi `vercel --prod`
 - [ ] PayOS keys: điền vào `~/.config/techsale/production.env` để bật APP_ENV=production
 

@@ -32,6 +32,8 @@ pub struct Config {
     pub r2_secret_key: Option<String>,
     pub r2_bucket: Option<String>,
     pub r2_public_url: Option<String>,
+    pub storage_endpoint: Option<String>,
+    pub storage_region: String,
     pub resend_api_key: Option<String>,
     pub resend_from: String,
     pub uploads_dir: String,
@@ -84,6 +86,9 @@ impl Config {
             r2_secret_key: non_empty("R2_SECRET_KEY"),
             r2_bucket: non_empty("R2_BUCKET"),
             r2_public_url: non_empty("R2_PUBLIC_URL"),
+            storage_endpoint: non_empty("STORAGE_ENDPOINT"),
+            storage_region: std::env::var("STORAGE_REGION")
+                .unwrap_or_else(|_| "auto".into()),
             resend_api_key: non_empty("RESEND_API_KEY"),
             resend_from: std::env::var("RESEND_FROM")
                 .unwrap_or_else(|_| "techSale <no-reply@techsale.vn>".into()),
@@ -162,25 +167,29 @@ impl AppState {
         };
 
         let storage: Arc<dyn StorageProvider> = if let (
-            Some(account_id),
             Some(access_key),
             Some(secret_key),
             Some(bucket),
             Some(public_url),
         ) = (
-            config.r2_account_id.clone(),
             config.r2_access_key.clone(),
             config.r2_secret_key.clone(),
             config.r2_bucket.clone(),
             config.r2_public_url.clone(),
         ) {
-            Arc::new(R2StorageProvider::new(
-                account_id,
-                access_key,
-                secret_key,
-                bucket,
-                public_url,
-            ))
+            if config.r2_account_id.is_some() || config.storage_endpoint.is_some() {
+                Arc::new(R2StorageProvider::new(
+                    config.r2_account_id.clone(),
+                    config.storage_endpoint.clone(),
+                    config.storage_region.clone(),
+                    access_key,
+                    secret_key,
+                    bucket,
+                    public_url,
+                ))
+            } else {
+                Arc::new(LocalStorageProvider::new(config.uploads_dir.clone()))
+            }
         } else {
             Arc::new(LocalStorageProvider::new(config.uploads_dir.clone()))
         };

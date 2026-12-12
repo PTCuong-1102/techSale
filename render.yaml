@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: techsale-api
+    runtime: docker
+    plan: free
+    dockerContext: ./apps/api
+    dockerfilePath: ./apps/api/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: staging
+      - key: COOKIE_SECURE
+        value: true
+      - key: TRUST_PROXY
+        value: true
+      - key: DB_MAX_CONNECTIONS
+        value: "10"
+      - key: PAYMENT_PROVIDER
+        value: mock
+      - key: WEB_PUBLIC_URL
+        value: https://tech-sale-psi.vercel.app
+      - key: CORS_ORIGIN
+        value: https://tech-sale-psi.vercel.app
+      - key: API_PUBLIC_URL
+        value: https://techsale-api.onrender.com
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: STORAGE_ENDPOINT
+        sync: false
+      - key: STORAGE_REGION
+        sync: false
+      - key: R2_ACCESS_KEY
+        sync: false
+      - key: R2_SECRET_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+      - key: R2_PUBLIC_URL
+        sync: false

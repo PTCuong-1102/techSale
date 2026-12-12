@@ -54,7 +54,9 @@ impl StorageProvider for LocalStorageProvider {
 
 #[derive(Debug, Clone)]
 pub struct R2StorageProvider {
-    pub account_id: String,
+    pub account_id: Option<String>,
+    pub endpoint: Option<String>,
+    pub region: String,
     pub access_key: String,
     pub secret_key: String,
     pub bucket: String,
@@ -63,7 +65,9 @@ pub struct R2StorageProvider {
 
 impl R2StorageProvider {
     pub fn new(
-        account_id: String,
+        account_id: Option<String>,
+        endpoint: Option<String>,
+        region: String,
         access_key: String,
         secret_key: String,
         bucket: String,
@@ -71,6 +75,8 @@ impl R2StorageProvider {
     ) -> Self {
         Self {
             account_id,
+            endpoint,
+            region,
             access_key,
             secret_key,
             bucket,
@@ -90,13 +96,17 @@ impl StorageProvider for R2StorageProvider {
         key: &str,
         _content_type: &str,
     ) -> Result<PresignResult, AppError> {
-        let endpoint = Url::parse(&format!(
-            "https://{}.r2.cloudflarestorage.com",
-            self.account_id
-        ))
-        .map_err(|e| AppError::Internal(format!("Invalid R2 endpoint: {e}")))?;
+        let endpoint_str = match &self.endpoint {
+            Some(ep) => ep.trim_end_matches('/').to_string(),
+            None => format!(
+                "https://{}.r2.cloudflarestorage.com",
+                self.account_id.as_deref().unwrap_or_default()
+            ),
+        };
+        let endpoint = Url::parse(&endpoint_str)
+            .map_err(|e| AppError::Internal(format!("Invalid S3 endpoint: {e}")))?;
 
-        let bucket = Bucket::new(endpoint, UrlStyle::Path, self.bucket.clone(), "auto")
+        let bucket = Bucket::new(endpoint, UrlStyle::Path, self.bucket.clone(), self.region.clone())
             .map_err(|e| AppError::Internal(format!("Invalid R2 bucket config: {e}")))?;
         let credentials = Credentials::new(self.access_key.clone(), self.secret_key.clone());
 
