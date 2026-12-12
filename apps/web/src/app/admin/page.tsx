@@ -172,7 +172,7 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {/* KPI 1: Revenue */}
         <Card className="border border-border bg-card ring-0">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+          <CardHeader className="flex flex-wrap items-center justify-between gap-2 space-y-0 pb-2">
             <CardTitle className="text-xs font-medium text-muted-foreground">
               Tổng doanh thu
             </CardTitle>

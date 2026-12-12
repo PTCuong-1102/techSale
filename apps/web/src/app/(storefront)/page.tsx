@@ -16,6 +16,7 @@ import { formatVnd } from "@/lib/format";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/shared/product-card";
+import { HeroCanvas } from "@/components/storefront/hero-canvas";
 
 export const dynamic = "force-dynamic";
 
@@ -48,11 +49,12 @@ export default async function HomePage() {
       {/* 1. Hero Section (2/3 Banner + 1/3 2 Spotlight Cards) */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8 lg:col-span-2">
-          <div className="max-w-xl">
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+          <HeroCanvas />
+          <div className="relative max-w-xl">
+            <h1 className="text-3xl font-medium tracking-tight text-balance text-foreground md:text-4xl">
               Chuẩn hiệu năng, minh bạch từng cấu hình SKU
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-pretty text-muted-foreground md:text-base">
               Khám phá MacBook M3/M4, Laptop AI Core Ultra, iPhone 16 Pro Max và
               phụ kiện chính hãng với thông số kỹ thuật chuẩn xác và giao hàng toàn quốc.
             </p>
@@ -76,7 +78,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-5 text-xs sm:text-sm">
+          <div className="relative mt-8 grid grid-cols-3 gap-4 border-t border-border pt-5 text-xs sm:text-sm">
             <div>
               <p className="font-semibold text-foreground tabular-nums">100%</p>
               <p className="text-muted-foreground">Hàng chính hãng VN/A</p>
