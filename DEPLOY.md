@@ -9,7 +9,12 @@ Mọi bước chạy từ máy local bằng CLI. Cần 1 lần đăng nhập tư
 - [x] Vercel project `tech-sale` đã link; env Production: NEXT_PUBLIC_SITE_URL/SITE_NAME/SUPPORT_*
 - [x] Railway: **đã bỏ** (trial hết hạn, không miễn phí) → thay bằng **Render Free** `techsale-api.onrender.com` — **live**, `/health` OK
 - [x] Cloudflare R2: **đã bỏ** (chưa enable được) → thay bằng **Supabase Storage** bucket public `uploads` (S3-compatible qua `STORAGE_ENDPOINT`)
-- [x] Vercel `API_INTERNAL_URL=https://techsale-api.onrender.com` (Production) — web deploy qua Git integration
+- [x] Vercel production **Ready** (alias https://tech-sale-psi.vercel.app) — smoke test passed:
+  homepage 200, /api/v1 qua rewrite 200, đăng nhập admin 200, cookie HttpOnly/Secure/SameSite=Lax
+- [ ] Supabase Storage S3 keys (Dashboard > Storage > Access Keys) -> set STORAGE_ENDPOINT/R2_* trên Render
+- [ ] PayOS keys -> APP_ENV=production (hiện staging + mock payment)
+- [ ] Đổi mật khẩu admin mặc định `Admin@123`
+- [ ] (Tùy chọn) Custom domain cho web + API prefix-free Render (`techsale-api.onrender.com`)
 - [ ] PayOS keys: điền vào `~/.config/techsale/production.env` để bật APP_ENV=production
 
 ## 0. Công cụ
