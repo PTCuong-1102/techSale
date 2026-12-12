@@ -14,6 +14,7 @@ use tokio::sync::Mutex;
 #[derive(Clone, Debug)]
 pub struct Config {
     pub database_url: String,
+    pub db_max_connections: u32,
     pub host: String,
     pub port: u16,
     pub jwt_secret: String,
@@ -47,6 +48,11 @@ impl Config {
                 .filter(|v| !v.is_empty())
         };
         Self {
+            db_max_connections: std::env::var("DB_MAX_CONNECTIONS")
+                .ok()
+                .and_then(|v| v.trim().parse::<u32>().ok())
+                .filter(|&n| n > 0)
+                .unwrap_or(20),
             database_url: std::env::var("DATABASE_URL")
                 .unwrap_or_else(|_| "postgres://techsale:techsale@localhost:5432/techsale".into()),
             host: std::env::var("HOST").unwrap_or_else(|_| "0.0.0.0".into()),

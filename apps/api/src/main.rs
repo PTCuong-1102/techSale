@@ -19,8 +19,9 @@ async fn main() {
         .init();
 
     let config = Config::from_env();
+    let db_max_connections = config.db_max_connections;
     let pool = PgPoolOptions::new()
-        .max_connections(20)
+        .max_connections(db_max_connections)
         .connect(&config.database_url)
         .await
         .expect("Failed to connect to PostgreSQL");
