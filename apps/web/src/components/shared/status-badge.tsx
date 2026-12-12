@@ -1,18 +1,18 @@
 import { cn } from "@/lib/utils";
 
 const ORDER_STATUS_MAP: Record<string, { label: string; dot: string }> = {
-  PENDING: { label: "Chờ xác nhận", dot: "bg-amber-500" },
-  CONFIRMED: { label: "Đã xác nhận", dot: "bg-sky-500" },
-  SHIPPING: { label: "Đang giao", dot: "bg-sky-500" },
-  DELIVERED: { label: "Hoàn thành", dot: "bg-emerald-500" },
-  CANCELLED: { label: "Đã hủy", dot: "bg-rose-500" },
+  PENDING: { label: "Chờ xác nhận", dot: "bg-cobalt/200" },
+  CONFIRMED: { label: "Đã xác nhận", dot: "bg-teal" },
+  SHIPPING: { label: "Đang giao", dot: "bg-teal" },
+  DELIVERED: { label: "Hoàn thành", dot: "bg-teal/200" },
+  CANCELLED: { label: "Đã hủy", dot: "bg-coral/100" },
   RETURNED: { label: "Hoàn hàng", dot: "bg-muted-foreground" },
 };
 
 const PAYMENT_STATUS_MAP: Record<string, { label: string; dot: string }> = {
-  UNPAID: { label: "Chưa thanh toán", dot: "bg-amber-500" },
-  PAID: { label: "Đã thanh toán", dot: "bg-emerald-500" },
-  FAILED: { label: "Thanh toán lỗi", dot: "bg-rose-500" },
+  UNPAID: { label: "Chưa thanh toán", dot: "bg-cobalt/200" },
+  PAID: { label: "Đã thanh toán", dot: "bg-teal/200" },
+  FAILED: { label: "Thanh toán lỗi", dot: "bg-coral/100" },
   REFUNDED: { label: "Đã hoàn tiền", dot: "bg-muted-foreground" },
 };
 
@@ -45,19 +45,19 @@ export function PaymentStatusBadge({ status }: { status: string }) {
 
 export function StockBadge({ stock }: { stock: number }) {
   if (stock <= 0) {
-    return <StatusLabel label="Tạm hết hàng" dot="bg-rose-500" />;
+    return <StatusLabel label="Tạm hết hàng" dot="bg-coral/100" />;
   }
   if (stock <= 5) {
     return (
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-xs font-medium text-foreground/80 tabular-nums">
-        <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden />
+        <span className="h-1.5 w-1.5 rounded-full bg-cobalt/200" aria-hidden />
         Sắp hết ({stock})
       </span>
     );
   }
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-xs font-medium text-foreground/80 tabular-nums">
-      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
+      <span className="h-1.5 w-1.5 rounded-full bg-teal/200" aria-hidden />
       Còn hàng ({stock})
     </span>
   );

@@ -15,11 +15,11 @@ export default function AuthLayout({
         href="/"
         className="mb-6 flex items-center gap-2 text-2xl font-medium tracking-tight text-foreground"
       >
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-base font-medium text-white">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-ink text-base font-medium text-white">
           tS
         </span>
         <span>
-          tech<span className="text-blue-600 dark:text-blue-400">Sale</span>
+          tech<span className="text-ink dark:text-white-100">Sale</span>
         </span>
       </Link>
       <div className="w-full max-w-md">{children}</div>

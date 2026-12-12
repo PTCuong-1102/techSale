@@ -153,7 +153,7 @@ export function StorefrontHeader({
                       <Link
                         href={`/danh-muc/${cat.slug}`}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="block font-semibold text-foreground hover:text-blue-600 dark:hover:text-blue-400"
+                        className="block font-semibold text-foreground hover:text-ink dark:hover:text-cobalt"
                       >
                         {cat.name}
                       </Link>
@@ -164,7 +164,7 @@ export function StorefrontHeader({
                               key={sub.id}
                               href={`/danh-muc/${sub.slug}`}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-foreground/80 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400"
+                              className="rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-foreground/80 hover:border-teal hover:text-ink dark:hover:text-cobalt"
                             >
                               {sub.name}
                             </Link>
@@ -181,11 +181,11 @@ export function StorefrontHeader({
               href="/"
               className="flex items-center gap-2 text-lg font-semibold tracking-tight text-foreground"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-semibold text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-sm font-semibold text-white">
                 tS
               </span>
               <span>
-                tech<span className="text-blue-600 dark:text-blue-400">Sale</span>
+                tech<span className="text-ink dark:text-white-100">Sale</span>
               </span>
             </Link>
 
@@ -282,7 +282,7 @@ export function StorefrontHeader({
                           alt={item.name}
                           width={40}
                           height={40}
-                          className="h-10 w-10 rounded-md border border-border bg-muted/50 object-contain p-1 dark:bg-slate-900/70"
+                          className="h-10 w-10 rounded-md border border-border bg-muted/50 object-contain p-1 dark:bg-night-raised/70"
                         />
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-medium text-foreground">
@@ -307,7 +307,7 @@ export function StorefrontHeader({
                       `/tim-kiem?q=${encodeURIComponent(searchText.trim())}`
                     );
                   }}
-                  className="block w-full border-t border-border bg-muted/50 px-4 py-2.5 text-center text-xs font-semibold text-blue-600 hover:bg-accent dark:text-blue-400"
+                  className="block w-full border-t border-border bg-muted/50 px-4 py-2.5 text-center text-xs font-semibold text-ink hover:bg-accent dark:text-white-100"
                 >
                   Xem tất cả kết quả cho &ldquo;{searchText.trim()}&rdquo;
                 </button>
@@ -355,7 +355,7 @@ export function StorefrontHeader({
                     />
                   }
                 >
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white">
                     {initials}
                   </span>
                   <span className="hidden max-w-28 truncate text-sm font-medium text-foreground/85 sm:inline">
@@ -394,7 +394,7 @@ export function StorefrontHeader({
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
                         render={<Link href="/admin" />}
-                        className="font-semibold text-blue-600 dark:text-blue-400"
+                        className="font-semibold text-ink dark:text-white-100"
                       >
                         <LayoutDashboard className="h-4 w-4" strokeWidth={1.5} />
                         <span>Vào trang Quản trị</span>

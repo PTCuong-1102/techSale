@@ -169,21 +169,21 @@ export default function CheckoutPage() {
             href="/"
             className="flex items-center gap-2 text-lg font-medium text-foreground"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-medium text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-sm font-medium text-white">
               tS
             </span>
             <span>
-              tech<span className="text-blue-600 dark:text-blue-400">Sale</span>
+              tech<span className="text-ink dark:text-white-100">Sale</span>
             </span>
           </Link>
           <div className="flex items-center gap-4">
-            <span className="hidden items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 sm:inline-flex">
+            <span className="hidden items-center gap-1.5 text-xs font-medium text-ink dark:text-white-80 sm:inline-flex">
               <Lock className="h-3.5 w-3.5" />
               <span>Thanh toán an toàn</span>
             </span>
             <Link
               href="/gio-hang"
-              className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400"
+              className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-ink dark:hover:text-cobalt"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Quay lại giỏ hàng</span>
@@ -208,7 +208,7 @@ export default function CheckoutPage() {
               Giỏ hàng của bạn đang trống
             </p>
             <Button nativeButton={false}
-              className="mt-4 bg-blue-600 text-white hover:bg-blue-700"
+              className="mt-4 bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
               render={<Link href="/" />}
             >
               Tiếp tục mua sắm
@@ -286,7 +286,7 @@ export default function CheckoutPage() {
                         key={addr.id}
                         className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
                           effectiveAddressId === addr.id
-                            ? "border-2 border-blue-600 bg-blue-50/40 dark:border-blue-500 dark:bg-blue-950/35"
+                            ? "border-2 border-ink bg-canvas/60 dark:border-night-line dark:bg-night-raised/40"
                             : "border-border hover:border-foreground/30"
                         }`}
                       >
@@ -298,7 +298,7 @@ export default function CheckoutPage() {
                             </span>
                             <span className="text-muted-foreground">• {addr.phone}</span>
                             {addr.is_default && (
-                              <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+                              <span className="rounded-full bg-canvas px-2 py-0.5 text-xs font-medium text-ink dark:bg-night-raised/40 dark:text-white-100">
                                 Mặc định
                               </span>
                             )}
@@ -330,7 +330,7 @@ export default function CheckoutPage() {
                           {...register("recipient_name")}
                         />
                         {addrErrors.recipient_name && (
-                          <p className="mt-1 text-xs text-rose-600">
+                          <p className="mt-1 text-xs text-coral">
                             {addrErrors.recipient_name.message}
                           </p>
                         )}
@@ -343,7 +343,7 @@ export default function CheckoutPage() {
                           {...register("phone")}
                         />
                         {addrErrors.phone && (
-                          <p className="mt-1 text-xs text-rose-600">
+                          <p className="mt-1 text-xs text-coral">
                             {addrErrors.phone.message}
                           </p>
                         )}
@@ -358,7 +358,7 @@ export default function CheckoutPage() {
                           {...register("province")}
                         />
                         {addrErrors.province && (
-                          <p className="mt-1 text-xs text-rose-600">
+                          <p className="mt-1 text-xs text-coral">
                             {addrErrors.province.message}
                           </p>
                         )}
@@ -371,7 +371,7 @@ export default function CheckoutPage() {
                           {...register("district")}
                         />
                         {addrErrors.district && (
-                          <p className="mt-1 text-xs text-rose-600">
+                          <p className="mt-1 text-xs text-coral">
                             {addrErrors.district.message}
                           </p>
                         )}
@@ -384,7 +384,7 @@ export default function CheckoutPage() {
                           {...register("ward")}
                         />
                         {addrErrors.ward && (
-                          <p className="mt-1 text-xs text-rose-600">
+                          <p className="mt-1 text-xs text-coral">
                             {addrErrors.ward.message}
                           </p>
                         )}
@@ -398,7 +398,7 @@ export default function CheckoutPage() {
                         {...register("street_address")}
                       />
                       {addrErrors.street_address && (
-                        <p className="mt-1 text-xs text-rose-600">
+                        <p className="mt-1 text-xs text-coral">
                           {addrErrors.street_address.message}
                         </p>
                       )}
@@ -407,7 +407,7 @@ export default function CheckoutPage() {
                       type="submit"
                       size="sm"
                       disabled={savingAddr}
-                      className="bg-blue-600 text-white hover:bg-blue-700"
+                      className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
                     >
                       {savingAddr ? "Đang lưu..." : "Lưu và chọn địa chỉ này"}
                     </Button>
@@ -448,13 +448,13 @@ export default function CheckoutPage() {
                   <label
                     className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
                       paymentMethod === "COD"
-                        ? "border-2 border-blue-600 bg-blue-50/40 dark:border-blue-500 dark:bg-blue-950/35"
+                        ? "border-2 border-ink bg-canvas/60 dark:border-night-line dark:bg-night-raised/40"
                         : "border-border hover:border-foreground/30"
                     }`}
                   >
                     <RadioGroupItem value="COD" className="mt-1" />
                     <Banknote
-                      className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-ink dark:text-white-80"
                       strokeWidth={1.5}
                     />
                     <div>
@@ -470,13 +470,13 @@ export default function CheckoutPage() {
                   <label
                     className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
                       paymentMethod === "ONLINE"
-                        ? "border-2 border-blue-600 bg-blue-50/40 dark:border-blue-500 dark:bg-blue-950/35"
+                        ? "border-2 border-ink bg-canvas/60 dark:border-night-line dark:bg-night-raised/40"
                         : "border-border hover:border-foreground/30"
                     }`}
                   >
                     <RadioGroupItem value="ONLINE" className="mt-1" />
                     <QrCode
-                      className="mt-0.5 h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-ink dark:text-white-100"
                       strokeWidth={1.5}
                     />
                     <div>
@@ -511,7 +511,7 @@ export default function CheckoutPage() {
                         alt={item.product_name}
                         width={48}
                         height={48}
-                        className="h-12 w-12 shrink-0 rounded-lg border border-border bg-muted/50 object-contain p-1 dark:bg-slate-900/70"
+                        className="h-12 w-12 shrink-0 rounded-lg border border-border bg-muted/50 object-contain p-1 dark:bg-night-raised/70"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium text-foreground">
@@ -560,7 +560,7 @@ export default function CheckoutPage() {
                     cart.has_unavailable_items
                   }
                   onClick={() => placeOrderMutation.mutate()}
-                  className="mt-6 h-11 w-full bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700"
+                  className="mt-6 h-11 w-full bg-cobalt text-sm font-medium text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90"
                 >
                   {placeOrderMutation.isPending ? (
                     <>

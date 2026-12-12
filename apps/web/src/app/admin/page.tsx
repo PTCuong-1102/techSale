@@ -23,14 +23,8 @@ import {
 import { SITE_CONFIG } from "@/lib/site-config";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
 import {
   Table,
   TableBody,
@@ -47,16 +41,7 @@ import {
 type SummaryRange = "today" | "7d" | "30d";
 type ChartRange = "7d" | "30d";
 
-const SUMMARY_RANGE_LABELS: Record<SummaryRange, string> = {
-  today: "Hôm nay",
-  "7d": "7 ngày qua",
-  "30d": "30 ngày qua",
-};
 
-const CHART_RANGE_LABELS: Record<ChartRange, string> = {
-  "7d": "7 ngày qua",
-  "30d": "30 ngày qua",
-};
 
 function formatAxisVnd(value: number): string {
   if (value === 0) return "0";
@@ -93,10 +78,10 @@ function RevenueTooltip({
   const point = payload[0].payload;
   return (
     <div className="rounded-lg border border-border bg-popover px-3 py-2 text-xs shadow-sm">
-      <p className="font-semibold text-foreground">
+      <p className="font-medium text-foreground">
         {formatDateShort(point.date)}
       </p>
-      <p className="mt-1 font-semibold text-blue-600 tabular-nums dark:text-blue-400">
+      <p className="mt-1 font-medium text-ink tabular-nums dark:text-white-100">
         Doanh thu: {formatVnd(point.revenue)}
       </p>
       <p className="text-muted-foreground tabular-nums">
@@ -174,7 +159,7 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+        <h1 className="text-2xl font-medium tracking-tight text-foreground">
           Tổng quan hệ thống
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -191,38 +176,26 @@ export default function AdminDashboardPage() {
             <CardTitle className="text-xs font-medium text-muted-foreground">
               Tổng doanh thu
             </CardTitle>
-            <Select
+            <SegmentedControl
+              label="Khoảng thời gian doanh thu"
               value={summaryRange}
-              onValueChange={(val) => {
-                if (val === "today" || val === "7d" || val === "30d") {
-                  setSummaryRange(val);
-                  if (val === "30d") setChartRange("30d");
-                  if (val === "7d") setChartRange("7d");
-                }
+              onValueChange={(value) => {
+                const next = value as SummaryRange;
+                setSummaryRange(next);
+                if (next === "7d" || next === "30d") setChartRange(next);
               }}
-            >
-              <SelectTrigger
-                size="sm"
-                className="h-7 border-border bg-muted/50 text-xs font-medium text-foreground/80"
-              >
-                <SelectValue>
-                  {(v: string | null) =>
-                    SUMMARY_RANGE_LABELS[(v as SummaryRange) || "30d"]
-                  }
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent align="end">
-                <SelectItem value="today">Hôm nay</SelectItem>
-                <SelectItem value="7d">7 ngày qua</SelectItem>
-                <SelectItem value="30d">30 ngày qua</SelectItem>
-              </SelectContent>
-            </Select>
+              options={[
+                { value: "today", label: "Hôm nay" },
+                { value: "7d", label: "7 ngày" },
+                { value: "30d", label: "30 ngày" },
+              ]}
+            />
           </CardHeader>
           <CardContent>
             {summaryQuery.isLoading ? (
               <Skeleton className="h-8 w-40" />
             ) : (
-              <p className="text-2xl font-semibold text-foreground tabular-nums">
+              <p className="text-2xl font-medium text-foreground tabular-nums">
                 {formatVnd(summary?.total_revenue ?? 0)}
               </p>
             )}
@@ -244,7 +217,7 @@ export default function AdminDashboardPage() {
               {summaryQuery.isLoading ? (
                 <Skeleton className="h-8 w-20" />
               ) : (
-                <p className="text-2xl font-semibold text-foreground tabular-nums">
+                <p className="text-2xl font-medium text-foreground tabular-nums">
                   {summary?.pending_orders_count ?? 0}
                 </p>
               )}
@@ -268,7 +241,7 @@ export default function AdminDashboardPage() {
               {summaryQuery.isLoading ? (
                 <Skeleton className="h-8 w-20" />
               ) : (
-                <p className="text-2xl font-semibold text-foreground tabular-nums">
+                <p className="text-2xl font-medium text-foreground tabular-nums">
                   {summary?.active_products_count ?? 0}
                 </p>
               )}
@@ -287,7 +260,7 @@ export default function AdminDashboardPage() {
             </CardTitle>
             {(summary?.low_stock_variants_count ?? 0) > 0 && (
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                <span className="h-1.5 w-1.5 rounded-full bg-rose-500" aria-hidden />
+                <span className="h-1.5 w-1.5 rounded-full bg-coral/100" aria-hidden />
                 Cần nhập kho
               </span>
             )}
@@ -296,7 +269,7 @@ export default function AdminDashboardPage() {
             {summaryQuery.isLoading ? (
               <Skeleton className="h-8 w-20" />
             ) : (
-              <p className="text-2xl font-semibold text-foreground tabular-nums">
+              <p className="text-2xl font-medium text-foreground tabular-nums">
                 {summary?.low_stock_variants_count ?? 0}
               </p>
             )}
@@ -313,34 +286,22 @@ export default function AdminDashboardPage() {
         <Card className="border border-border bg-card ring-0 lg:col-span-7">
           <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border pb-4">
             <div>
-              <CardTitle className="text-base font-semibold text-foreground">
+              <CardTitle className="text-base font-medium text-foreground">
                 Biểu đồ doanh thu theo ngày
               </CardTitle>
               <p className="mt-0.5 text-xs text-muted-foreground">
                 Thống kê doanh thu các đơn đã thanh toán / hoàn thành
               </p>
             </div>
-            <Select
+            <SegmentedControl
+              label="Khoảng thời gian biểu đồ"
               value={chartRange}
-              onValueChange={(val) => {
-                if (val === "7d" || val === "30d") setChartRange(val);
-              }}
-            >
-              <SelectTrigger
-                size="sm"
-                className="h-8 border-border bg-muted/50 text-xs font-medium text-foreground/80"
-              >
-                <SelectValue>
-                  {(v: string | null) =>
-                    CHART_RANGE_LABELS[(v as ChartRange) || "7d"]
-                  }
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent align="end">
-                <SelectItem value="7d">7 ngày qua</SelectItem>
-                <SelectItem value="30d">30 ngày qua</SelectItem>
-              </SelectContent>
-            </Select>
+              onValueChange={(value) => setChartRange(value as ChartRange)}
+              options={[
+                { value: "7d", label: "7 ngày" },
+                { value: "30d", label: "30 ngày" },
+              ]}
+            />
           </CardHeader>
           <CardContent className="pt-4">
             {chartQuery.isLoading || !chartMounted ? (
@@ -415,7 +376,7 @@ export default function AdminDashboardPage() {
         <Card className="border border-border bg-card ring-0 lg:col-span-5">
           <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border pb-4">
             <div>
-              <CardTitle className="text-base font-semibold text-foreground">
+              <CardTitle className="text-base font-medium text-foreground">
                 Cảnh báo tồn kho thấp
               </CardTitle>
               <p className="mt-0.5 text-xs text-muted-foreground">
@@ -436,7 +397,7 @@ export default function AdminDashboardPage() {
             ) : lowStock.length === 0 ? (
               <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
                 <PackageCheck
-                  className="mb-2 h-10 w-10 text-emerald-500 dark:text-emerald-400"
+                  className="mb-2 h-10 w-10 text-teal dark:text-white-80"
                   strokeWidth={1.5}
                 />
                 <p className="text-sm font-medium text-foreground">
@@ -486,8 +447,8 @@ export default function AdminDashboardPage() {
                           <span
                             className={
                               item.stock_quantity <= 0
-                                ? "inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 tabular-nums dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300"
-                                : "inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700 tabular-nums dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-300"
+                                ? "inline-flex items-center rounded-full border border-coral/30 bg-coral/10 px-2 py-0.5 text-xs font-medium text-coral tabular-nums dark:border-coral/40 dark:bg-coral/20 dark:text-coral"
+                                : "inline-flex items-center rounded-full border border-cobalt/40 bg-cobalt/20 px-2 py-0.5 text-xs font-medium text-ink tabular-nums dark:border-night-line dark:bg-night-raised dark:text-white-100"
                             }
                           >
                             {item.stock_quantity}
@@ -501,7 +462,7 @@ export default function AdminDashboardPage() {
                             render={
                               <Link href={`/admin/san-pham/${item.product_id}`} />
                             }
-                            className="border-border text-blue-600 hover:bg-accent hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                            className="border-border text-ink hover:bg-accent hover:text-ink dark:text-white-100 dark:hover:text-cobalt"
                           >
                             Nhập kho nhanh
                           </Button>
@@ -520,8 +481,8 @@ export default function AdminDashboardPage() {
       <Card className="border border-border bg-card ring-0">
         <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border pb-4">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="h-5 w-5 text-blue-600 dark:text-blue-400" strokeWidth={1.5} />
-            <CardTitle className="text-base font-semibold text-foreground">
+            <ShoppingBag className="h-5 w-5 text-ink dark:text-white-100" strokeWidth={1.5} />
+            <CardTitle className="text-base font-medium text-foreground">
               5 đơn hàng mới nhất
             </CardTitle>
           </div>
@@ -530,7 +491,7 @@ export default function AdminDashboardPage() {
             size="sm"
             nativeButton={false}
             render={<Link href="/admin/don-hang" />}
-            className="text-blue-600 hover:bg-accent hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+            className="text-ink hover:bg-accent hover:text-ink dark:text-white-100 dark:hover:text-cobalt"
           >
             <span>Xem tất cả</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
@@ -577,7 +538,7 @@ export default function AdminDashboardPage() {
               <TableBody>
                 {recentOrders.map((order) => (
                   <TableRow key={order.id}>
-                    <TableCell className="px-4 py-3 font-mono text-xs font-semibold text-foreground">
+                    <TableCell className="px-4 py-3 font-mono text-xs font-medium text-foreground">
                       {order.order_code}
                     </TableCell>
                     <TableCell className="px-4 py-3">
@@ -602,7 +563,7 @@ export default function AdminDashboardPage() {
                     <TableCell className="px-4 py-3">
                       <OrderStatusBadge status={order.order_status} />
                     </TableCell>
-                    <TableCell className="px-4 py-3 text-right font-semibold text-foreground tabular-nums">
+                    <TableCell className="px-4 py-3 text-right font-medium text-foreground tabular-nums">
                       {formatVnd(order.total_amount)}
                     </TableCell>
                     <TableCell className="px-4 py-3 text-right">

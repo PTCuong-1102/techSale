@@ -56,7 +56,7 @@ export default function AccountLayout({
             <button
               type="button"
               onClick={handleLogout}
-              className="flex shrink-0 items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium text-rose-600 transition-colors hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40 lg:mt-2 lg:border-t lg:border-border lg:pt-3"
+              className="flex shrink-0 items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium text-coral transition-colors hover:bg-coral/10 dark:text-coral dark:hover:bg-coral/20 lg:mt-2 lg:border-t lg:border-border lg:pt-3"
             >
               <LogOut className="h-4 w-4" strokeWidth={1.5} />
               <span>Đăng xuất</span>

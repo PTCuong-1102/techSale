@@ -23,16 +23,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { EmptyState } from "@/components/shared/empty-state";
+import { SortableDataTable } from "@/components/arc/sortable-data-table/sortable-data-table";
+import { EmptyState as ArcEmptyState } from "@/components/arc/empty-state/empty-state";
+import { Skeleton as ArcSkeleton } from "@/components/arc/skeleton/skeleton";
 import {
   OrderStatusBadge,
   PaymentStatusBadge,
@@ -43,6 +37,7 @@ type PaymentStatus = ApiSchemas["PaymentStatus"];
 
 type StatusTab = "ALL" | OrderStatus;
 type PaymentFilter = "ALL" | PaymentStatus;
+type Order = ApiSchemas["AdminOrderListItemDto"];
 
 const ORDER_TABS: Array<{ value: StatusTab; label: string }> = [
   { value: "ALL", label: "Tất cả" },
@@ -209,110 +204,130 @@ function AdminOrdersContent() {
 
       {/* Orders Table */}
       {ordersQuery.isLoading ? (
-        <div className="space-y-3 rounded-xl border border-border bg-card p-4">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <Skeleton key={i} className="h-12 w-full" />
-          ))}
-        </div>
+        <ArcSkeleton lines={6} label="Đang tải đơn hàng" />
       ) : orders.length === 0 ? (
-        <EmptyState
-          title="Không có đơn hàng nào"
-          description="Không tìm thấy đơn hàng phù hợp với bộ lọc hiện tại."
-          ctaLabel={
-            statusTab !== "ALL" || paymentFilter !== "ALL" || debouncedQ
-              ? "Xem tất cả đơn hàng"
-              : undefined
+        <ArcEmptyState
+          label="Danh sách đơn hàng"
+          icon={<ShoppingBag size={24} />}
+          title="Chưa có đơn hàng nào"
+          description="Các đơn hàng mới sẽ xuất hiện ở đây sau khi khách đặt hàng."
+          action={
+            statusTab !== "ALL" || paymentFilter !== "ALL" || debouncedQ ? (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setSearchInput("");
+                  setDebouncedQ("");
+                  setPaymentFilter("ALL");
+                  handleTabChange("ALL");
+                }}
+              >
+                Xem tất cả đơn hàng
+              </Button>
+            ) : undefined
           }
-          onCtaClick={() => {
-            setSearchInput("");
-            setDebouncedQ("");
-            setPaymentFilter("ALL");
-            handleTabChange("ALL");
-          }}
-          icon={<ShoppingBag className="h-12 w-12" strokeWidth={1.5} />}
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-border bg-card">
-          <Table>
-            <TableHeader className="bg-muted/50">
-              <TableRow className="hover:bg-muted/50">
-                <TableHead className="px-4 text-xs text-muted-foreground">
-                  Mã đơn
-                </TableHead>
-                <TableHead className="px-4 text-xs text-muted-foreground">
-                  Ngày đặt
-                </TableHead>
-                <TableHead className="px-4 text-xs text-muted-foreground">
-                  Khách hàng
-                </TableHead>
-                <TableHead className="px-4 text-xs text-muted-foreground">
-                  Phương thức & Thanh toán
-                </TableHead>
-                <TableHead className="px-4 text-xs text-muted-foreground">
-                  Trạng thái đơn
-                </TableHead>
-                <TableHead className="px-4 text-right text-xs text-muted-foreground">
-                  Tổng tiền
-                </TableHead>
-                <TableHead className="px-4 text-right text-xs text-muted-foreground">
-                  Thao tác
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {orders.map((order) => (
-                <TableRow key={order.id}>
-                  <TableCell className="px-4 py-3 font-mono text-xs font-semibold text-foreground">
-                    <Link
-                      href={`/admin/don-hang/${order.id}`}
-                      className="hover:text-blue-600 hover:underline dark:hover:text-blue-400"
-                    >
-                      {order.order_code}
-                    </Link>
-                  </TableCell>
-                  <TableCell className="px-4 py-3 text-xs text-muted-foreground tabular-nums">
-                    {formatDateTime(order.created_at)}
-                  </TableCell>
-                  <TableCell className="px-4 py-3">
-                    <p className="text-sm font-medium text-foreground">
-                      {order.customer_name}
-                    </p>
-                    <p className="text-xs text-muted-foreground tabular-nums">
-                      {order.customer_phone}
-                    </p>
-                  </TableCell>
-                  <TableCell className="px-4 py-3">
-                    <div className="flex items-center gap-1.5">
-                      <span className="rounded border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-xs font-medium text-foreground/80">
-                        {order.payment_method}
-                      </span>
-                      <PaymentStatusBadge status={order.payment_status} />
-                    </div>
-                  </TableCell>
-                  <TableCell className="px-4 py-3">
-                    <OrderStatusBadge status={order.order_status} />
-                  </TableCell>
-                  <TableCell className="px-4 py-3 text-right font-semibold text-foreground tabular-nums">
-                    {formatVnd(order.total_amount)}
-                  </TableCell>
-                  <TableCell className="px-4 py-3 text-right">
-                    <Button
-                      variant="outline"
-                      size="xs"
-                      nativeButton={false}
-                      render={<Link href={`/admin/don-hang/${order.id}`} />}
-                      className="border-border"
-                    >
-                      <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      <span>Chi tiết</span>
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+        <SortableDataTable<Order>
+          key={`orders-${orders.length}-${orders[0]?.id ?? ""}`}
+          rows={orders}
+          rowKey="id"
+          caption="Danh sách đơn hàng"
+          emptyMessage="Không có đơn hàng để hiển thị"
+          defaultSort={{ key: "created_at", direction: "desc" }}
+          columns={[
+            {
+              key: "order_code",
+              label: "Mã đơn",
+              width: 120,
+              render: (_value, order) => (
+                <Link
+                  href={`/admin/don-hang/${order.id}`}
+                  className="font-mono text-xs text-foreground hover:underline"
+                >
+                  {order.order_code}
+                </Link>
+              ),
+            },
+            {
+              key: "created_at",
+              label: "Ngày đặt",
+              width: 130,
+              render: (value) => (
+                <span className="text-xs text-muted-foreground tabular-nums whitespace-nowrap">
+                  {formatDateTime(String(value))}
+                </span>
+              ),
+            },
+            {
+              key: "customer_name",
+              label: "Khách hàng",
+              width: 150,
+              render: (_value, order) => (
+                <div>
+                  <p className="text-sm font-medium text-foreground">
+                    {order.customer_name}
+                  </p>
+                  <p className="text-xs text-muted-foreground tabular-nums">
+                    {order.customer_phone}
+                  </p>
+                </div>
+              ),
+            },
+            {
+              key: "payment_method",
+              label: "Thanh toán",
+              width: 190,
+              render: (_value, order) => (
+                <div className="flex items-center gap-2 whitespace-nowrap">
+                  <span className="font-mono text-xs text-foreground/80">
+                    {order.payment_method}
+                  </span>
+                  <PaymentStatusBadge status={order.payment_status} />
+                </div>
+              ),
+            },
+            {
+              key: "order_status",
+              label: "Trạng thái",
+              width: 140,
+              render: (value) => (
+                <OrderStatusBadge status={String(value)} />
+              ),
+            },
+            {
+              key: "total_amount",
+              label: "Tổng tiền",
+              numeric: true,
+              width: 140,
+              render: (value) => (
+                <span className="font-medium text-foreground tabular-nums whitespace-nowrap">
+                  {formatVnd(Number(value))}
+                </span>
+              ),
+            },
+            {
+              key: "actions",
+              label: "Thao tác",
+              sortable: false,
+              width: 100,
+              render: (_value, order) => (
+                <Button
+                  variant="outline"
+                  size="xs"
+                  nativeButton={false}
+                  render={<Link href={`/admin/don-hang/${order.id}`} />}
+                >
+                  <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <span>Chi tiết</span>
+                </Button>
+              ),
+            },
+          ]}
+        />
+      )}
 
-          {pagination && pagination.total_pages > 1 && (
+      {pagination && pagination.total_pages > 1 && (
             <div className="flex items-center justify-between border-t border-border bg-muted/40 px-4 py-3 text-xs text-muted-foreground">
               <span className="tabular-nums">
                 Trang {pagination.page} / {pagination.total_pages} (
@@ -344,8 +359,6 @@ function AdminOrdersContent() {
               </div>
             </div>
           )}
-        </div>
-      )}
     </div>
   );
 }

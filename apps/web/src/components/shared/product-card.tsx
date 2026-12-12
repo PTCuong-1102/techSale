@@ -16,16 +16,16 @@ export function ProductCard({ product }: { product: ProductCardItem }) {
   return (
     <Link
       href={`/san-pham/${product.slug}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-[border-color,box-shadow] duration-150 ease-out hover:border-foreground/25 hover:shadow-xs focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-[border-color,box-shadow] duration-150 ease-out hover:border-foreground/25 hover:shadow-xs focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
     >
-      <div className="relative aspect-square w-full overflow-hidden bg-muted/50 p-4 dark:bg-slate-900/70">
+      <div className="relative aspect-square w-full overflow-hidden bg-muted/50 p-4 dark:bg-night-raised/70">
         {discount > 0 && (
-          <span className="absolute top-3 left-3 z-10 rounded-md bg-red-600 px-2 py-0.5 text-xs font-semibold text-white tabular-nums">
+          <span className="absolute top-3 left-3 z-10 rounded-md bg-coral px-2 py-0.5 text-xs font-semibold text-white tabular-nums">
             -{discount}%
           </span>
         )}
         {outOfStock && (
-          <span className="absolute top-3 right-3 z-10 rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/60 dark:text-rose-300">
+          <span className="absolute top-3 right-3 z-10 rounded-full border border-coral/30 bg-coral/10 px-2 py-0.5 text-xs font-medium text-coral dark:border-coral/40 dark:bg-coral/30 dark:text-coral">
             Hết hàng
           </span>
         )}

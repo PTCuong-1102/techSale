@@ -201,7 +201,7 @@ export default function AdminProductsPage() {
         <Button
           nativeButton={false}
           render={<Link href="/admin/san-pham/moi" />}
-          className="bg-blue-600 text-white hover:bg-blue-700"
+          className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
         >
           <Plus className="h-4 w-4" strokeWidth={1.5} />
           <span>Thêm sản phẩm</span>
@@ -390,7 +390,7 @@ export default function AdminProductsPage() {
                   <TableRow key={p.id}>
                     <TableCell className="px-4 py-3 whitespace-normal">
                       <div className="flex items-center gap-3">
-                        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-border bg-muted/50 p-1 dark:bg-slate-900/70">
+                        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-border bg-muted/50 p-1 dark:bg-night-raised/70">
                           <Image
                             src={p.thumbnail_url}
                             alt={p.name}
@@ -402,7 +402,7 @@ export default function AdminProductsPage() {
                         <div className="min-w-0">
                           <Link
                             href={`/admin/san-pham/${p.id}`}
-                            className="line-clamp-1 text-sm font-semibold text-foreground hover:text-blue-600 dark:hover:text-blue-400"
+                            className="line-clamp-1 text-sm font-semibold text-foreground hover:text-ink dark:hover:text-cobalt"
                           >
                             {p.name}
                           </Link>
@@ -433,10 +433,10 @@ export default function AdminProductsPage() {
                       <span
                         className={
                           p.total_stock <= 0
-                            ? "inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 tabular-nums dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300"
+                            ? "inline-flex items-center rounded-full border border-coral/30 bg-coral/10 px-2.5 py-0.5 text-xs font-semibold text-coral tabular-nums dark:border-coral/40 dark:bg-coral/20 dark:text-coral"
                             : p.total_stock <= 5
-                              ? "inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 tabular-nums dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-300"
-                              : "inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 tabular-nums dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
+                              ? "inline-flex items-center rounded-full border border-cobalt/40 bg-cobalt/20 px-2.5 py-0.5 text-xs font-semibold text-ink tabular-nums dark:border-night-line dark:bg-night-raised dark:text-white-100"
+                              : "inline-flex items-center rounded-full border border-teal/40 bg-teal/20 px-2.5 py-0.5 text-xs font-semibold text-ink tabular-nums dark:border-night-line dark:bg-night-raised dark:text-white-80"
                         }
                       >
                         {p.total_stock}

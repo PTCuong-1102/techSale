@@ -59,7 +59,7 @@ export default async function HomePage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Button nativeButton={false}
                 size="lg"
-                className="bg-blue-600 px-5 text-white hover:bg-blue-700"
+                className="bg-cobalt px-5 text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90"
                 render={<Link href="/danh-muc/laptop" />}
               >
                 <span>Khám phá Laptop</span>
@@ -102,7 +102,7 @@ export default async function HomePage() {
               href={`/san-pham/${item.slug}`}
               className="group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-[border-color,box-shadow] duration-150 ease-out hover:border-foreground/25 hover:shadow-xs"
             >
-              <div className="h-24 w-24 shrink-0 rounded-lg bg-muted/50 p-2 dark:bg-slate-900/70">
+              <div className="h-24 w-24 shrink-0 rounded-lg bg-muted/50 p-2 dark:bg-night-raised/70">
                 <Image
                   src={item.thumbnail_url}
                   alt={item.name}
@@ -147,7 +147,7 @@ export default async function HomePage() {
                 )}
               </div>
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 md:text-base">
+                <p className="truncate text-sm font-semibold text-foreground group-hover:text-ink dark:group-hover:text-cobalt md:text-base">
                   {cat.name}
                 </p>
                 <p className="text-xs text-muted-foreground">
@@ -169,7 +169,7 @@ export default async function HomePage() {
           </h2>
           <Link
             href="/tim-kiem?featured=true"
-            className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+            className="inline-flex items-center gap-1 text-sm font-medium text-ink hover:text-ink dark:text-white-100 dark:hover:text-cobalt"
           >
             <span>Xem tất cả</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
@@ -190,7 +190,7 @@ export default async function HomePage() {
           </h2>
           <Link
             href="/tim-kiem"
-            className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+            className="inline-flex items-center gap-1 text-sm font-medium text-ink hover:text-ink dark:text-white-100 dark:hover:text-cobalt"
           >
             <span>Xem tất cả</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />

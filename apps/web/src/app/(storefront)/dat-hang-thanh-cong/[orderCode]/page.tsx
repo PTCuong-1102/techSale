@@ -23,7 +23,7 @@ export default async function OrderSuccessPage({
     <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
       <Card className="w-full max-w-lg border-border bg-card">
         <CardContent className="p-8 text-center">
-          <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600 dark:text-emerald-400" strokeWidth={1.5} />
+          <CheckCircle2 className="mx-auto h-14 w-14 text-ink dark:text-white-80" strokeWidth={1.5} />
           <h1 className="mt-4 text-2xl font-semibold text-foreground">
             Đặt hàng thành công
           </h1>
@@ -56,7 +56,7 @@ export default async function OrderSuccessPage({
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {order?.order_id && (
               <Button nativeButton={false}
-                className="bg-blue-600 text-white hover:bg-blue-700"
+                className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
                 render={<Link href={`/tai-khoan/don-hang/${order.order_id}`} />}
               >
                 Xem chi tiết đơn hàng

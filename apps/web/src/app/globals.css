@@ -39,6 +39,32 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  /* Instrument Cool: a technology palette. Deep navy ink, cobalt action, cyan signal. */
+  --color-canvas: #f2f7fd;
+  --color-ink: #0a0e15;
+  --color-cobalt: #2563eb;
+  --color-cyan: #22d3ee;
+  --color-teal: #14b8a6;
+  --color-coral: #ff6b5a;
+  /* Dark mode: shades of gray */
+  --color-black-100: #0a0e15;
+  --color-black-90: #212631;
+  --color-black-80: #373f4e;
+  --color-black-70: #4e576a;
+  --color-black-60: #667085;
+  --color-white-100: #ffffff;
+  --color-white-90: #f0f1f5;
+  --color-white-80: #e0e4eb;
+  --color-white-70: #d1d6e0;
+  --color-white-60: #bfc6d4;
+  /* Dark mode: Color Hunt palette */
+  --color-electric: #2f2fe4;
+  --color-deepblue: #162e93;
+  --color-navy: #1a1953;
+  --color-void: #080616;
+  --color-night: #0e0e1c;
+  --color-night-raised: #14142a;
+  --color-night-line: #1e1e3c;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -48,75 +74,111 @@
 
 :root {
   color-scheme: light;
-  --background: #f8fafc;
+  --background: #f2f7fd;
   --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #0f172a;
   --popover: #ffffff;
   --popover-foreground: #0f172a;
   --primary: #2563eb;
-  --primary-foreground: #f8fafc;
-  --secondary: #f1f5f9;
+  --primary-foreground: #ffffff;
+  --secondary: #e8f1fb;
   --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
+  --muted: #e8f1fb;
   --muted-foreground: #475569;
-  --accent: #eff6ff;
-  --accent-foreground: #2563eb;
-  --destructive: #dc2626;
-  --destructive-foreground: #f8fafc;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
+  --accent: #2563eb;
+  --accent-foreground: #ffffff;
+  --destructive: #ff5c34;
+  --destructive-foreground: #0b1220;
+  --border: #cbd9e8;
+  --input: #cbd9e8;
   --ring: #2563eb;
   --chart-1: #2563eb;
-  --chart-2: #0284c7;
-  --chart-3: #059669;
-  --chart-4: #d97706;
-  --chart-5: #dc2626;
-  --radius: 0.5rem;
+  --chart-2: #22d3ee;
+  --chart-3: #14b8a6;
+  --chart-4: #f59e0b;
+  --chart-5: #ff6b5a;
+  --radius: 0.75rem;
   --sidebar: #ffffff;
   --sidebar-foreground: #0f172a;
   --sidebar-primary: #2563eb;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eff6ff;
-  --sidebar-accent-foreground: #2563eb;
-  --sidebar-border: #e2e8f0;
+  --sidebar-accent: #e8f1fb;
+  --sidebar-accent-foreground: #1d4ed8;
+  --sidebar-border: #cbd9e8;
   --sidebar-ring: #2563eb;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #0b1120;
-  --foreground: #f1f5f9;
-  --card: #0f172a;
-  --card-foreground: #f1f5f9;
-  --popover: #0f172a;
-  --popover-foreground: #f1f5f9;
-  --primary: #3b82f6;
-  --primary-foreground: #f8fafc;
-  --secondary: #1e293b;
-  --secondary-foreground: #f1f5f9;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #172554;
-  --accent-foreground: #60a5fa;
-  --destructive: #ef4444;
-  --destructive-foreground: #f8fafc;
-  --border: #1e293b;
-  --input: #1e293b;
-  --ring: #3b82f6;
-  --chart-1: #3b82f6;
-  --chart-2: #38bdf8;
-  --chart-3: #10b981;
-  --chart-4: #f59e0b;
-  --chart-5: #f87171;
-  --sidebar: #0f172a;
-  --sidebar-foreground: #f1f5f9;
-  --sidebar-primary: #3b82f6;
+  --background: #080616;
+  --foreground: #ffffff;
+  --card: #0e0e1c;
+  --card-foreground: #ffffff;
+  --popover: #0e0e1c;
+  --popover-foreground: #ffffff;
+  --primary: #2f2fe4;
+  --primary-foreground: #ffffff;
+  --secondary: #14142a;
+  --secondary-foreground: #ffffff;
+  --muted: #14142a;
+  --muted-foreground: #b9b9d8;
+  --accent: #2f2fe4;
+  --accent-foreground: #ffffff;
+  --destructive: #ff6b5a;
+  --destructive-foreground: #080616;
+  --border: #1e1e3c;
+  --input: #1e1e3c;
+  --ring: #2f2fe4;
+  --chart-1: #2f2fe4;
+  --chart-2: #6d6df0;
+  --chart-3: #3a3a72;
+  --chart-4: #1e1e3c;
+  --chart-5: #14142a;
+  --radius: 0.75rem;
+  --sidebar: #080616;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #2f2fe4;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #172554;
-  --sidebar-accent-foreground: #60a5fa;
-  --sidebar-border: #1e293b;
-  --sidebar-ring: #3b82f6;
+  --sidebar-accent: #14142a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1e1e3c;
+  --sidebar-ring: #2f2fe4;
+}
+
+/* Arc semantic tokens follow the same instrument palette. Loaded after foundation.css. */
+:root {
+  --surface: var(--card);
+  --surface-raised: #f8fbff;
+  --surface-muted: #e8f1fb;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-subtle: #e2ecf7;
+  --border-strong: #94a3b8;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-subtle: rgb(37 99 235 / 0.1);
+  --accent-foreground: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  --background: #080616;
+  --surface: #0e0e1c;
+  --surface-raised: #14142a;
+  --surface-muted: #14142a;
+  --foreground: #ffffff;
+  --text-secondary: #d8d8fa;
+  --text-muted: #b9b9d8;
+  --border: #1e1e3c;
+  --border-subtle: #1e1e3c;
+  --border-strong: #2f2fe4;
+  --accent: #2f2fe4;
+  --accent-strong: #5555f0;
+  --accent-subtle: rgb(47 47 228 / 0.12);
+  --accent-foreground: #ffffff;
+  --success: #5eead4;
+  --warning: #fcd34d;
+  --danger: #fda4a0;
 }
 
 @layer base {

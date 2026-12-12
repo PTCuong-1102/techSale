@@ -167,7 +167,7 @@ export default function AdminBrandsPage() {
         </div>
         <Button
           onClick={openCreateDialog}
-          className="bg-blue-600 text-white hover:bg-blue-700"
+          className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
         >
           <Plus className="h-4 w-4" strokeWidth={1.5} />
           <span>Thêm mới</span>
@@ -221,7 +221,7 @@ export default function AdminBrandsPage() {
                           alt={brand.name}
                           width={36}
                           height={36}
-                          className="h-9 w-9 rounded-lg border border-border bg-muted/50 object-contain p-1 dark:bg-slate-900/70"
+                          className="h-9 w-9 rounded-lg border border-border bg-muted/50 object-contain p-1 dark:bg-night-raised/70"
                         />
                       ) : (
                         <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-secondary text-xs font-medium text-secondary-foreground">
@@ -286,7 +286,7 @@ export default function AdminBrandsPage() {
           >
             <div className="space-y-1.5">
               <Label htmlFor="brand-name">
-                Tên thương hiệu <span className="text-red-600 dark:text-red-400">*</span>
+                Tên thương hiệu <span className="text-coral">*</span>
               </Label>
               <Input
                 id="brand-name"
@@ -302,7 +302,7 @@ export default function AdminBrandsPage() {
                 })}
               />
               {form.formState.errors.name && (
-                <p className="text-xs text-red-600 dark:text-red-400">
+                <p className="text-xs text-coral">
                   {form.formState.errors.name.message}
                 </p>
               )}
@@ -310,7 +310,7 @@ export default function AdminBrandsPage() {
 
             <div className="space-y-1.5">
               <Label htmlFor="brand-slug">
-                Đường dẫn (Slug) <span className="text-red-600 dark:text-red-400">*</span>
+                Đường dẫn (Slug) <span className="text-coral">*</span>
               </Label>
               <Input
                 id="brand-slug"
@@ -321,7 +321,7 @@ export default function AdminBrandsPage() {
                 })}
               />
               {form.formState.errors.slug && (
-                <p className="text-xs text-red-600 dark:text-red-400">
+                <p className="text-xs text-coral">
                   {form.formState.errors.slug.message}
                 </p>
               )}
@@ -358,7 +358,7 @@ export default function AdminBrandsPage() {
               <Button
                 type="submit"
                 disabled={saveMutation.isPending}
-                className="bg-blue-600 text-white hover:bg-blue-700"
+                className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
               >
                 {saveMutation.isPending && (
                   <Loader2 className="h-4 w-4 animate-spin" />

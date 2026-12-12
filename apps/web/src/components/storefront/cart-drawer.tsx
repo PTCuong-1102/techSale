@@ -36,7 +36,7 @@ export function CartDrawer({
       <SheetContent side="right" className="flex w-full flex-col p-0 sm:max-w-md">
         <SheetHeader className="border-b border-border px-5 py-4">
           <SheetTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
-            <ShoppingBag className="h-5 w-5 text-blue-600 dark:text-blue-400" strokeWidth={1.5} />
+            <ShoppingBag className="h-5 w-5 text-ink dark:text-white-100" strokeWidth={1.5} />
             <span>Giỏ hàng ({cart.total_items})</span>
           </SheetTitle>
         </SheetHeader>
@@ -51,7 +51,7 @@ export function CartDrawer({
               Hãy chọn laptop, điện thoại hoặc phụ kiện ưng ý để thêm vào giỏ.
             </p>
             <Button
-              className="mt-5 bg-blue-600 text-white hover:bg-blue-700"
+              className="mt-5 bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
               onClick={() => onOpenChange(false)}
               render={<Link href="/danh-muc/laptop" />}
             >
@@ -69,7 +69,7 @@ export function CartDrawer({
                     <Link
                       href={`/san-pham/${item.slug}`}
                       onClick={() => onOpenChange(false)}
-                      className="h-16 w-16 shrink-0 rounded-lg border border-border bg-muted/50 p-1.5 dark:bg-slate-900/70"
+                      className="h-16 w-16 shrink-0 rounded-lg border border-border bg-muted/50 p-1.5 dark:bg-night-raised/70"
                     >
                       <Image
                         src={item.thumbnail_url}
@@ -84,7 +84,7 @@ export function CartDrawer({
                       <Link
                         href={`/san-pham/${item.slug}`}
                         onClick={() => onOpenChange(false)}
-                        className="line-clamp-1 text-sm font-semibold text-foreground hover:text-blue-600 dark:hover:text-blue-400"
+                        className="line-clamp-1 text-sm font-semibold text-foreground hover:text-ink dark:hover:text-cobalt"
                       >
                         {item.product_name}
                       </Link>
@@ -92,7 +92,7 @@ export function CartDrawer({
                         {formatVariantLabel(item.configuration, item.color)}
                       </p>
                       {invalid && (
-                        <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
+                        <p className="mt-1 text-xs font-medium text-coral dark:text-coral">
                           Sản phẩm đã hết hàng / vượt tồn kho ({item.stock_quantity})
                         </p>
                       )}
@@ -119,7 +119,7 @@ export function CartDrawer({
                       size="icon-sm"
                       onClick={() => removeItem(item.variant_id)}
                       aria-label="Xóa sản phẩm"
-                      className="text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400"
+                      className="text-muted-foreground hover:text-coral dark:hover:text-coral"
                     >
                       <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                     </Button>
@@ -146,7 +146,7 @@ export function CartDrawer({
                   Xem giỏ hàng
                 </Button>
                 <Button
-                  className="bg-blue-600 text-white hover:bg-blue-700"
+                  className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
                   disabled={cart.has_unavailable_items}
                   onClick={() => onOpenChange(false)}
                   render={<Link href={checkoutHref} />}

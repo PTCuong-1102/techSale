@@ -164,7 +164,7 @@ export default function AddressesPage() {
         <Button
           size="sm"
           onClick={openCreate}
-          className="bg-blue-600 text-white hover:bg-blue-700"
+          className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
         >
           <Plus className="h-4 w-4" />
           <span>Thêm địa chỉ mới</span>
@@ -195,7 +195,7 @@ export default function AddressesPage() {
                     </span>
                     <span className="text-muted-foreground">• {addr.phone}</span>
                     {addr.is_default && (
-                      <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 dark:border-blue-800/60 dark:bg-blue-950/60 dark:text-blue-300">
+                      <span className="rounded-full border border-teal/40 bg-canvas/60 px-2 py-0.5 text-xs font-medium text-ink dark:border-night-line dark:bg-night-raised/50 dark:text-white-100">
                         Mặc định
                       </span>
                     )}
@@ -229,7 +229,7 @@ export default function AddressesPage() {
                     variant="ghost"
                     size="icon-sm"
                     onClick={() => deleteMutation.mutate(addr.id)}
-                    className="text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400"
+                    className="text-muted-foreground hover:text-coral dark:hover:text-coral"
                     aria-label="Xóa địa chỉ"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -254,7 +254,7 @@ export default function AddressesPage() {
                 <Label className="text-xs">Tên người nhận</Label>
                 <Input className="mt-1" {...register("recipient_name")} />
                 {errors.recipient_name && (
-                  <p className="mt-1 text-xs text-rose-600">
+                  <p className="mt-1 text-xs text-coral">
                     {errors.recipient_name.message}
                   </p>
                 )}
@@ -263,7 +263,7 @@ export default function AddressesPage() {
                 <Label className="text-xs">Số điện thoại</Label>
                 <Input className="mt-1" {...register("phone")} />
                 {errors.phone && (
-                  <p className="mt-1 text-xs text-rose-600">
+                  <p className="mt-1 text-xs text-coral">
                     {errors.phone.message}
                   </p>
                 )}
@@ -275,7 +275,7 @@ export default function AddressesPage() {
                 <Label className="text-xs">Tỉnh / Thành phố</Label>
                 <Input className="mt-1" {...register("province")} />
                 {errors.province && (
-                  <p className="mt-1 text-xs text-rose-600">
+                  <p className="mt-1 text-xs text-coral">
                     {errors.province.message}
                   </p>
                 )}
@@ -284,7 +284,7 @@ export default function AddressesPage() {
                 <Label className="text-xs">Quận / Huyện</Label>
                 <Input className="mt-1" {...register("district")} />
                 {errors.district && (
-                  <p className="mt-1 text-xs text-rose-600">
+                  <p className="mt-1 text-xs text-coral">
                     {errors.district.message}
                   </p>
                 )}
@@ -293,7 +293,7 @@ export default function AddressesPage() {
                 <Label className="text-xs">Phường / Xã</Label>
                 <Input className="mt-1" {...register("ward")} />
                 {errors.ward && (
-                  <p className="mt-1 text-xs text-rose-600">
+                  <p className="mt-1 text-xs text-coral">
                     {errors.ward.message}
                   </p>
                 )}
@@ -304,7 +304,7 @@ export default function AddressesPage() {
               <Label className="text-xs">Số nhà, tên đường</Label>
               <Input className="mt-1" {...register("street_address")} />
               {errors.street_address && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-coral">
                   {errors.street_address.message}
                 </p>
               )}
@@ -329,7 +329,7 @@ export default function AddressesPage() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-blue-600 hover:bg-blue-700"
+                className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90"
               >
                 {isSubmitting ? "Đang lưu..." : "Lưu địa chỉ"}
               </Button>

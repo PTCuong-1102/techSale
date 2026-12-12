@@ -95,7 +95,7 @@ export default function ProfilePage() {
             <Label htmlFor="full_name">Họ và tên</Label>
             <Input id="full_name" {...register("full_name")} />
             {errors.full_name && (
-              <p className="text-xs text-rose-600">
+              <p className="text-xs text-coral">
                 {errors.full_name.message}
               </p>
             )}
@@ -109,14 +109,14 @@ export default function ProfilePage() {
               {...register("phone")}
             />
             {errors.phone && (
-              <p className="text-xs text-rose-600">{errors.phone.message}</p>
+              <p className="text-xs text-coral">{errors.phone.message}</p>
             )}
           </div>
 
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="bg-blue-600 hover:bg-blue-700"
+            className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90"
           >
             {isSubmitting ? (
               <>

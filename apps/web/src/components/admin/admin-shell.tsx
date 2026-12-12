@@ -152,7 +152,7 @@ function SidebarContent({
           onClick={onNavigate}
           className="flex items-center gap-2.5 focus-visible:outline-none"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-semibold text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-sm font-semibold text-white">
             tS
           </div>
           <div className="flex flex-col leading-none">
@@ -195,7 +195,7 @@ function SidebarContent({
               </span>
               {item.badgeKey === "pending_orders" && pendingOrdersCount > 0 && (
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-muted-foreground tabular-nums">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden />
+                  <span className="h-1.5 w-1.5 rounded-full bg-cobalt/200" aria-hidden />
                   {pendingOrdersCount > 99 ? "99+" : pendingOrdersCount}
                 </span>
               )}

@@ -64,17 +64,17 @@ const TX_STATUS_BADGE: Record<string, { label: string; className: string }> = {
   PENDING: {
     label: "Đang chờ",
     className:
-      "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-300",
+      "border-cobalt/40 bg-cobalt/20 text-ink dark:border-night-line dark:bg-night-raised dark:text-white-100",
   },
   SUCCESS: {
     label: "Thành công",
     className:
-      "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300",
+      "border-teal/40 bg-teal/20 text-ink dark:border-night-line dark:bg-night-raised dark:text-white-80",
   },
   FAILED: {
     label: "Thất bại",
     className:
-      "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300",
+      "border-coral/30 bg-coral/10 text-coral dark:border-coral/40 dark:bg-coral/20 dark:text-coral",
   },
 };
 
@@ -247,7 +247,7 @@ export default function AdminOrderDetailPage() {
           {/* Order Items Card */}
           <Card className="border border-border bg-card ring-0">
             <CardHeader className="flex flex-row items-center gap-2 border-b border-border pb-4">
-              <Package className="h-5 w-5 text-blue-600 dark:text-blue-400" strokeWidth={1.5} />
+              <Package className="h-5 w-5 text-ink dark:text-white-100" strokeWidth={1.5} />
               <CardTitle className="text-base font-semibold text-foreground">
                 Sản phẩm trong đơn ({order.items.length})
               </CardTitle>
@@ -335,7 +335,7 @@ export default function AdminOrderDetailPage() {
           <Card className="border border-border bg-card ring-0">
             <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border pb-4">
               <div className="flex items-center gap-2">
-                <Code2 className="h-5 w-5 text-blue-600 dark:text-blue-400" strokeWidth={1.5} />
+                <Code2 className="h-5 w-5 text-ink dark:text-white-100" strokeWidth={1.5} />
                 <CardTitle className="text-base font-semibold text-foreground">
                   Lịch sử Giao dịch & Webhook ({order.transactions.length})
                 </CardTitle>
@@ -386,7 +386,7 @@ export default function AdminOrderDetailPage() {
                                 {tx.provider}
                               </span>
                               {tx.needs_review && (
-                                <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300">
+                                <span className="inline-flex items-center gap-1 rounded-full border border-coral/30 bg-coral/10 px-2 py-0.5 text-xs font-semibold text-coral dark:border-coral/40 dark:bg-coral/20 dark:text-coral">
                                   <AlertTriangle className="h-3 w-3" />
                                   needs_review
                                 </span>
@@ -448,7 +448,7 @@ export default function AdminOrderDetailPage() {
               </div>
 
               {order.cancel_reason && (
-                <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
+                <div className="rounded-lg border border-coral/30 bg-coral/10 px-3.5 py-2.5 text-xs text-coral dark:border-coral/40 dark:bg-coral/20 dark:text-coral">
                   <p className="font-semibold">Lý do hủy / hoàn hàng:</p>
                   <p className="mt-1">{order.cancel_reason}</p>
                 </div>
@@ -457,7 +457,7 @@ export default function AdminOrderDetailPage() {
               {order.order_status === "PENDING" && (
                 <div className="space-y-2.5">
                   <Button
-                    className="w-full bg-blue-600 text-white hover:bg-blue-700"
+                    className="w-full bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
                     disabled={updateStatusMutation.isPending}
                     onClick={handleConfirmPending}
                   >
@@ -484,7 +484,7 @@ export default function AdminOrderDetailPage() {
               {order.order_status === "CONFIRMED" && (
                 <div className="space-y-2.5">
                   <Button
-                    className="w-full bg-blue-600 text-white hover:bg-blue-700"
+                    className="w-full bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
                     disabled={updateStatusMutation.isPending}
                     onClick={() =>
                       updateStatusMutation.mutate({ status: "SHIPPING" })
@@ -513,7 +513,7 @@ export default function AdminOrderDetailPage() {
               {order.order_status === "SHIPPING" && (
                 <div className="space-y-3">
                   <Button
-                    className="w-full bg-emerald-600 text-white hover:bg-emerald-700"
+                    className="w-full bg-teal text-white hover:bg-teal"
                     disabled={updateStatusMutation.isPending}
                     onClick={() =>
                       updateStatusMutation.mutate({ status: "DELIVERED" })
@@ -528,7 +528,7 @@ export default function AdminOrderDetailPage() {
                   </Button>
 
                   {order.payment_method === "COD" && (
-                    <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-200">
+                    <p className="rounded-lg border border-teal/40 bg-teal/20 px-3 py-2 text-xs text-teal dark:border-night-line dark:bg-night-raised dark:text-white-80">
                       Lưu ý: Hệ thống sẽ tự động đánh dấu{" "}
                       <strong>Đã thanh toán (PAID)</strong> cho đơn COD khi
                       hoàn thành giao hàng.
@@ -635,7 +635,7 @@ export default function AdminOrderDetailPage() {
                 updateStatusMutation.mutate({ status: "CONFIRMED" })
               }
               disabled={updateStatusMutation.isPending}
-              className="bg-blue-600 text-white hover:bg-blue-700"
+              className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
             >
               {updateStatusMutation.isPending && (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -669,7 +669,7 @@ export default function AdminOrderDetailPage() {
 
           <div className="space-y-2">
             <Label htmlFor="order-cancel-reason">
-              Lý do <span className="text-red-600 dark:text-red-400">*</span>
+              Lý do <span className="text-coral">*</span>
             </Label>
             <Textarea
               id="order-cancel-reason"
@@ -730,7 +730,7 @@ export default function AdminOrderDetailPage() {
             </DialogDescription>
           </DialogHeader>
 
-          <pre className="max-h-[60vh] overflow-auto rounded-lg border border-border bg-slate-950 p-4 font-mono text-xs leading-relaxed text-slate-100">
+          <pre className="max-h-[60vh] overflow-auto rounded-lg border border-border bg-ink p-4 font-mono text-xs leading-relaxed text-canvas">
             {webhookTx?.raw_webhook_payload != null
               ? JSON.stringify(webhookTx.raw_webhook_payload, null, 2)
               : "Chưa có dữ liệu raw_webhook_payload cho giao dịch này."}

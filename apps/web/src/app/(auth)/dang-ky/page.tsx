@@ -113,7 +113,7 @@ function RegisterFormInner() {
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {serverError && (
-            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300">
+            <div className="rounded-lg border border-coral/30 bg-coral/10 px-3 py-2 text-sm text-coral dark:border-coral/40 dark:bg-coral/20 dark:text-coral">
               {serverError}
             </div>
           )}
@@ -126,7 +126,7 @@ function RegisterFormInner() {
               {...register("full_name")}
             />
             {errors.full_name && (
-              <p className="text-xs text-rose-600">
+              <p className="text-xs text-coral">
                 {errors.full_name.message}
               </p>
             )}
@@ -141,7 +141,7 @@ function RegisterFormInner() {
               {...register("email")}
             />
             {errors.email && (
-              <p className="text-xs text-rose-600">{errors.email.message}</p>
+              <p className="text-xs text-coral">{errors.email.message}</p>
             )}
           </div>
 
@@ -168,7 +168,7 @@ function RegisterFormInner() {
               </button>
             </div>
             {errors.password && (
-              <p className="text-xs text-rose-600">{errors.password.message}</p>
+              <p className="text-xs text-coral">{errors.password.message}</p>
             )}
           </div>
 
@@ -181,7 +181,7 @@ function RegisterFormInner() {
               {...register("confirm_password")}
             />
             {errors.confirm_password && (
-              <p className="text-xs text-rose-600">
+              <p className="text-xs text-coral">
                 {errors.confirm_password.message}
               </p>
             )}
@@ -190,7 +190,7 @@ function RegisterFormInner() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="h-10 w-full bg-blue-600 font-semibold text-white hover:bg-blue-700"
+            className="h-10 w-full bg-cobalt font-medium text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90"
           >
             {isSubmitting ? (
               <>
@@ -211,7 +211,7 @@ function RegisterFormInner() {
                 ? `/dang-nhap?callbackUrl=${encodeURIComponent(callbackUrl)}`
                 : "/dang-nhap"
             }
-            className="font-semibold text-blue-600 hover:underline dark:text-blue-400"
+            className="font-semibold text-ink hover:underline dark:text-white-100"
           >
             Đăng nhập
           </Link>

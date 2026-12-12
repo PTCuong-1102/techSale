@@ -234,7 +234,7 @@ export function CatalogBrowser({
                 }
                 className={`rounded-lg border px-3 py-1.5 text-left text-xs font-medium transition-colors ${
                   isSelected
-                    ? "border-blue-600 bg-blue-50 font-semibold text-blue-700 dark:border-blue-500 dark:bg-blue-950/50 dark:text-blue-300"
+                    ? "border-ink bg-canvas/60 font-semibold text-ink dark:border-night-line dark:bg-night-raised/40 dark:text-white-100"
                     : "border-border bg-card text-foreground/80 hover:border-foreground/30"
                 }`}
               >
@@ -293,7 +293,7 @@ export function CatalogBrowser({
           <span key={bc.label} className="inline-flex items-center gap-1.5">
             {i > 0 && <span>/</span>}
             {bc.href ? (
-              <Link href={bc.href} className="hover:text-blue-600 dark:hover:text-blue-400">
+              <Link href={bc.href} className="hover:text-ink dark:hover:text-cobalt">
                 {bc.label}
               </Link>
             ) : (
@@ -349,7 +349,7 @@ export function CatalogBrowser({
                     key={slug}
                     type="button"
                     onClick={() => toggleBrand(slug)}
-                    className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-blue-100 dark:border-blue-800/60 dark:bg-blue-950/50 dark:text-blue-300 dark:hover:bg-blue-950/70"
+                    className="inline-flex items-center gap-1 rounded-full border border-teal/40 bg-canvas/60 px-2.5 py-1 text-xs font-medium text-ink hover:bg-canvas dark:border-night-line dark:bg-night-raised/40 dark:text-white-100 dark:hover:bg-ink/40"
                   >
                     <span>{label}</span>
                     <X className="h-3 w-3" />
@@ -361,7 +361,7 @@ export function CatalogBrowser({
                 <button
                   type="button"
                   onClick={() => applyPriceRange(null, null)}
-                  className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 tabular-nums hover:bg-blue-100 dark:border-blue-800/60 dark:bg-blue-950/50 dark:text-blue-300 dark:hover:bg-blue-950/70"
+                  className="inline-flex items-center gap-1 rounded-full border border-teal/40 bg-canvas/60 px-2.5 py-1 text-xs font-medium text-ink tabular-nums hover:bg-canvas dark:border-night-line dark:bg-night-raised/40 dark:text-white-100 dark:hover:bg-ink/40"
                 >
                   <span>
                     {filters.min_price ? formatVnd(filters.min_price) : "0 ₫"} –{" "}
@@ -375,7 +375,7 @@ export function CatalogBrowser({
                 <button
                   type="button"
                   onClick={() => setFilters({ in_stock: null, page: 1 })}
-                  className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
+                  className="inline-flex items-center gap-1 rounded-full border border-teal/40 bg-teal/20 px-2.5 py-1 text-xs font-medium text-ink dark:border-night-line dark:bg-night-raised dark:text-white-80"
                 >
                   <span>Còn hàng</span>
                   <X className="h-3 w-3" />

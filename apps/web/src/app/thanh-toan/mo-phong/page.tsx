@@ -66,7 +66,7 @@ function MockGatewayInner() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
       <Card className="w-full max-w-md border-border bg-card">
         <CardHeader className="border-b border-border text-center">
-          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
+          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-canvas/60 text-ink dark:bg-night-raised/50 dark:text-white-100">
             <QrCode className="h-6 w-6" strokeWidth={1.5} />
           </div>
           <CardTitle className="text-lg font-medium text-foreground">
@@ -106,7 +106,7 @@ function MockGatewayInner() {
             <Button
               disabled={Boolean(submitting) || !orderCode}
               onClick={() => handleAction("success")}
-              className="h-10 bg-emerald-600 font-semibold text-white hover:bg-emerald-700"
+              className="h-10 bg-teal font-semibold text-white hover:bg-teal"
             >
               {submitting === "success" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -120,7 +120,7 @@ function MockGatewayInner() {
               variant="outline"
               disabled={Boolean(submitting) || !orderCode}
               onClick={() => handleAction("failed")}
-              className="h-10 border-rose-200 text-rose-700 hover:bg-rose-50 dark:border-rose-800/60 dark:text-rose-300 dark:hover:bg-rose-950/40"
+              className="h-10 border-coral/30 text-coral hover:bg-coral/10 dark:border-coral/40 dark:text-coral dark:hover:bg-coral/20"
             >
               {submitting === "failed" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

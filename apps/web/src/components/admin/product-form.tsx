@@ -631,7 +631,7 @@ export function ProductForm({
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="prod-name">
-                Tên sản phẩm <span className="text-red-600 dark:text-red-400">*</span>
+                Tên sản phẩm <span className="text-coral">*</span>
               </Label>
               <Input
                 id="prod-name"
@@ -647,7 +647,7 @@ export function ProductForm({
                 })}
               />
               {form.formState.errors.name && (
-                <p className="text-xs text-red-600 dark:text-red-400">
+                <p className="text-xs text-coral">
                   {form.formState.errors.name.message}
                 </p>
               )}
@@ -655,7 +655,7 @@ export function ProductForm({
 
             <div className="space-y-1.5">
               <Label htmlFor="prod-slug">
-                Đường dẫn (Slug) <span className="text-red-600 dark:text-red-400">*</span>
+                Đường dẫn (Slug) <span className="text-coral">*</span>
               </Label>
               <Input
                 id="prod-slug"
@@ -666,7 +666,7 @@ export function ProductForm({
                 })}
               />
               {form.formState.errors.slug && (
-                <p className="text-xs text-red-600 dark:text-red-400">
+                <p className="text-xs text-coral">
                   {form.formState.errors.slug.message}
                 </p>
               )}
@@ -676,7 +676,7 @@ export function ProductForm({
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-1.5">
               <Label>
-                Danh mục <span className="text-red-600 dark:text-red-400">*</span>
+                Danh mục <span className="text-coral">*</span>
               </Label>
               <Controller
                 control={form.control}
@@ -708,7 +708,7 @@ export function ProductForm({
                 )}
               />
               {form.formState.errors.category_id && (
-                <p className="text-xs text-red-600 dark:text-red-400">
+                <p className="text-xs text-coral">
                   {form.formState.errors.category_id.message}
                 </p>
               )}
@@ -716,7 +716,7 @@ export function ProductForm({
 
             <div className="space-y-1.5">
               <Label>
-                Thương hiệu <span className="text-red-600 dark:text-red-400">*</span>
+                Thương hiệu <span className="text-coral">*</span>
               </Label>
               <Controller
                 control={form.control}
@@ -748,7 +748,7 @@ export function ProductForm({
                 )}
               />
               {form.formState.errors.brand_id && (
-                <p className="text-xs text-red-600 dark:text-red-400">
+                <p className="text-xs text-coral">
                   {form.formState.errors.brand_id.message}
                 </p>
               )}
@@ -843,12 +843,12 @@ export function ProductForm({
             className={cn(
               "flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors",
               isDragging
-                ? "border-blue-500 bg-blue-50/70 dark:bg-blue-950/40"
+                ? "border-teal bg-canvas/60 dark:bg-night-raised/40"
                 : "border-border bg-muted/40 hover:border-foreground/30"
             )}
           >
             <UploadCloud
-              className="mb-2 h-9 w-9 text-blue-600 dark:text-blue-400"
+              className="mb-2 h-9 w-9 text-ink dark:text-white-100"
               strokeWidth={1.5}
             />
             <p className="text-sm font-semibold text-foreground">
@@ -886,8 +886,8 @@ export function ProductForm({
                   className={cn(
                     "flex items-center justify-between rounded-lg border px-3 py-2 text-xs",
                     item.error
-                      ? "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300"
-                      : "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800/60 dark:bg-blue-950/50 dark:text-blue-300"
+                      ? "border-coral/30 bg-coral/10 text-coral dark:border-coral/40 dark:bg-coral/20 dark:text-coral"
+                      : "border-teal/40 bg-canvas/60 text-ink dark:border-night-line dark:bg-night-raised/40 dark:text-white-100"
                   )}
                 >
                   <div className="flex items-center gap-2">
@@ -943,7 +943,7 @@ export function ProductForm({
             <div className="space-y-1.5">
               <Label htmlFor="prod-thumbnail-url">
                 URL ảnh đại diện chính (`thumbnail_url`){" "}
-                <span className="text-red-600 dark:text-red-400">*</span>
+                <span className="text-coral">*</span>
               </Label>
               <Input
                 id="prod-thumbnail-url"
@@ -951,7 +951,7 @@ export function ProductForm({
                 {...form.register("thumbnail_url")}
               />
               {form.formState.errors.thumbnail_url && (
-                <p className="text-xs text-red-600 dark:text-red-400">
+                <p className="text-xs text-coral">
                   {form.formState.errors.thumbnail_url.message}
                 </p>
               )}
@@ -970,11 +970,11 @@ export function ProductForm({
                     className={cn(
                       "flex flex-col overflow-hidden rounded-xl border bg-card",
                       isPrimary
-                        ? "border-blue-500 ring-2 ring-blue-500/20"
+                        ? "border-teal ring-2 ring-teal/20"
                         : "border-border"
                     )}
                   >
-                    <div className="relative aspect-square bg-muted/50 p-3 dark:bg-slate-900/70">
+                    <div className="relative aspect-square bg-muted/50 p-3 dark:bg-night-raised/70">
                       <Image
                         src={currentImg.image_url}
                         alt={currentImg.alt_text || "Ảnh sản phẩm"}
@@ -983,7 +983,7 @@ export function ProductForm({
                         className="h-full w-full object-contain"
                       />
                       {isPrimary && (
-                        <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">
+                        <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-ink px-2 py-0.5 text-xs font-semibold text-white">
                           <Star className="h-3 w-3 fill-current" />
                           Ảnh đại diện
                         </span>
@@ -993,7 +993,7 @@ export function ProductForm({
                         variant="outline"
                         size="icon-xs"
                         onClick={() => handleRemoveImage(idx)}
-                        className="absolute top-2 right-2 border-border bg-card text-rose-600 hover:bg-rose-50 hover:text-rose-700 dark:text-rose-400 dark:hover:bg-rose-950/50"
+                        className="absolute top-2 right-2 border-border bg-card text-coral hover:bg-coral/10 hover:text-coral dark:text-coral dark:hover:bg-coral/20"
                         aria-label="Xóa ảnh"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -1012,7 +1012,7 @@ export function ProductForm({
                         <Star
                           className={cn(
                             "h-3.5 w-3.5",
-                            isPrimary && "fill-blue-600 text-blue-600"
+                            isPrimary && "fill-blue-600 text-ink"
                           )}
                         />
                         <span>
@@ -1113,7 +1113,7 @@ export function ProductForm({
                       {...form.register(`specifications.${idx}.label`)}
                     />
                     {rowErrors?.label && (
-                      <p className="text-xs text-red-600 dark:text-red-400">
+                      <p className="text-xs text-coral">
                         {rowErrors.label.message}
                       </p>
                     )}
@@ -1125,7 +1125,7 @@ export function ProductForm({
                       {...form.register(`specifications.${idx}.value`)}
                     />
                     {rowErrors?.value && (
-                      <p className="text-xs text-red-600 dark:text-red-400">
+                      <p className="text-xs text-coral">
                         {rowErrors.value.message}
                       </p>
                     )}
@@ -1136,7 +1136,7 @@ export function ProductForm({
                       variant="ghost"
                       size="icon-sm"
                       onClick={() => specsFieldArray.remove(idx)}
-                      className="text-muted-foreground hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+                      className="text-muted-foreground hover:bg-coral/10 hover:text-coral dark:hover:bg-coral/20 dark:hover:text-coral"
                       aria-label="Xóa thông số"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -1184,7 +1184,7 @@ export function ProductForm({
         </CardHeader>
         <CardContent className="p-0">
           {form.formState.errors.variants?.root && (
-            <div className="border-b border-rose-200 bg-rose-50 px-4 py-2 text-xs font-medium text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300">
+            <div className="border-b border-coral/30 bg-coral/10 px-4 py-2 text-xs font-medium text-coral dark:border-coral/40 dark:bg-coral/20 dark:text-coral">
               {form.formState.errors.variants.root.message}
             </div>
           )}
@@ -1194,18 +1194,18 @@ export function ProductForm({
               <thead className="border-b border-border bg-muted/50 text-left text-xs font-medium text-muted-foreground">
                 <tr>
                   <th className="px-3 py-3">
-                    Mã SKU <span className="text-red-600 dark:text-red-400">*</span>
+                    Mã SKU <span className="text-coral">*</span>
                   </th>
                   <th className="px-3 py-3">Cấu hình</th>
                   <th className="px-3 py-3">Màu sắc</th>
                   <th className="px-3 py-3">
-                    Giá niêm yết (₫) <span className="text-red-600 dark:text-red-400">*</span>
+                    Giá niêm yết (₫) <span className="text-coral">*</span>
                   </th>
                   <th className="px-3 py-3">
-                    Giá bán (₫) <span className="text-red-600 dark:text-red-400">*</span>
+                    Giá bán (₫) <span className="text-coral">*</span>
                   </th>
                   <th className="px-3 py-3">
-                    Tồn kho <span className="text-red-600 dark:text-red-400">*</span>
+                    Tồn kho <span className="text-coral">*</span>
                   </th>
                   <th className="px-3 py-3 text-center">Bán</th>
                   <th className="px-3 py-3 text-right">Xóa</th>
@@ -1244,7 +1244,7 @@ export function ProductForm({
                           aria-invalid={Boolean(skuErrorMsg)}
                           className={cn(
                             "font-mono text-xs",
-                            skuErrorMsg && "border-red-500"
+                            skuErrorMsg && "border-coral"
                           )}
                           {...form.register(`variants.${idx}.sku`, {
                             onChange: () => {
@@ -1253,7 +1253,7 @@ export function ProductForm({
                           })}
                         />
                         {skuErrorMsg && (
-                          <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-400">
+                          <p className="mt-1 text-xs font-medium text-coral">
                             {skuErrorMsg}
                           </p>
                         )}
@@ -1265,7 +1265,7 @@ export function ProductForm({
                           aria-invalid={Boolean(comboErrorMsg)}
                           className={cn(
                             "text-xs",
-                            comboErrorMsg && "border-red-500"
+                            comboErrorMsg && "border-coral"
                           )}
                           {...form.register(`variants.${idx}.configuration`, {
                             onChange: () => {
@@ -1281,7 +1281,7 @@ export function ProductForm({
                           aria-invalid={Boolean(comboErrorMsg)}
                           className={cn(
                             "text-xs",
-                            comboErrorMsg && "border-red-500"
+                            comboErrorMsg && "border-coral"
                           )}
                           {...form.register(`variants.${idx}.color`, {
                             onChange: () => {
@@ -1290,7 +1290,7 @@ export function ProductForm({
                           })}
                         />
                         {comboErrorMsg && (
-                          <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-400">
+                          <p className="mt-1 text-xs font-medium text-coral">
                             {comboErrorMsg}
                           </p>
                         )}
@@ -1304,7 +1304,7 @@ export function ProductForm({
                           aria-invalid={Boolean(origErrorMsg)}
                           className={cn(
                             "text-right text-xs tabular-nums",
-                            origErrorMsg && "border-red-500"
+                            origErrorMsg && "border-coral"
                           )}
                           {...form.register(`variants.${idx}.original_price`, {
                             valueAsNumber: true,
@@ -1314,7 +1314,7 @@ export function ProductForm({
                           })}
                         />
                         {origErrorMsg && (
-                          <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-400">
+                          <p className="mt-1 text-xs font-medium text-coral">
                             {origErrorMsg}
                           </p>
                         )}
@@ -1327,8 +1327,8 @@ export function ProductForm({
                           step={1000}
                           aria-invalid={Boolean(saleErrorMsg)}
                           className={cn(
-                            "text-right text-xs font-semibold text-red-600 dark:text-red-400 tabular-nums",
-                            saleErrorMsg && "border-red-500"
+                            "text-right text-xs font-semibold text-coral tabular-nums",
+                            saleErrorMsg && "border-coral"
                           )}
                           {...form.register(`variants.${idx}.sale_price`, {
                             valueAsNumber: true,
@@ -1338,7 +1338,7 @@ export function ProductForm({
                           })}
                         />
                         {saleErrorMsg && (
-                          <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-400">
+                          <p className="mt-1 text-xs font-medium text-coral">
                             {saleErrorMsg}
                           </p>
                         )}
@@ -1351,7 +1351,7 @@ export function ProductForm({
                           aria-invalid={Boolean(stockErrorMsg)}
                           className={cn(
                             "w-24 text-right text-xs tabular-nums",
-                            stockErrorMsg && "border-red-500"
+                            stockErrorMsg && "border-coral"
                           )}
                           {...form.register(`variants.${idx}.stock_quantity`, {
                             valueAsNumber: true,
@@ -1361,7 +1361,7 @@ export function ProductForm({
                           })}
                         />
                         {stockErrorMsg && (
-                          <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-400">
+                          <p className="mt-1 text-xs font-medium text-coral">
                             {stockErrorMsg}
                           </p>
                         )}
@@ -1388,7 +1388,7 @@ export function ProductForm({
                           size="icon-sm"
                           disabled={variantsFieldArray.fields.length <= 1}
                           onClick={() => variantsFieldArray.remove(idx)}
-                          className="text-muted-foreground hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+                          className="text-muted-foreground hover:bg-coral/10 hover:text-coral dark:hover:bg-coral/20 dark:hover:text-coral"
                           aria-label="Xóa biến thể"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -1423,7 +1423,7 @@ export function ProductForm({
           <Button
             type="submit"
             disabled={saveMutation.isPending || isUploading}
-            className="bg-blue-600 text-white hover:bg-blue-700"
+            className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
           >
             {saveMutation.isPending && (
               <Loader2 className="h-4 w-4 animate-spin" />

@@ -94,7 +94,7 @@ export default function CustomerOrderDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/tai-khoan/don-hang"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-ink dark:hover:text-cobalt"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Quay lại danh sách đơn hàng</span>
@@ -132,8 +132,8 @@ export default function CustomerOrderDetailPage() {
         <CardContent className="space-y-6 pt-6">
           {/* Order Stepper */}
           {isTerminatedBad ? (
-            <div className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
-              <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
+            <div className="flex items-start gap-3 rounded-xl border border-coral/30 bg-coral/10 p-4 text-sm text-coral dark:border-coral/40 dark:bg-coral/20 dark:text-coral">
+              <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-coral dark:text-coral" />
               <div>
                 <p className="font-semibold">
                   {order.order_status === "CANCELLED"
@@ -141,7 +141,7 @@ export default function CustomerOrderDetailPage() {
                     : "Đơn hàng đã hoàn trả"}
                 </p>
                 {order.cancel_reason && (
-                  <p className="mt-0.5 text-xs text-rose-700 dark:text-rose-300">
+                  <p className="mt-0.5 text-xs text-coral dark:text-coral">
                     Lý do: {order.cancel_reason}
                   </p>
                 )}
@@ -156,14 +156,14 @@ export default function CustomerOrderDetailPage() {
                     key={step.key}
                     className={`flex items-center gap-2.5 rounded-xl border p-3 ${
                       done
-                        ? "border-blue-200 bg-blue-50/70 text-blue-700 dark:border-blue-800/60 dark:bg-blue-950/50 dark:text-blue-300"
+                        ? "border-teal/40 bg-canvas/60 text-ink dark:border-night-line dark:bg-night-raised/40 dark:text-white-100"
                         : "border-border bg-muted/50 text-muted-foreground"
                     }`}
                   >
                     <span
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-medium ${
                         done
-                          ? "bg-blue-600 text-white"
+                          ? "bg-cobalt text-white dark:bg-electric dark:text-white-100"
                           : "bg-secondary text-muted-foreground"
                       }`}
                     >

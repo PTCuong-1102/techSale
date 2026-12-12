@@ -239,13 +239,13 @@ export function PdpClient({ product }: { product: ProductDetail }) {
     <div className="mx-auto max-w-7xl px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
       {/* Breadcrumb */}
       <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-        <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400">
+        <Link href="/" className="hover:text-ink dark:hover:text-cobalt">
           Trang chủ
         </Link>
         <span>/</span>
         <Link
           href={`/danh-muc/${product.category.slug}`}
-          className="hover:text-blue-600 dark:hover:text-blue-400"
+          className="hover:text-ink dark:hover:text-cobalt"
         >
           {product.category.name}
         </Link>
@@ -257,7 +257,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         {/* Media Gallery */}
         <div className="space-y-3">
-          <div className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-border bg-card p-6 dark:bg-slate-900/70">
+          <div className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-border bg-card p-6 dark:bg-night-raised/70">
             <Image
               src={activeImageUrl}
               alt={product.name}
@@ -275,9 +275,9 @@ export function PdpClient({ product }: { product: ProductDetail }) {
                     key={img.id}
                     type="button"
                     onClick={() => setActiveImageUrl(img.image_url)}
-                    className={`h-16 w-16 shrink-0 overflow-hidden rounded-lg border bg-card p-1.5 transition-colors duration-150 ease-out dark:bg-slate-900/70 ${
+                    className={`h-16 w-16 shrink-0 overflow-hidden rounded-lg border bg-card p-1.5 transition-colors duration-150 ease-out dark:bg-night-raised/70 ${
                       active
-                        ? "border-2 border-blue-600 ring-2 ring-blue-500/20"
+                        ? "border-2 border-ink ring-2 ring-teal/20"
                         : "border-border hover:border-foreground/30"
                     }`}
                   >
@@ -300,7 +300,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Link
               href={`/tim-kiem?brand=${product.brand.slug}`}
-              className="rounded-full border border-border bg-muted/60 px-3 py-0.5 text-xs font-medium text-muted-foreground hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400"
+              className="rounded-full border border-border bg-muted/60 px-3 py-0.5 text-xs font-medium text-muted-foreground hover:border-teal hover:text-ink dark:hover:text-cobalt"
             >
               {product.brand.name}
             </Link>
@@ -420,7 +420,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
               size="lg"
               disabled={outOfStock || isAdding}
               onClick={handleAddToCart}
-              className="h-11 bg-blue-600 text-sm font-semibold hover:bg-blue-700"
+              className="h-11 bg-ink text-sm font-semibold hover:bg-cobalt/90 dark:hover:bg-electric/90"
             >
               {isAdding ? (
                 <>
@@ -442,7 +442,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
               variant="outline"
               disabled={outOfStock || isAdding}
               onClick={handleBuyNow}
-              className="h-11 border-blue-600 text-sm font-semibold text-blue-600 hover:bg-blue-50 dark:border-blue-500 dark:text-blue-400 dark:hover:bg-blue-950/50"
+              className="h-11 border-ink text-sm font-semibold text-ink hover:bg-canvas/60 dark:border-night-line dark:text-white-100 dark:hover:bg-ink/40"
             >
               <Zap className="h-4 w-4" strokeWidth={1.5} />
               <span>{outOfStock ? "Tạm hết hàng" : "Mua ngay"}</span>
@@ -451,11 +451,11 @@ export function PdpClient({ product }: { product: ProductDetail }) {
 
           <div className="mt-6 space-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
             <p className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" strokeWidth={1.5} />
+              <CheckCircle2 className="h-4 w-4 text-ink dark:text-white-80" strokeWidth={1.5} />
               <span>Cam kết hàng chính hãng 100%, nguyên seal, VAT đầy đủ.</span>
             </p>
             <p className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" strokeWidth={1.5} />
+              <CheckCircle2 className="h-4 w-4 text-ink dark:text-white-80" strokeWidth={1.5} />
               <span>
                 Miễn phí giao hàng toàn quốc cho đơn từ{" "}
                 {formatVnd(SITE_CONFIG.freeShippingThreshold)}.
@@ -487,7 +487,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
                   variant="ghost"
                   size="sm"
                   onClick={() => setDescExpanded((v) => !v)}
-                  className="text-blue-600 dark:text-blue-400"
+                  className="text-ink dark:text-white-100"
                 >
                   {descExpanded ? (
                     <>
@@ -528,7 +528,7 @@ export function PdpClient({ product }: { product: ProductDetail }) {
           <Button
             disabled={outOfStock || isAdding}
             onClick={handleAddToCart}
-            className="flex-1 bg-blue-600 hover:bg-blue-700"
+            className="flex-1 bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90"
           >
             {outOfStock ? "Tạm hết hàng" : "Thêm vào giỏ hàng"}
           </Button>

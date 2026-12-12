@@ -54,13 +54,13 @@ export default function CartPage() {
           {/* Left: Cart Items */}
           <div className="space-y-4 lg:col-span-2">
             {cart.has_unavailable_items && (
-              <div className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
+              <div className="flex items-start gap-3 rounded-xl border border-coral/30 bg-coral/10 p-4 text-sm text-coral dark:border-coral/40 dark:bg-coral/20 dark:text-coral">
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-coral dark:text-coral" />
                 <div>
                   <p className="font-semibold">
                     Có sản phẩm đã hết hàng hoặc vượt tồn kho hiện có
                   </p>
-                  <p className="mt-0.5 text-xs text-rose-700 dark:text-rose-300">
+                  <p className="mt-0.5 text-xs text-coral dark:text-coral">
                     Vui lòng điều chỉnh số lượng hoặc xóa các mục được đánh dấu đỏ trước khi tiến hành thanh toán.
                   </p>
                 </div>
@@ -76,12 +76,12 @@ export default function CartPage() {
                   <div
                     key={item.variant_id}
                     className={`flex flex-col gap-4 p-4 sm:flex-row sm:items-center ${
-                      invalid ? "bg-rose-50/60 dark:bg-rose-950/30" : ""
+                      invalid ? "bg-coral/10 dark:bg-coral/20" : ""
                     }`}
                   >
                     <Link
                       href={`/san-pham/${item.slug}`}
-                      className="h-20 w-20 shrink-0 rounded-lg border border-border bg-muted/50 p-2 dark:bg-slate-900/70"
+                      className="h-20 w-20 shrink-0 rounded-lg border border-border bg-muted/50 p-2 dark:bg-night-raised/70"
                     >
                       <Image
                         src={item.thumbnail_url}
@@ -95,7 +95,7 @@ export default function CartPage() {
                     <div className="min-w-0 flex-1">
                       <Link
                         href={`/san-pham/${item.slug}`}
-                        className="font-semibold text-foreground hover:text-blue-600 dark:hover:text-blue-400"
+                        className="font-semibold text-foreground hover:text-ink dark:hover:text-cobalt"
                       >
                         {item.product_name}
                       </Link>
@@ -107,7 +107,7 @@ export default function CartPage() {
                         {formatVnd(item.sale_price)}
                       </p>
                       {invalid && (
-                        <p className="mt-1 text-xs font-semibold text-rose-600 dark:text-rose-400">
+                        <p className="mt-1 text-xs font-semibold text-coral dark:text-coral">
                           {!item.is_available
                             ? "Sản phẩm đã hết hàng / ngừng kinh doanh"
                             : `Chỉ còn ${item.stock_quantity} sản phẩm trong kho`}
@@ -139,7 +139,7 @@ export default function CartPage() {
                         size="icon-sm"
                         onClick={() => removeItem(item.variant_id)}
                         aria-label="Xóa khỏi giỏ"
-                        className="text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400"
+                        className="text-muted-foreground hover:text-coral dark:hover:text-coral"
                       >
                         <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                       </Button>
@@ -171,7 +171,7 @@ export default function CartPage() {
                 </div>
                 {cart.subtotal > 0 &&
                   cart.subtotal < SITE_CONFIG.freeShippingThreshold && (
-                    <p className="rounded-lg bg-blue-50 p-2.5 text-xs text-blue-700 tabular-nums dark:bg-blue-950/50 dark:text-blue-300">
+                    <p className="rounded-lg bg-canvas/60 p-2.5 text-xs text-ink tabular-nums dark:bg-night-raised/40 dark:text-white-100">
                       Mua thêm{" "}
                       {formatVnd(
                         SITE_CONFIG.freeShippingThreshold - cart.subtotal
@@ -193,7 +193,7 @@ export default function CartPage() {
                 </Button>
               ) : (
                 <Button nativeButton={false}
-                  className="mt-6 h-11 w-full bg-blue-600 font-semibold text-white hover:bg-blue-700"
+                  className="mt-6 h-11 w-full bg-cobalt font-medium text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90"
                   render={<Link href={checkoutHref} />}
                 >
                   <span>Tiến hành thanh toán</span>

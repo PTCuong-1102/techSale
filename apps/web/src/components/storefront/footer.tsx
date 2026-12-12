@@ -18,11 +18,11 @@ export function StorefrontFooter({
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
           <div className="flex items-center gap-2 text-lg font-medium text-foreground">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-blue-600 text-xs font-medium text-white">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-ink text-xs font-medium text-white">
               tS
             </span>
             <span>
-              tech<span className="text-blue-600 dark:text-blue-400">Sale</span>
+              tech<span className="text-ink dark:text-white-100">Sale</span>
             </span>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -41,7 +41,7 @@ export function StorefrontFooter({
                 <li key={cat.id}>
                   <Link
                     href={`/danh-muc/${cat.slug}`}
-                    className="transition-colors hover:text-blue-600 dark:hover:text-blue-400"
+                    className="transition-colors hover:text-ink dark:hover:text-cobalt"
                   >
                     {cat.name}
                   </Link>

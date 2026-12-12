@@ -62,7 +62,7 @@ function PaymentResultInner() {
         <CardContent className="p-8 text-center">
           {paymentStatus === "PAID" ? (
             <>
-              <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600 dark:text-emerald-400" strokeWidth={1.5} />
+              <CheckCircle2 className="mx-auto h-14 w-14 text-ink dark:text-white-80" strokeWidth={1.5} />
               <h1 className="mt-4 text-2xl font-semibold text-foreground">
                 Thanh toán thành công
               </h1>
@@ -80,7 +80,7 @@ function PaymentResultInner() {
             </>
           ) : paymentStatus === "FAILED" ? (
             <>
-              <XCircle className="mx-auto h-14 w-14 text-rose-600 dark:text-rose-400" />
+              <XCircle className="mx-auto h-14 w-14 text-coral dark:text-coral" />
               <h1 className="mt-4 text-2xl font-medium text-foreground">
                 Thanh toán chưa hoàn tất
               </h1>
@@ -91,7 +91,7 @@ function PaymentResultInner() {
             </>
           ) : timedOut ? (
             <>
-              <Clock className="mx-auto h-14 w-14 text-amber-600 dark:text-amber-400" />
+              <Clock className="mx-auto h-14 w-14 text-cobalt dark:text-white-100" />
               <h1 className="mt-4 text-2xl font-medium text-foreground">
                 Đơn hàng đang chờ xác nhận thanh toán
               </h1>
@@ -103,7 +103,7 @@ function PaymentResultInner() {
             </>
           ) : (
             <>
-              <Loader2 className="mx-auto h-12 w-12 animate-spin text-blue-600 dark:text-blue-400" />
+              <Loader2 className="mx-auto h-12 w-12 animate-spin text-ink dark:text-white-100" />
               <h1 className="mt-4 text-xl font-medium text-foreground">
                 Đang xác nhận giao dịch thanh toán...
               </h1>
@@ -117,7 +117,7 @@ function PaymentResultInner() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {statusData?.order_id && (
               <Button nativeButton={false}
-                className="bg-blue-600 hover:bg-blue-700"
+                className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90"
                 render={<Link href={`/tai-khoan/don-hang/${statusData.order_id}`} />}
               >
                 Xem chi tiết đơn hàng

@@ -268,7 +268,7 @@ export default function AdminCategoriesPage() {
         </div>
         <Button
           onClick={openCreateDialog}
-          className="bg-blue-600 text-white hover:bg-blue-700"
+          className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
         >
           <Plus className="h-4 w-4" strokeWidth={1.5} />
           <span>Thêm mới</span>
@@ -415,7 +415,7 @@ export default function AdminCategoriesPage() {
           >
             <div className="space-y-1.5">
               <Label htmlFor="cat-name">
-                Tên danh mục <span className="text-red-600 dark:text-red-400">*</span>
+                Tên danh mục <span className="text-coral">*</span>
               </Label>
               <Input
                 id="cat-name"
@@ -431,7 +431,7 @@ export default function AdminCategoriesPage() {
                 })}
               />
               {form.formState.errors.name && (
-                <p className="text-xs text-red-600 dark:text-red-400">
+                <p className="text-xs text-coral">
                   {form.formState.errors.name.message}
                 </p>
               )}
@@ -439,7 +439,7 @@ export default function AdminCategoriesPage() {
 
             <div className="space-y-1.5">
               <Label htmlFor="cat-slug">
-                Đường dẫn (Slug) <span className="text-red-600 dark:text-red-400">*</span>
+                Đường dẫn (Slug) <span className="text-coral">*</span>
               </Label>
               <Input
                 id="cat-slug"
@@ -450,7 +450,7 @@ export default function AdminCategoriesPage() {
                 })}
               />
               {form.formState.errors.slug && (
-                <p className="text-xs text-red-600 dark:text-red-400">
+                <p className="text-xs text-coral">
                   {form.formState.errors.slug.message}
                 </p>
               )}
@@ -504,7 +504,7 @@ export default function AdminCategoriesPage() {
                   {...form.register("display_order", { valueAsNumber: true })}
                 />
                 {form.formState.errors.display_order && (
-                  <p className="text-xs text-red-600 dark:text-red-400">
+                  <p className="text-xs text-coral">
                     {form.formState.errors.display_order.message}
                   </p>
                 )}
@@ -553,7 +553,7 @@ export default function AdminCategoriesPage() {
               <Button
                 type="submit"
                 disabled={saveMutation.isPending}
-                className="bg-blue-600 text-white hover:bg-blue-700"
+                className="bg-cobalt text-white dark:bg-electric dark:text-white-100 hover:bg-cobalt/90 dark:hover:bg-electric/90"
               >
                 {saveMutation.isPending && (
                   <Loader2 className="h-4 w-4 animate-spin" />
