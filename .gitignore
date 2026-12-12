@@ -20,3 +20,8 @@ apps/api/uploads/
 .DS_Store
 .vscode/
 .idea/
+
+# Deploy CLI local state
+.wrangler/
+supabase/.temp/
+.railway/
