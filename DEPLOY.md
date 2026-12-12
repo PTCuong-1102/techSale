@@ -7,9 +7,9 @@ Mọi bước chạy từ máy local bằng CLI. Cần 1 lần đăng nhập tư
 - [x] Supabase project `techsale` (ref `vregwhxwqcefojhwetrp`, ap-southeast-1) — ACTIVE_HEALTHY
 - [x] Schema đã áp lên Supabase (12 tables, có pg_trgm) + seed: 20 products, 16 categories, 2 users
 - [x] Vercel project `tech-sale` đã link; env Production: NEXT_PUBLIC_SITE_URL/SITE_NAME/SUPPORT_*
-- [x] Railway: **đã bỏ** (trial hết hạn, không miễn phí) → thay bằng **Render Free** (đang chờ đăng nhập CLI)
+- [x] Railway: **đã bỏ** (trial hết hạn, không miễn phí) → thay bằng **Render Free** `techsale-api.onrender.com` — **live**, `/health` OK
 - [x] Cloudflare R2: **đã bỏ** (chưa enable được) → thay bằng **Supabase Storage** bucket public `uploads` (S3-compatible qua `STORAGE_ENDPOINT`)
-- [ ] Vercel `API_INTERNAL_URL`: điền sau khi có domain Railway, rồi `vercel --prod`
+- [x] Vercel `API_INTERNAL_URL=https://techsale-api.onrender.com` (Production) — web deploy qua Git integration
 - [ ] PayOS keys: điền vào `~/.config/techsale/production.env` để bật APP_ENV=production
 
 ## 0. Công cụ
