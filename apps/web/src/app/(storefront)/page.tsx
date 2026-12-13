@@ -151,7 +151,7 @@ export default async function HomePage() {
                 )}
               </div>
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-foreground group-hover:text-ink dark:group-hover:text-cobalt md:text-base">
+                <p className="truncate text-sm font-semibold text-foreground group-hover:text-ink dark:group-hover:text-cobalt md:text-base" title={cat.name}>
                   {cat.name}
                 </p>
                 <p className="text-xs text-muted-foreground">
