@@ -1,0 +1,93 @@
+{
+  "name": "@techsale/icons",
+  "style": "outline",
+  "framework": "react",
+  "grid": 24,
+  "icons": [
+    {
+      "name": "laptop",
+      "label": "Laptop",
+      "group": "product-types",
+      "tags": [
+        "laptop",
+        "notebook",
+        "computer"
+      ],
+      "component": "LaptopIcon"
+    },
+    {
+      "name": "smartphone",
+      "label": "Điện thoại",
+      "group": "product-types",
+      "tags": [
+        "phone",
+        "smartphone",
+        "mobile"
+      ],
+      "component": "SmartphoneIcon"
+    },
+    {
+      "name": "tablet",
+      "label": "Máy tính bảng",
+      "group": "product-types",
+      "tags": [
+        "tablet",
+        "ipad"
+      ],
+      "component": "TabletIcon"
+    },
+    {
+      "name": "headphones",
+      "label": "Tai nghe",
+      "group": "product-types",
+      "tags": [
+        "headphones",
+        "audio",
+        "earbuds"
+      ],
+      "component": "HeadphonesIcon"
+    },
+    {
+      "name": "smartwatch",
+      "label": "Đồng hồ thông minh",
+      "group": "product-types",
+      "tags": [
+        "watch",
+        "smartwatch",
+        "wearable"
+      ],
+      "component": "SmartwatchIcon"
+    },
+    {
+      "name": "camera",
+      "label": "Máy ảnh",
+      "group": "product-types",
+      "tags": [
+        "camera",
+        "photo"
+      ],
+      "component": "CameraIcon"
+    },
+    {
+      "name": "monitor",
+      "label": "Màn hình",
+      "group": "product-types",
+      "tags": [
+        "monitor",
+        "display",
+        "screen"
+      ],
+      "component": "MonitorIcon"
+    },
+    {
+      "name": "speaker",
+      "label": "Loa",
+      "group": "product-types",
+      "tags": [
+        "speaker",
+        "audio"
+      ],
+      "component": "SpeakerIcon"
+    }
+  ]
+}

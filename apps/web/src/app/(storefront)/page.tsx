@@ -2,11 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
-  Headphones,
-  Laptop,
   ShieldCheck,
-  Smartphone,
-  Tablet,
   Truck,
   Wallet,
   Award,
@@ -17,14 +13,20 @@ import { SITE_CONFIG } from "@/lib/site-config";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/shared/product-card";
 import { HeroCanvas } from "@/components/storefront/hero-canvas";
+import {
+  HeadphonesIcon,
+  LaptopIcon,
+  SmartphoneIcon,
+  TabletIcon,
+} from "@/components/icons";
 
 export const dynamic = "force-dynamic";
 
 const QUICK_CATEGORY_ICONS: Record<string, React.ReactNode> = {
-  laptop: <Laptop className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />,
-  "dien-thoai": <Smartphone className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />,
-  "may-tinh-bang": <Tablet className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />,
-  "phu-kien": <Headphones className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />,
+  laptop: <LaptopIcon className="h-5 w-5 text-muted-foreground" />,
+  "dien-thoai": <SmartphoneIcon className="h-5 w-5 text-muted-foreground" />,
+  "may-tinh-bang": <TabletIcon className="h-5 w-5 text-muted-foreground" />,
+  "phu-kien": <HeadphonesIcon className="h-5 w-5 text-muted-foreground" />,
 };
 
 export default async function HomePage() {
@@ -145,7 +147,7 @@ export default async function HomePage() {
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60">
                 {QUICK_CATEGORY_ICONS[cat.slug] ?? (
-                  <Laptop className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />
+                  <LaptopIcon className="h-5 w-5 text-muted-foreground" />
                 )}
               </div>
               <div className="min-w-0">

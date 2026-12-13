@@ -1,0 +1,347 @@
+{
+  "name": "techsale-product",
+  "package": {
+    "name": "@techsale/icons"
+  },
+  "description": "Original product-type line icons matching the techSale UI: 24 grid, stroke 1.5, round caps/joins, currentColor line tone. Drawn to sit beside lucide-react generic icons.",
+  "style": {
+    "name": "outline",
+    "grid": 24,
+    "live": 20,
+    "paint": "stroke",
+    "prefix": "ic",
+    "stroke": {
+      "width": 1.5,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    "radius": {
+      "outer": 2.5,
+      "inner": 1
+    },
+    "tones": {
+      "line": {
+        "fallbackOpacity": 1
+      }
+    },
+    "palette": {
+      "light": {
+        "default": {
+          "line": "#475569"
+        },
+        "hover": {
+          "line": "#0f172a"
+        },
+        "active": {
+          "line": "#2563eb"
+        },
+        "disabled": {
+          "line": "#94a3b8"
+        }
+      },
+      "dark": {
+        "default": {
+          "line": "#b9b9d8"
+        },
+        "hover": {
+          "line": "#ffffff"
+        },
+        "active": {
+          "line": "#6d6df0"
+        },
+        "disabled": {
+          "line": "#5a5a7a"
+        }
+      }
+    },
+    "sizes": [
+      16,
+      20,
+      24
+    ],
+    "darkMode": "class",
+    "context": {
+      "font": "Inter, Geist, system-ui, sans-serif",
+      "radius": 12,
+      "brand": "#2563eb",
+      "onBrand": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "sidebar": "#F2F7FD",
+      "text": "#0F172A",
+      "border": "#DBE4F0",
+      "surfaceDark": "#0E0E1C",
+      "sidebarDark": "#080616",
+      "textDark": "#FFFFFF",
+      "borderDark": "#1E1E3C"
+    }
+  },
+  "icons": [
+    {
+      "name": "laptop",
+      "label": "Laptop",
+      "group": "product-types",
+      "tags": [
+        "laptop",
+        "notebook",
+        "computer"
+      ],
+      "shapes": [
+        {
+          "tone": "line",
+          "type": "rect",
+          "x": 3.5,
+          "y": 5,
+          "width": 17,
+          "height": 10.5,
+          "rx": 2
+        },
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M3 19.5h18"
+        },
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M10 19.5c0-1 .9-1.8 2-1.8s2 .8 2 1.8"
+        }
+      ]
+    },
+    {
+      "name": "smartphone",
+      "label": "Điện thoại",
+      "group": "product-types",
+      "tags": [
+        "phone",
+        "smartphone",
+        "mobile"
+      ],
+      "shapes": [
+        {
+          "tone": "line",
+          "type": "rect",
+          "x": 7,
+          "y": 3,
+          "width": 10,
+          "height": 18,
+          "rx": 2.5
+        },
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M10.5 5.5h3"
+        },
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M11 18.5h2"
+        }
+      ]
+    },
+    {
+      "name": "tablet",
+      "label": "Máy tính bảng",
+      "group": "product-types",
+      "tags": [
+        "tablet",
+        "ipad"
+      ],
+      "shapes": [
+        {
+          "tone": "line",
+          "type": "rect",
+          "x": 5,
+          "y": 3,
+          "width": 14,
+          "height": 18,
+          "rx": 2.5
+        },
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M10.5 18h3"
+        }
+      ]
+    },
+    {
+      "name": "headphones",
+      "label": "Tai nghe",
+      "group": "product-types",
+      "tags": [
+        "headphones",
+        "audio",
+        "earbuds"
+      ],
+      "shapes": [
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M4.5 13.5v-1a7.5 7.5 0 0 1 15 0v1"
+        },
+        {
+          "tone": "line",
+          "type": "rect",
+          "x": 3,
+          "y": 13,
+          "width": 4,
+          "height": 6,
+          "rx": 2
+        },
+        {
+          "tone": "line",
+          "type": "rect",
+          "x": 17,
+          "y": 13,
+          "width": 4,
+          "height": 6,
+          "rx": 2
+        }
+      ]
+    },
+    {
+      "name": "smartwatch",
+      "label": "Đồng hồ thông minh",
+      "group": "product-types",
+      "tags": [
+        "watch",
+        "smartwatch",
+        "wearable"
+      ],
+      "shapes": [
+        {
+          "tone": "line",
+          "type": "rect",
+          "x": 6.5,
+          "y": 6.5,
+          "width": 11,
+          "height": 11,
+          "rx": 3.5
+        },
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M12 9.8v2.7l2 1.3"
+        },
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M9.5 6.5V3.5M14.5 6.5V3.5M9.5 3.5h5"
+        },
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M9.5 17.5v3M14.5 17.5v3M9.5 20.5h5"
+        },
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M17.5 10.5h2v3h-2"
+        }
+      ]
+    },
+    {
+      "name": "camera",
+      "label": "Máy ảnh",
+      "group": "product-types",
+      "tags": [
+        "camera",
+        "photo"
+      ],
+      "shapes": [
+        {
+          "tone": "line",
+          "type": "rect",
+          "x": 3,
+          "y": 7,
+          "width": 18,
+          "height": 12,
+          "rx": 2.5
+        },
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M8.5 7l1.3-2.2h4.4L15.5 7"
+        },
+        {
+          "tone": "line",
+          "type": "circle",
+          "cx": 12,
+          "cy": 13,
+          "r": 3.5
+        },
+        {
+          "tone": "line",
+          "type": "circle",
+          "cx": 17.8,
+          "cy": 10.2,
+          "r": 0.7
+        }
+      ]
+    },
+    {
+      "name": "monitor",
+      "label": "Màn hình",
+      "group": "product-types",
+      "tags": [
+        "monitor",
+        "display",
+        "screen"
+      ],
+      "shapes": [
+        {
+          "tone": "line",
+          "type": "rect",
+          "x": 3,
+          "y": 4.5,
+          "width": 18,
+          "height": 12,
+          "rx": 2.5
+        },
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M12 16.5v3"
+        },
+        {
+          "tone": "line",
+          "type": "path",
+          "d": "M8 19.5h8"
+        }
+      ]
+    },
+    {
+      "name": "speaker",
+      "label": "Loa",
+      "group": "product-types",
+      "tags": [
+        "speaker",
+        "audio"
+      ],
+      "shapes": [
+        {
+          "tone": "line",
+          "type": "rect",
+          "x": 6.5,
+          "y": 3,
+          "width": 11,
+          "height": 18,
+          "rx": 2.5
+        },
+        {
+          "tone": "line",
+          "type": "circle",
+          "cx": 12,
+          "cy": 14.5,
+          "r": 3.2
+        },
+        {
+          "tone": "line",
+          "type": "circle",
+          "cx": 12,
+          "cy": 8,
+          "r": 1.6
+        }
+      ]
+    }
+  ]
+}
