@@ -67,7 +67,7 @@ export default async function HomePage() {
                 render={<Link href="/danh-muc/laptop" />}
               >
                 <span>Khám phá Laptop</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} />
               </Button>
               <Button nativeButton={false}
                 variant="outline"
@@ -145,7 +145,7 @@ export default async function HomePage() {
               href={`/danh-muc/${cat.slug}`}
               className="group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors duration-150 ease-out hover:border-foreground/25 hover:bg-muted/60"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 transition-transform duration-200 motion-safe:group-hover:scale-105">
                 {QUICK_CATEGORY_ICONS[cat.slug] ?? (
                   <LaptopIcon className="h-5 w-5 text-muted-foreground" />
                 )}
@@ -173,10 +173,10 @@ export default async function HomePage() {
           </h2>
           <Link
             href="/tim-kiem?featured=true"
-            className="inline-flex items-center gap-1 text-sm font-medium text-ink hover:text-ink dark:text-white-100 dark:hover:text-cobalt"
+            className="group inline-flex items-center gap-1 text-sm font-medium text-ink hover:text-ink dark:text-white-100 dark:hover:text-cobalt"
           >
             <span>Xem tất cả</span>
-            <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} />
           </Link>
         </div>
         <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
@@ -194,10 +194,10 @@ export default async function HomePage() {
           </h2>
           <Link
             href="/tim-kiem"
-            className="inline-flex items-center gap-1 text-sm font-medium text-ink hover:text-ink dark:text-white-100 dark:hover:text-cobalt"
+            className="group inline-flex items-center gap-1 text-sm font-medium text-ink hover:text-ink dark:text-white-100 dark:hover:text-cobalt"
           >
             <span>Xem tất cả</span>
-            <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} />
           </Link>
         </div>
         <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">

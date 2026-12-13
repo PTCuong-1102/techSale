@@ -105,6 +105,8 @@ export function PdpClient({ product }: { product: ProductDetail }) {
   const router = useRouter();
   const { isAuthenticated } = useAuth();
   const { addItem, isAdding } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
+  const justAddedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Default to first in-stock variant, else first variant
   const defaultVariant = useMemo(
@@ -216,11 +218,18 @@ export function PdpClient({ product }: { product: ProductDetail }) {
 
   const handleAddToCart = async () => {
     if (!selectedVariant || selectedVariant.stock_quantity <= 0) return;
-    await addItem({
-      variant_id: selectedVariant.id,
-      quantity,
-      maxStock: selectedVariant.stock_quantity,
-    });
+    try {
+      await addItem({
+        variant_id: selectedVariant.id,
+        quantity,
+        maxStock: selectedVariant.stock_quantity,
+      });
+      setJustAdded(true);
+      if (justAddedTimer.current) clearTimeout(justAddedTimer.current);
+      justAddedTimer.current = setTimeout(() => setJustAdded(false), 1600);
+    } catch {
+      setJustAdded(false);
+    }
   };
 
   const handleBuyNow = async () => {
@@ -426,6 +435,11 @@ export function PdpClient({ product }: { product: ProductDetail }) {
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
                   <span>Đang xử lý...</span>
+                </>
+              ) : justAdded ? (
+                <>
+                  <CheckCircle2 className="h-4 w-4" strokeWidth={1.5} />
+                  <span>Đã thêm vào giỏ</span>
                 </>
               ) : outOfStock ? (
                 <span>Tạm hết hàng</span>

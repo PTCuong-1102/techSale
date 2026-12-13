@@ -3,6 +3,7 @@ import type { ApiSchemas } from "@/lib/api-client";
 import { calcDiscountPercent } from "@/lib/format";
 import { Price } from "@/components/shared/price";
 import { ProductThumb } from "@/components/shared/product-thumb";
+import { Reveal } from "@/components/shared/reveal";
 
 type ProductCardItem = ApiSchemas["ProductListItemDto"];
 
@@ -14,9 +15,10 @@ export function ProductCard({ product }: { product: ProductCardItem }) {
   const outOfStock = product.total_stock <= 0;
 
   return (
+    <Reveal className="h-full">
     <Link
       href={`/san-pham/${product.slug}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-[border-color,box-shadow] duration-150 ease-out hover:border-foreground/25 hover:shadow-xs focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-[border-color,box-shadow,transform] duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-xs focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
     >
       <div className="relative aspect-square w-full overflow-hidden bg-muted/50 p-4 dark:bg-night-raised/70">
         {discount > 0 && (
@@ -60,5 +62,6 @@ export function ProductCard({ product }: { product: ProductCardItem }) {
         </div>
       </div>
     </Link>
+    </Reveal>
   );
 }

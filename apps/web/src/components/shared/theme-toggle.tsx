@@ -50,11 +50,13 @@ export function ThemeToggle({ className }: { className?: string }) {
         "h-9 w-9 text-muted-foreground hover:bg-muted hover:text-foreground"
       }
     >
-      {isDark ? (
-        <Sun className="h-4 w-4" strokeWidth={1.5} />
-      ) : (
-        <Moon className="h-4 w-4" strokeWidth={1.5} />
-      )}
+      <span key={isDark ? "sun" : "moon"} className="animate-icon-swap inline-flex">
+        {isDark ? (
+          <Sun className="h-4 w-4" strokeWidth={1.5} />
+        ) : (
+          <Moon className="h-4 w-4" strokeWidth={1.5} />
+        )}
+      </span>
     </Button>
   );
 }

@@ -328,7 +328,10 @@ export function StorefrontHeader({
               <ShoppingCart className="h-5 w-5" strokeWidth={1.5} />
               <span className="hidden sm:inline">Giỏ hàng</span>
               {cart.total_items > 0 && (
-                <span className="ml-1 font-mono text-xs font-medium text-muted-foreground tabular-nums">
+                <span
+                  key={cart.total_items}
+                  className="animate-badge-pop ml-1 inline-block font-mono text-xs font-medium text-muted-foreground tabular-nums"
+                >
                   {cart.total_items}
                 </span>
               )}

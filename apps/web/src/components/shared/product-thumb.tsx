@@ -24,7 +24,7 @@ export function ProductThumb({ src, alt }: { src: string; alt: string }) {
       alt={alt}
       width={400}
       height={400}
-      className="h-full w-full object-contain"
+      className="h-full w-full object-contain transition-transform duration-300 ease-out motion-safe:group-hover:scale-105"
       onError={() => setFailed(true)}
     />
   );
