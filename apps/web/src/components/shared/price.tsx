@@ -25,7 +25,7 @@ export function Price({
         className={cn(
           "whitespace-nowrap font-semibold text-foreground tabular-nums",
           size === "sm" && "text-sm",
-          size === "md" && "text-base md:text-lg",
+          size === "md" && "text-sm sm:text-base md:text-lg",
           size === "lg" && "text-2xl md:text-3xl"
         )}
       >

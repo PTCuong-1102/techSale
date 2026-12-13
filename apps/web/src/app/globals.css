@@ -45,7 +45,7 @@
   --color-cobalt: #2563eb;
   --color-cyan: #22d3ee;
   --color-teal: #14b8a6;
-  --color-coral: #ff6b5a;
+  --color-coral: #cf3a1f;
   /* Dark mode: shades of gray */
   --color-black-100: #0a0e15;
   --color-black-90: #212631;
@@ -111,6 +111,7 @@
 
 .dark {
   color-scheme: dark;
+  --color-coral: #ff6b5a;
   --background: #080616;
   --foreground: #ffffff;
   --card: #0e0e1c;
@@ -192,5 +193,21 @@
   [role="button"]:not([aria-disabled="true"]),
   a[href] {
     cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  /* Touch: every control keeps a real 44px target (R-03), desktop density unchanged. */
+  @media (pointer: coarse) {
+    [data-slot="button"],
+    button,
+    select,
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+      min-height: 2.75rem;
+    }
+    [data-slot="button"] {
+      min-width: 2.75rem;
+    }
   }
 }

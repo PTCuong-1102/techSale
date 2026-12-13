@@ -78,7 +78,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="relative mt-8 grid grid-cols-3 gap-4 border-t border-border pt-5 text-xs sm:text-sm">
+          <div className="relative mt-8 grid grid-cols-3 gap-4 border-t border-border pt-5 text-xs sm:text-sm [&>*]:min-w-0">
             <div>
               <p className="font-semibold text-foreground tabular-nums">100%</p>
               <p className="text-muted-foreground">Hàng chính hãng VN/A</p>
